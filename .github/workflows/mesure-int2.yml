@@ -21,7 +21,7 @@ jobs:
           ID=$(gh run list --workflow fabrication.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId'); echo "fabrication : $ID" | tee origine.txt
           gh run download "$ID" -n base-osm-pilote -D art; mkdir base; unzip -q art/base-osm-pilote.zip -d base; ls base/osm | tee -a origine.txt
       - name: Mesure
-        run: set -o pipefail; node lecture/mesure.mjs "base/osm/$(ls base/osm | tail -1)" | tee mesure-lecture.txt
+        run: set -o pipefail; node lecture/mesure.mjs "base/osm/$(ls base/osm | grep -E "^[0-9]{4}-" | tail -1)" | tee mesure-lecture.txt
       - name: Enregistrement
         run: |
           mkdir -p int2; cp banc-lecteur.txt origine.txt mesure-lecture.txt int2/
