@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="essai">
+ <node id="1" lat="50.1000" lon="1.8000" version="1" timestamp="2026-01-02T00:00:00Z"><tag k="tourism" v="hotel"/><tag k="name" v="Hôtel Un"/><tag k="addr:housenumber" v="10 bis"/><tag k="addr:street" v="Rue Victor Hugo"/><tag k="addr:postcode" v="80100"/><tag k="stars" v="3"/></node>
+ <node id="2" lat="50.1100" lon="1.8100" version="1" timestamp="2025-05-06T00:00:00Z"><tag k="disused:tourism" v="hotel"/><tag k="name" v="Hôtel Fermé"/></node>
+ <node id="3" lat="50.1200" lon="1.8200" version="1" timestamp="2025-05-06T00:00:00Z"><tag k="tourism" v="museum"/><tag k="name" v="Musée"/></node>
+ <node id="4" lat="50.1300" lon="1.8300" version="1" timestamp="2025-05-06T00:00:00Z"><tag k="tourism" v="camp_site"/><tag k="addr:country" v="be"/></node>
+ <node id="11" lat="50.2000" lon="1.6000" version="1" timestamp="2024-01-01T00:00:00Z"/>
+ <node id="12" lat="50.2010" lon="1.6000" version="1" timestamp="2024-01-01T00:00:00Z"/>
+ <node id="13" lat="50.2010" lon="1.6020" version="1" timestamp="2024-01-01T00:00:00Z"/>
+ <node id="14" lat="50.2000" lon="1.6020" version="1" timestamp="2024-01-01T00:00:00Z"/>
+ <node id="21" lat="50.3000" lon="1.7000" version="1" timestamp="2024-01-01T00:00:00Z"/>
+ <node id="22" lat="50.3040" lon="1.7040" version="1" timestamp="2024-01-01T00:00:00Z"/>
+ <way id="100" version="1" timestamp="2026-03-04T00:00:00Z"><nd ref="11"/><nd ref="12"/><nd ref="13"/><nd ref="14"/><nd ref="11"/><tag k="tourism" v="guest_house"/><tag k="name" v="Maison Contour"/><tag k="end_date" v="2027-01-01"/></way>
+ <way id="101" version="1" timestamp="2024-01-01T00:00:00Z"><nd ref="21"/><nd ref="22"/></way>
+ <relation id="200" version="1" timestamp="2026-06-07T00:00:00Z"><member type="way" ref="101" role="outer"/><tag k="type" v="multipolygon"/><tag k="tourism" v="alpine_hut"/><tag k="name" v="Refuge Relation"/></relation>
+</osm>
