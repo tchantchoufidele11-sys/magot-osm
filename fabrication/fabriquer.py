@@ -9,6 +9,7 @@ from shapely.prepared import prep
 
 ICI = os.path.dirname(os.path.abspath(__file__)); T = json.load(open(os.path.join(ICI, "tab-osm.json"), encoding="utf-8"))
 CLES, PREF, HEB, SUP = T["cles"], T["prefixes_fermeture"], set(T["heb"]), set(T["supermarche"]); TAB = {k: set(v) for k, v in T["tab"].items()}; OCC = T.get("indices_occupant", [])
+NEGATIF = {"no", "none", "false", "0", "vacant", "empty", "unknown"}
 CHAMPS = ["id", "nom", "lat", "lng", "pays", "pays_possibles", "t", "num", "rue", "cp", "ville", "pays_declare", "tel", "site", "etat", "fin", "maj", "version", "unite"]
 FORMAT = "magot-lieux/1"; ATTRIBUTION = "© contributeurs OpenStreetMap"; LICENCE = "ODbL 1.0 — https://opendatacommons.org/licenses/odbl/1-0/"
 NUMERIQUE = re.compile(r"^[0-9][0-9 \-–/]*$")
@@ -39,7 +40,8 @@ def lire_objet(i, ver, maj, lat, lng, t, aujourdhui):
     fin = fin if fin_ok else ""; F = []; jc = jeu_de(cur); ja = jeu_de(anc) if anc else ""
     trace = lambda d, pr=None: ";".join(((pr[k] + ":") if pr else "") + k + "=" + d[k] for k in CLES if k in d)
     if jc: F.append((cur, etat, fin, jc, ("ancien", trace(anc, pref)) if ja else None))
-    occ = {k: t[k] for k in list(CLES) + OCC if t.get(k)}   # tout indice d'activité actuelle, y compris hors des catégories de l'app (office, craft…)
+    # « office=no », « craft=none »… disent l'absence d'activité : ce ne sont pas des preuves d'occupation (audit GPT de r5)
+    occ = {k: t[k] for k in list(CLES) + OCC if t.get(k) and str(t[k]).strip().lower() not in NEGATIF}   # tout indice d'activité actuelle, y compris hors des catégories de l'app (office, craft…)
     if ja and ja != jc:   # ancienne activité d'un autre jeu que l'activité actuelle (ou seule) : fiche fermée, preuve de fermeture gardée
         k0 = next((k for k in CLES if k in anc and jeu_de({k: anc[k]})), next(iter(anc)))
         F.append((anc, "ferme:" + pref[k0], "", ja, ("actuel", ";".join(k + "=" + occ[k] for k in occ)) if occ else None))
