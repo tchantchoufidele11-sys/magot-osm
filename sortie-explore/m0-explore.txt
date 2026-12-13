@@ -1,0 +1,153 @@
+# MAGOT-OSM — mesure pour Explore (lieux OpenStreetMap)
+extraits : {'BE': 231298, 'FR': 1640696} | objets distincts : 1862487 | présents dans plusieurs extraits : 9507
+
+== par famille de mesure : extraits / nommés / exploitables (nommés, non fermés, pas un hébergement)
+  nature                                          484973 /    79269 /    79185  (16 %)
+  culture (historic)                              239427 /    80038 /    79039  (33 %)
+  boutiques                                       207226 /   189196 /   187456  (90 %)
+  information touristique                         181880 /    77983 /    77903  (43 %)
+  commerces exclus (liste de Loïc, élargie)       177007 /   162077 /   161190  (91 %)
+  restaurants                                     113706 /   107645 /   104377  (92 %)
+  culture                                          95642 /    54017 /    53652  (56 %)
+  lieux de culte                                   70888 /    65357 /    65073  (92 %)
+  cafés et pâtisseries                             69258 /    61699 /    61071  (88 %)
+  aires de jeux                                    56810 /     5323 /     5314  (9 %)
+  courses                                          47656 /    44235 /    43947  (92 %)
+  loisirs                                          41809 /    31239 /    31051  (74 %)
+  restauration rapide                              39887 /    37252 /    36914  (93 %)
+  bars                                             36318 /    33281 /    32818  (90 %)
+  TOTAL                                          1862487 /  1028611 /  1018990
+
+== fermés : 24605 | dont par préfixe : {'ferme:disused': 15520, 'ferme:was': 6590, 'ferme:marque': 1823, 'ferme:demolished': 186, 'ferme:abandoned': 152, 'ferme:removed': 133, 'ferme:closed': 117, 'ferme:razed': 84} | aussi hébergement : 2707
+
+== cinquante valeurs les plus fréquentes (clé=valeur : extraits / nommés)
+  natural=cliff                            191527 /     2157
+  tourism=information                      181880 /    77983
+  leisure=garden                           125422 /     4191
+  amenity=restaurant                       113376 /   107389
+  amenity=place_of_worship                  70888 /    65357
+  historic=wayside_cross                    63179 /     8563
+  historic=memorial                         59507 /    17791
+  leisure=playground                        56810 /     5323
+  leisure=park                              47079 /    19915
+  shop=clothes                              40511 /    37986
+  amenity=fast_food                         39887 /    37252
+  shop=hairdresser                          38962 /    35394
+  tourism=artwork                           35351 /    17513
+  shop=bakery                               34471 /    29302
+  leisure=sports_centre                     29554 /    22249
+  natural=peak                              28380 /    24342
+  shop=convenience                          27434 /    24664
+  amenity=fountain                          24860 /     4318
+  amenity=bar                               23960 /    21893
+  amenity=cafe                              23081 /    21295
+  shop=car_repair                           22516 /    20275
+  tourism=viewpoint                         21428 /     4754
+  natural=spring                            21036 /     5228
+  shop=supermarket                          20222 /    19571
+  historic=castle                           17876 /    14404
+  tourism=picnic_site                       16449 /     1249
+  shop=beauty                               14289 /    13432
+  historic=ruins                            13521 /     5687
+  shop=butcher                              13043 /    11116
+  historic=charcoal_pile                    12628 /       11
+  shop=car                                  12550 /    11770
+  shop=optician                             12285 /    11752
+  tourism=attraction                        12195 /    11102
+  natural=cave_entrance                     11478 /     7045
+  amenity=pub                               10605 /     9811
+  historic=archaeological_site              10412 /     6789
+  historic=wayside_shrine                   10377 /     2888
+  historic=tomb                             10216 /     2095
+  shop=florist                               8664 /     7612
+  natural=beach                              7405 /     2742
+  shop=laundry                               7335 /     5068
+  historic=boundary_stone                    7278 /     3853
+  shop=jewelry                               7063 /     6684
+  shop=shoes                                 6304 /     5864
+  tourism=museum                             6250 /     6086
+  historic=building                          6158 /     2861
+  shop=doityourself                          6119 /     5922
+  shop=newsagent                             5978 /     4633
+  shop=bicycle                               5544 /     5205
+  shop=furniture                             5332 /     5083
+  valeurs distinctes : 2295
+
+== colonnes (objets exploitables) : adresse 24 %, téléphone 26 %, site 24 %
+  année de dernière modification : {'2007': 15, '2008': 327, '2009': 2084, '2010': 5605, '2011': 9003, '2012': 19031, '2013': 24309, '2014': 24302, '2015': 24539, '2016': 30158, '2017': 44449, '2018': 44515, '2019': 64265, '2020': 86665, '2021': 107352, '2022': 137689, '2023': 168345, '2024': 189864, '2025': 350574, '2026': 529396}
+
+== lieux retenus pour la suite de la mesure (exploitables, hors commerces exclus et information) : 779897
+== grille de 0,5° : 347 cases | lieux par case : médiane 1402, 90e centile 4350, 99e centile 13744, maximum 75814
+  poids estimé (150 octets par ligne) : médiane 210 ko, 90e centile 652 ko, maximum 11372 ko | cases de plus de 1 Mo : 17 | de plus de 5 Mo : 1
+  grille de 0.25° : 1264 cases | maximum 58888 lieux (8833 ko) | cases de plus de 1 Mo : 9
+  grille de 0.125° : 4781 cases | maximum 30223 lieux (4533 ko) | cases de plus de 1 Mo : 5
+  quinze cases de 0,5° les plus denses (coin sud-ouest ; lieux ; un nom) :
+    lat   48.5 lng    2.0 :   75814 lieux,  11372 ko — Musée de l'Armée
+    lat   50.5 lng    4.0 :   18983 lieux,   2847 ko — Autoworld
+    lat   45.5 lng    4.5 :   16211 lieux,   2431 ko — Centre d'Histoire de la Résistance et de la Déportation
+    lat   50.5 lng    3.0 :   13744 lieux,   2061 ko — Tabaksmuseum
+    lat   51.0 lng    4.0 :   11128 lieux,   1669 ko — Steenbakkerijmuseum 't Geleeg - site Steenbakkerij Frateur
+    lat   43.5 lng    7.0 :    9671 lieux,   1450 ko — Maïoun dei Granouïe
+    lat   43.0 lng    5.0 :    9047 lieux,   1357 ko — Exposition sur la réparation navale
+    lat   43.5 lng    3.5 :    8794 lieux,   1319 ko — Musée Albert Dubout
+    lat   46.0 lng    6.0 :    8776 lieux,   1316 ko — Musée Romain
+    lat   43.5 lng    1.0 :    8453 lieux,   1267 ko — Musée du Vieux-Toulouse
+    lat   45.0 lng    5.5 :    7877 lieux,   1181 ko — Musée de la Révolution française
+    lat   50.5 lng    5.5 :    7454 lieux,   1118 ko — Archeologisch Museum
+    lat   44.5 lng   -1.0 :    7413 lieux,   1111 ko — Musée national des Douanes
+    lat   50.5 lng    4.5 :    7213 lieux,   1081 ko — Witloofmuseum
+    lat   48.5 lng    7.5 :    7178 lieux,   1076 ko — Musée Alsacien
+
+== lieux autour d'un centre (1510 centres = des restaurants pris régulièrement ; donc là où il y a de la vie)
+   1 km, toutes familles : médiane 91, 90e centile 1486, maximum 5281 | au-dessus de 400 : 28 %
+       aires de jeux                médiane      0, 90e centile      2, maximum      17 | au-dessus de 400 : 0 %
+       bars                         médiane      4, 90e centile     96, maximum     356 | au-dessus de 400 : 0 %
+       boutiques                    médiane     29, 90e centile    509, maximum    2246 | au-dessus de 400 : 14 %
+       cafés et pâtisseries         médiane      8, 90e centile    177, maximum     630 | au-dessus de 400 : 2 %
+       courses                      médiane      5, 90e centile     68, maximum     222 | au-dessus de 400 : 0 %
+       culture                      médiane      5, 90e centile     98, maximum     447 | au-dessus de 400 : 1 %
+       culture (historic)           médiane      3, 90e centile     43, maximum     424 | au-dessus de 400 : 0 %
+       lieux de culte               médiane      2, 90e centile     17, maximum      42 | au-dessus de 400 : 0 %
+       loisirs                      médiane      3, 90e centile     13, maximum      33 | au-dessus de 400 : 0 %
+       nature                       médiane      4, 90e centile     23, maximum      53 | au-dessus de 400 : 0 %
+       restaurants                  médiane     15, 90e centile    321, maximum    1221 | au-dessus de 400 : 6 %
+       restauration rapide          médiane      5, 90e centile    111, maximum     371 | au-dessus de 400 : 0 %
+   5 km, toutes familles : médiane 542, 90e centile 9736, maximum 40161 | au-dessus de 400 : 56 %
+       aires de jeux                médiane      3, 90e centile     35, maximum      93 | au-dessus de 400 : 0 %
+       bars                         médiane     23, 90e centile    618, maximum    2109 | au-dessus de 400 : 14 %
+       boutiques                    médiane    182, 90e centile   3054, maximum   13685 | au-dessus de 400 : 35 %
+       cafés et pâtisseries         médiane     46, 90e centile   1086, maximum    4778 | au-dessus de 400 : 21 %
+       courses                      médiane     32, 90e centile    794, maximum    2264 | au-dessus de 400 : 15 %
+       culture                      médiane     31, 90e centile    958, maximum    2685 | au-dessus de 400 : 16 %
+       culture (historic)           médiane     30, 90e centile    468, maximum    1420 | au-dessus de 400 : 11 %
+       lieux de culte               médiane     21, 90e centile    199, maximum     384 | au-dessus de 400 : 0 %
+       loisirs                      médiane     24, 90e centile    237, maximum     372 | au-dessus de 400 : 0 %
+       nature                       médiane     32, 90e centile    375, maximum     643 | au-dessus de 400 : 9 %
+       restaurants                  médiane     93, 90e centile   1835, maximum    8952 | au-dessus de 400 : 25 %
+       restauration rapide          médiane     30, 90e centile    790, maximum    2909 | au-dessus de 400 : 16 %
+  10 km, toutes familles : médiane 1235, 90e centile 44767, maximum 56190 | au-dessus de 400 : 76 %
+       aires de jeux                médiane      8, 90e centile    127, maximum     175 | au-dessus de 400 : 0 %
+       bars                         médiane     57, 90e centile   2100, maximum    2671 | au-dessus de 400 : 18 %
+       boutiques                    médiane    370, 90e centile  14852, maximum   17597 | au-dessus de 400 : 49 %
+       cafés et pâtisseries         médiane    108, 90e centile   5153, maximum    6519 | au-dessus de 400 : 29 %
+       courses                      médiane     68, 90e centile   2744, maximum    3832 | au-dessus de 400 : 23 %
+       culture                      médiane     78, 90e centile   3386, maximum    3820 | au-dessus de 400 : 23 %
+       culture (historic)           médiane     87, 90e centile   1458, maximum    2094 | au-dessus de 400 : 18 %
+       lieux de culte               médiane     59, 90e centile    586, maximum     725 | au-dessus de 400 : 12 %
+       loisirs                      médiane     57, 90e centile    704, maximum     895 | au-dessus de 400 : 14 %
+       nature                       médiane     93, 90e centile   1252, maximum    1672 | au-dessus de 400 : 20 %
+       restaurants                  médiane    201, 90e centile   9767, maximum   12194 | au-dessus de 400 : 36 %
+       restauration rapide          médiane     67, 90e centile   3298, maximum    4345 | au-dessus de 400 : 26 %
+  20 km, toutes familles : médiane 3206, 90e centile 71326, maximum 73923 | au-dessus de 400 : 98 %
+       aires de jeux                médiane     20, 90e centile    381, maximum     449 | au-dessus de 400 : 7 %
+       bars                         médiane    140, 90e centile   3007, maximum    3072 | au-dessus de 400 : 26 %
+       boutiques                    médiane    910, 90e centile  21393, maximum   22161 | au-dessus de 400 : 71 %
+       cafés et pâtisseries         médiane    267, 90e centile   8012, maximum    8301 | au-dessus de 400 : 41 %
+       courses                      médiane    170, 90e centile   5248, maximum    5500 | au-dessus de 400 : 33 %
+       culture                      médiane    226, 90e centile   4851, maximum    5332 | au-dessus de 400 : 36 %
+       culture (historic)           médiane    253, 90e centile   2733, maximum    2868 | au-dessus de 400 : 35 %
+       lieux de culte               médiane    176, 90e centile   1215, maximum    1292 | au-dessus de 400 : 23 %
+       loisirs                      médiane    146, 90e centile   1676, maximum    1780 | au-dessus de 400 : 22 %
+       nature                       médiane    268, 90e centile   2822, maximum    3019 | au-dessus de 400 : 38 %
+       restaurants                  médiane    453, 90e centile  14404, maximum   14794 | au-dessus de 400 : 55 %
+       restauration rapide          médiane    168, 90e centile   5513, maximum    5686 | au-dessus de 400 : 35 %
