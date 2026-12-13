@@ -34,11 +34,12 @@ def lire_objet(i, ver, maj, lat, lng, t, aujourdhui):
     return act, etat, (fin if fin_ok else ""), ("heb" if heb else ("lieux" if lieu else ""))
 
 class Pays:
-    """Pays d'un point par sa position (contours Natural Earth 1:10 000 000, domaine public) ; pays possibles à moins de ~1 km d'un contour."""
+    """Pays d'un point par sa position (contours précis, voir contours.py) ; pays possibles à moins de ~1 km d'un contour.
+    Un pays peut avoir plusieurs contours (terre, eaux territoriales) : le point prend le pays de l'un quelconque d'entre eux."""
     def __init__(self, geojson, marge=0.01):
         G = json.load(open(geojson, encoding="utf-8")); self.codes = []; self.geoms = []; self.marge = marge
         for f in G["features"]:
-            p = f.get("properties") or {}; c = p.get("ISO_A2_EH") or p.get("ISO_A2") or p.get("iso") or ""
+            p = f.get("properties") or {}; c = p.get("iso") or p.get("ISO_A2_EH") or p.get("ISO_A2") or ""
             if not c or c == "-99": c = {"FRA": "FR", "NOR": "NO", "KOS": "XK"}.get(p.get("ADM0_A3", ""), "")
             if not c: continue
             g = shape(f["geometry"]); b = g.bounds

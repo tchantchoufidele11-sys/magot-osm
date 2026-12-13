@@ -1,28 +1,22 @@
 #!/usr/bin/env python3
 # MAGOT-INTERNATIONAL-1, INT-1 — contours précis des pays, pour calculer le pays de chaque établissement.
-# Source : geoBoundaries (gbOpen, niveau ADM0, licences ouvertes par pays), à défaut Natural Earth 1:10 000 000 (trop grossier près des frontières :
-# mesuré le 13 déc. 2026, quatre hôtels de Ferney-Voltaire y tombaient en Suisse). Le rapport dit quelle source sert pour chaque pays.
-# Usage : python3 contours.py <sortie.geojson> <natural-earth.geojson> FRA:FR BEL:BE CHE:CH …
-import json, sys, urllib.request
-UA = {"User-Agent": "magot-osm (fabrication pilote)"}
-def lire(u, t=120):
-    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t) as r: return r.read()
-def main(out, ne, pays):
-    F = []; faits = {}
-    for p in pays:
-        iso3, iso2 = p.split(":")
-        try:
-            meta = json.loads(lire(f"https://www.geoboundaries.org/api/current/gbOpen/{iso3}/ADM0/")); g = json.loads(lire(meta["gjDownloadURL"], 300))
-            for f in g["features"]: F.append({"type": "Feature", "properties": {"iso": iso2, "source": "geoBoundaries", "licence": meta.get("boundaryLicense", ""), "origine": meta.get("boundarySource", "")}, "geometry": f["geometry"]})
-            faits[iso2] = "geoBoundaries (" + str(meta.get("boundarySource", ""))[:60] + " ; " + str(meta.get("boundaryLicense", ""))[:60] + ")"
-        except Exception as e: faits[iso2] = "ÉCHEC geoBoundaries : " + str(e)[:80]
-    N = json.load(open(ne, encoding="utf-8"))
-    for f in N["features"]:
-        q = f.get("properties") or {}; c = q.get("ISO_A2_EH") or q.get("ISO_A2") or ""
-        if not c or c == "-99": c = {"FRA": "FR", "NOR": "NO", "KOS": "XK"}.get(q.get("ADM0_A3", ""), "")
-        if not c or (c in faits and not faits[c].startswith("ÉCHEC")): continue
-        F.append({"type": "Feature", "properties": {"iso": c, "source": "Natural Earth"}, "geometry": f["geometry"]})
-        if c in faits: faits[c] += " → Natural Earth"
-    json.dump({"type": "FeatureCollection", "features": F}, open(out, "w", encoding="utf-8")); json.dump(faits, open(out + ".sources.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    for k, v in sorted(faits.items()): print("contour", k, ":", v)
-if __name__ == "__main__": main(sys.argv[1], sys.argv[2], sys.argv[3:])
+# Source : Overture Maps, thème « divisions » (contours tirés d'OpenStreetMap, cohérents entre pays voisins), type division_area, sous-type « country ».
+# Essais du 13 déc. 2026 : Natural Earth plaçait quatre hôtels de Ferney-Voltaire en Suisse ; geoBoundaries laissait des trous entre pays
+# (contours de qualités inégales : Saint-Louis, Haut-Rhin, dans aucun pays). Ces deux sources sont abandonnées.
+# Usage : python3 contours.py <division_area.parquet> <sortie.geojson>
+import json, sys, collections
+import pyarrow.parquet as pq
+from shapely import wkb
+from shapely.geometry import mapping
+def main(src, out):
+    t = pq.read_table(src); print("colonnes :", t.column_names); cols = set(t.column_names)
+    garder = [c for c in ("id", "country", "subtype", "class", "is_land", "is_territorial", "geometry") if c in cols]; F = []; C = collections.Counter()
+    for r in t.select(garder).to_pylist():
+        if r.get("subtype") != "country" or not r.get("country") or r.get("geometry") is None: continue
+        g = wkb.loads(r["geometry"]).simplify(0.00003, preserve_topology=True)   # ~3 m : allège sans déplacer la frontière
+        if g.is_empty: continue
+        cl = str(r.get("class") or ("land" if r.get("is_land") else "maritime")); C[r["country"] + " " + cl] += 1
+        F.append({"type": "Feature", "properties": {"iso": r["country"], "classe": cl, "source": "Overture Maps divisions (OpenStreetMap)"}, "geometry": mapping(g)})
+    json.dump({"type": "FeatureCollection", "features": F}, open(out, "w", encoding="utf-8"))
+    print("contours de pays :", dict(sorted(C.items())))
+if __name__ == "__main__": main(sys.argv[1], sys.argv[2])

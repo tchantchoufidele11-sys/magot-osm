@@ -33,13 +33,16 @@ jobs:
             if verifier; then echo "$mode" > /tmp/mode-filtre.txt; echo "filtre retenu : $mode"; break; else echo "filtre $mode : perd des objets du banc"; fi
           done
           test -s /tmp/mode-filtre.txt || { [ "$mode" = "--filtre-exact" ] && echo "--filtre-exact" > /tmp/mode-filtre.txt && echo "ATTENTION : filtre exact retenu malgré une perte (valeurs multiples), voir ci-dessus"; }
-      - name: Contours des pays (geoBoundaries ; à défaut Natural Earth) et contrôle sur des lieux connus
+      - name: Contours précis des pays (Overture divisions, tirés d'OpenStreetMap) et contrôle sur des lieux connus
         run: |
-          curl -fsSL -o ne.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson
-          python3 fabrication/contours.py pays.geojson ne.geojson FRA:FR BEL:BE CHE:CH DEU:DE ITA:IT ESP:ES LUX:LU NLD:NL AUT:AT LIE:LI MCO:MC AND:AD GBR:GB | tee contours.txt
-          ls -la pays.geojson; python3 fabrication/controle-contours.py pays.geojson | tee -a contours.txt
+          set -o pipefail
+          pip install -q overturemaps pyarrow
+          time overturemaps download --bbox=-6,41,11,52 -f geoparquet --type=division_area -o division_area.parquet; ls -la division_area.parquet
+          python3 fabrication/contours.py division_area.parquet pays.geojson | tee contours.txt; ls -la pays.geojson; rm -f division_area.parquet
+          python3 fabrication/controle-contours.py pays.geojson | tee -a contours.txt
       - name: Extraction
         run: |
+          set -o pipefail
           mkdir -p brut pbf
           telecharger() {   # extraits de l'association OpenStreetMap France d'abord ; sinon Geofabrik. Mêmes données OSM. Abandon si le débit reste sous 2 Mo/s pendant 60 s
             for u in "https://download.openstreetmap.fr/extracts/europe/$1-latest.osm.pbf" "https://download.geofabrik.de/europe/$1-latest.osm.pbf"; do
@@ -59,6 +62,7 @@ jobs:
           done
       - name: Fabrication
         run: |
+          set -o pipefail
           V=$(date -u +%F)
           /usr/bin/time -v python3 fabrication/fabriquer.py base pays.geojson "$V" --pays "$(ls brut/[A-Z][A-Z].jsonl.gz | xargs -n1 basename | cut -c1-2 | paste -sd,)" brut/[A-Z][A-Z].jsonl.gz 2> temps.txt; grep -E "Elapsed|Maximum resident" temps.txt
           echo "$V" > version.txt; du -sh base; find base -name "c*.json" | wc -l
