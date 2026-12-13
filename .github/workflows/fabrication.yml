@@ -7,6 +7,9 @@ on:
       pays:
         description: "Extraits (chemin sous europe/ : code), séparés par des espaces"
         default: "belgium:BE switzerland:CH france:FR"
+      publier:
+        description: "oui = publier cette base dans la branche magot-data (lue par le site de fichiers). Seulement après validation de la fabrication."
+        default: "non"
       reextraire:
         description: "oui = retélécharger OpenStreetMap même si des extraits sont en réserve"
         default: "non"
@@ -90,3 +93,18 @@ jobs:
         run: |
           git config user.name "magot-osm"; git config user.email "magot-osm@users.noreply.github.com"
           git checkout --orphan pilote-int1; git rm -rq --cached .; git add -f pilote; git commit -qm "Fabrication pilote INT-1 du $(cat version.txt)"; git push -f origin pilote-int1
+      - name: Publication dans la branche magot-data (sur demande seulement ; version en service et version précédente)
+        if: github.event.inputs.publier == 'oui'
+        run: |
+          set -e
+          V=$(cat version.txt); mkdir pub; cp -r base/osm pub/osm
+          if git fetch -q --depth 1 origin magot-data 2>/dev/null; then
+            ANC=$(git show FETCH_HEAD:osm/en-service.json | python3 -c "import json,sys; print(json.load(sys.stdin)['version'])")
+            if [ "$ANC" != "$V" ]; then git archive FETCH_HEAD "osm/$ANC" | tar -x -C pub; echo "version précédente gardée : $ANC"; fi
+          fi
+          printf '/*\n  Access-Control-Allow-Origin: *\n  X-Content-Type-Options: nosniff\n/osm/en-service.json\n  Cache-Control: no-cache\n/osm/*/*\n  Cache-Control: public, max-age=31536000, immutable\n' > pub/_headers
+          printf '<!doctype html><meta charset="utf-8"><title>magot-data</title><p>Données © les contributeurs d’OpenStreetMap, licence ODbL 1.0. Version en service : %s.</p>\n' "$V" > pub/index.html
+          cd pub; find . -type f | wc -l; du -sh .
+          git init -q -b magot-data; git config user.name "magot-osm"; git config user.email "magot-osm@users.noreply.github.com"
+          git add -A; git commit -qm "Base OpenStreetMap $V"; git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" magot-data
+
