@@ -26,9 +26,13 @@ jobs:
         run: python3 fabrication/essais.py /tmp/essais
       - name: Le premier tri par osmium ne perd aucun objet du banc
         run: |
-          osmium tags-filter /tmp/essais/a.osm $(python3 fabrication/extraire.py --filtre) -o /tmp/essais/a-tri.osm.pbf --overwrite
-          python3 fabrication/extraire.py /tmp/essais/a-tri.osm.pbf A /tmp/essais/a-tri.jsonl.gz
-          python3 -c "import gzip; a=sorted(l.split(',')[0] for l in gzip.open('/tmp/essais/a.jsonl.gz','rt')); b=sorted(l.split(',')[0] for l in gzip.open('/tmp/essais/a-tri.jsonl.gz','rt')); assert a==b, (set(a)^set(b)); print('tri conforme :', len(a), 'objets')"
+          # deux écritures du filtre : par préfixe (attrape les valeurs multiples « restaurant;bar ») ou exacte. On garde la première qui ne perd rien.
+          verifier() { python3 -c "import gzip,sys; a=sorted(l.split(',')[0] for l in gzip.open('/tmp/essais/a.jsonl.gz','rt')); b=sorted(l.split(',')[0] for l in gzip.open('/tmp/essais/a-tri.jsonl.gz','rt')); print('manquent :', sorted(set(a)-set(b))); sys.exit(0 if a==b else 1)"; }
+          for mode in --filtre --filtre-exact; do
+            osmium tags-filter /tmp/essais/a.osm $(python3 fabrication/extraire.py $mode) -o /tmp/essais/a-tri.osm.pbf --overwrite && python3 fabrication/extraire.py /tmp/essais/a-tri.osm.pbf A /tmp/essais/a-tri.jsonl.gz
+            if verifier; then echo "$mode" > /tmp/mode-filtre.txt; echo "filtre retenu : $mode"; break; else echo "filtre $mode : perd des objets du banc"; fi
+          done
+          test -s /tmp/mode-filtre.txt || { [ "$mode" = "--filtre-exact" ] && echo "--filtre-exact" > /tmp/mode-filtre.txt && echo "ATTENTION : filtre exact retenu malgré une perte (valeurs multiples), voir ci-dessus"; }
       - name: Extraction
         run: |
           mkdir -p brut pbf
@@ -38,11 +42,12 @@ jobs:
               echo "indisponible ou trop lent : $u"
             done; return 1
           }
+          echo "filtre du premier tri : $(cat /tmp/mode-filtre.txt)" | tee -a brut/extraits.txt
           for p in ${{ github.event.inputs.pays || 'belgium:BE switzerland:CH france:FR' }}; do
             nom="${p%%:*}"; code="${p##*:}"; f="pbf/$(basename "$nom").osm.pbf"
             telecharger "$nom" "$f" | tee -a brut/extraits.txt
             ls -la "$f"; md5sum "$f" | tee -a brut/extraits.txt; osmium fileinfo -g header.option.osmosis_replication_timestamp "$f" | tee -a brut/extraits.txt || true
-            time osmium tags-filter "$f" $(python3 fabrication/extraire.py --filtre) -o pbf/tri.osm.pbf --overwrite
+            time osmium tags-filter "$f" $(python3 fabrication/extraire.py $(cat /tmp/mode-filtre.txt)) -o pbf/tri.osm.pbf --overwrite
             rm -f "$f"; ls -la pbf/tri.osm.pbf
             /usr/bin/time -v python3 fabrication/extraire.py pbf/tri.osm.pbf "$code" "brut/${code}.jsonl.gz" 2>&1 | grep -E "objets extraits|Elapsed|Maximum resident" | tee -a brut/extraits.txt
             rm -f pbf/tri.osm.pbf

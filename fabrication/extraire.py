@@ -10,8 +10,10 @@ VAL = {k: list(T["tab"][k]) for k in CLES}; VAL["shop"] = VAL["shop"] + T["super
 GARDE = ["name", "old_name", "disused", "abandoned", "end_date", "opening_hours", "memorial", "cuisine", "stars", "wikidata", "phone", "contact:phone", "website", "contact:website",
          "addr:housenumber", "addr:street", "addr:place", "addr:postcode", "addr:city", "addr:country", "operator", "brand"] + CLES + [p + ":" + k for p in PREF for k in CLES]
 
-def filtre():   # « valeur* » : attrape aussi « restaurant;bar » (valeurs multiples) ; le tri exact est refait ensuite
-    return " ".join("nwr/" + p + k + "=" + ",".join(v + "*" for v in VAL[k]) for k in CLES for p in [""] + [x + ":" for x in PREF])
+def filtre(exact=False):
+    # exact : « clé=v1,v2 » (valeurs exactes). Sinon une expression par valeur, « clé=valeur* », qui attrape aussi « restaurant;bar » ; le tri exact est refait ensuite.
+    if exact: return " ".join("nwr/" + p + k + "=" + ",".join(VAL[k]) for k in CLES for p in [""] + [x + ":" for x in PREF])
+    return " ".join("nwr/" + p + k + "=" + v + "*" for k in CLES for p in [""] + [x + ":" for x in PREF] for v in VAL[k])
 
 def utile(t):
     for k in CLES:
@@ -57,4 +59,5 @@ def main(src, code, dst):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--filtre"]: print(filtre())
+    elif sys.argv[1:2] == ["--filtre-exact"]: print(filtre(True))
     else: main(*sys.argv[1:4])
