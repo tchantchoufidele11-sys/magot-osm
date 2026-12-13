@@ -33,6 +33,11 @@ jobs:
             if verifier; then echo "$mode" > /tmp/mode-filtre.txt; echo "filtre retenu : $mode"; break; else echo "filtre $mode : perd des objets du banc"; fi
           done
           test -s /tmp/mode-filtre.txt || { [ "$mode" = "--filtre-exact" ] && echo "--filtre-exact" > /tmp/mode-filtre.txt && echo "ATTENTION : filtre exact retenu malgré une perte (valeurs multiples), voir ci-dessus"; }
+      - name: Contours des pays (geoBoundaries ; à défaut Natural Earth) et contrôle sur des lieux connus
+        run: |
+          curl -fsSL -o ne.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson
+          python3 fabrication/contours.py pays.geojson ne.geojson FRA:FR BEL:BE CHE:CH DEU:DE ITA:IT ESP:ES LUX:LU NLD:NL AUT:AT LIE:LI MCO:MC AND:AD GBR:GB | tee contours.txt
+          ls -la pays.geojson; python3 fabrication/controle-contours.py pays.geojson | tee -a contours.txt
       - name: Extraction
         run: |
           mkdir -p brut pbf
@@ -52,11 +57,6 @@ jobs:
             /usr/bin/time -v python3 fabrication/extraire.py pbf/tri.osm.pbf "$code" "brut/${code}.jsonl.gz" 2>&1 | grep -E "objets extraits|Elapsed|Maximum resident" | tee -a brut/extraits.txt
             rm -f pbf/tri.osm.pbf
           done
-      - name: Contours des pays (geoBoundaries ; à défaut Natural Earth) et contrôle sur des lieux connus
-        run: |
-          curl -fsSL -o ne.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson
-          python3 fabrication/contours.py pays.geojson ne.geojson FRA:FR BEL:BE CHE:CH DEU:DE ITA:IT ESP:ES LUX:LU NLD:NL AUT:AT LIE:LI MCO:MC AND:AD GBR:GB | tee contours.txt
-          ls -la pays.geojson; python3 fabrication/controle-contours.py pays.geojson | tee -a contours.txt
       - name: Fabrication
         run: |
           V=$(date -u +%F)
