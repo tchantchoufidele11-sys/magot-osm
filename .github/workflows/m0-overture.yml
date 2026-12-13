@@ -1,0 +1,45 @@
+# MAGOT-OVERTURE-1 — mesure M0 : lieux Overture Maps autour de six villes. Résultat dans la branche « mesure-overture ». Aucun secret.
+name: Mesure M0 Overture
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["overture/**", ".github/workflows/m0-overture.yml"]
+permissions:
+  contents: write
+concurrency: mesure-overture
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install overturemaps pyarrow
+      - name: Téléchargement par zone (rectangle autour du centre) et extraction
+        run: |
+          mkdir -p sortie-overture pq
+          overturemaps --help | head -5 || true
+          # clé latitude longitude rayon_km
+          while read cle lat lng km; do
+            read o s e n < <(python3 -c "import math,sys; la,lo,km=float('$lat'),float('$lng'),float('$km'); d=km/111.0; dl=km/(111.0*math.cos(la*math.pi/180)); print(lo-dl, la-d, lo+dl, la+d)")
+            echo "== $cle : bbox $o,$s,$e,$n"
+            time overturemaps download --bbox="$o,$s,$e,$n" -f geoparquet --type=place -o "pq/$cle.parquet"
+            ls -la "pq/$cle.parquet"
+            python3 overture/extraire.py "pq/$cle.parquet" "$cle" "$lat" "$lng" "$km" "sortie-overture/$cle.json.gz" | tee -a sortie-overture/zones.txt
+          done <<'ZONES'
+          saint-valery 50.1856 1.6326 10
+          abbeville 50.1054 1.8332 10
+          paris 48.8566 2.3522 10
+          bruges 51.2093 3.2247 10
+          bruxelles 50.8467 4.3525 10
+          geneve 46.2044 6.1432 10
+          ZONES
+          pip show overturemaps | grep -i version | tee -a sortie-overture/zones.txt
+          date -u +%FT%TZ > sortie-overture/date.txt; ls -la sortie-overture
+      - name: Enregistrement dans la branche mesure-overture
+        run: |
+          git config user.name "magot-osm"; git config user.email "magot-osm@users.noreply.github.com"
+          git checkout --orphan mesure-overture; git rm -rq --cached .; git add -f sortie-overture
+          git commit -qm "Mesure M0 Overture du $(cat sortie-overture/date.txt)"; git push -f origin mesure-overture
