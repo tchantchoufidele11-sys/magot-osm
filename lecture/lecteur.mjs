@@ -18,16 +18,47 @@ export function distMax(lat, lng, b) { return Math.max(km(lat, lng, b[1], b[0]),
 export function casesDe(index, lat, lng, rayon) {
   return index.cases.map(c => ({ c, dmin: distMin(lat, lng, c.bbox) })).filter(x => x.dmin <= rayon).sort((a, b) => a.dmin - b.dmin || (a.c.case < b.c.case ? -1 : 1));
 }
-const apres = (d, id, cur) => !cur || d > cur.d + 1e-9 || (Math.abs(d - cur.d) <= 1e-9 && String(id) > String(cur.id));
-/* Une page. req : { lat, lng, km, jeu, limite = 400, budget = 8 (cases lues au plus par appel), curseur }.
-   Rend { etat : 'ok' | 'vide' | 'non_couvert' | 'interrompu', raison, lignes (chaque ligne suivie de sa distance en km), curseur, version, lues, octets }.
-   « ok » avec un curseur = il y a une suite ; « ok » sans curseur = liste complète. Une recherche interrompue n'est jamais « vide ». */
+/* Curseur : { v : version, d : distance, id }.
+   - id renseigné : tout ce qui est à moins de d, et à la distance d jusqu'à cet identifiant compris, est livré ;
+   - id nul : tout ce qui est STRICTEMENT à moins de d est livré, rien à d ni au-delà (frontière d'une case non lue ou illisible).
+   Aucune marge numérique : une fiche posée exactement sur le centre (distance 0) ou sur une frontière n'est ni perdue ni doublée (audit GPT d'INT-2). */
+const apres = (d, id, cur) => !cur || (cur.id === null ? d >= cur.d : (d > cur.d || (d === cur.d && String(id) > String(cur.id))));
+
+/* Couverture : territoires réellement couverts par la base (fichier couverture.json de la fabrication), indépendamment des établissements. */
+function dansAnneau(R, x, y) { let d = false; for (let k = 0; k < R.length - 1; k++) { const x1 = R[k][0], y1 = R[k][1], x2 = R[k + 1][0], y2 = R[k + 1][1]; if ((y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1) d = !d; } return d; }
+export function couvert(cv, lat, lng) { return cv.polygones.some(R => dansAnneau(R, lng, lat)); }
+/* distance en km du point au bord de la couverture (plan local, suffisant pour comparer à un rayon de recherche) */
+export function distBord(cv, lat, lng) {
+  const kx = 111.195 * Math.cos(lat * RAD), ky = 111.195; let m = Infinity;
+  for (const A of cv.polygones) for (let k = 0; k < A.length - 1; k++) {
+    const ax = (A[k][0] - lng) * kx, ay = (A[k][1] - lat) * ky, bx = (A[k + 1][0] - lng) * kx, by = (A[k + 1][1] - lat) * ky, dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+    const t = L ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L)) : 0, px = ax + t * dx, py = ay + t * dy, d = px * px + py * py; if (d < m) m = d;
+  }
+  return Math.sqrt(m);
+}
+/* « entiere » : tout le cercle de recherche est en territoire couvert ; « partielle » : le centre est couvert mais le cercle déborde (liste incomplète
+   au-delà de la frontière) ; « hors » : le centre est hors couverture (des fiches du territoire couvert peuvent quand même se trouver dans le rayon). */
+export function couvertureDe(cv, lat, lng, rayon) { if (!couvert(cv, lat, lng)) return 'hors'; return distBord(cv, lat, lng) >= rayon ? 'entiere' : 'partielle'; }
+
+/* Mémoire bornée des cases, pour le téléphone : au plus maxCases cases ET au plus maxOctets octets (taille des fichiers lus) ; la plus anciennement utilisée sort. */
+export function memoire(lire, maxCases, maxOctets = Infinity) {
+  const M = new Map(); const st = { lectures: 0, relectures: 0, octets: 0, pic: 0, vus: new Set() };
+  const f = async (jeu, k) => { const cle = jeu + '/' + k; if (M.has(cle)) { const v = M.get(cle); M.delete(cle); M.set(cle, v); return v; }
+    const v = await lire(jeu, k); st.lectures++; if (st.vus.has(cle)) st.relectures++; st.vus.add(cle); M.set(cle, v); st.octets += v.octets || 0;
+    while (M.size > 1 && (M.size > maxCases || st.octets > maxOctets)) { const a = M.keys().next().value; st.octets -= M.get(a).octets || 0; M.delete(a); }
+    st.pic = Math.max(st.pic, st.octets); return v; };
+  f.st = st; f.taille = () => M.size; return f;
+}
+
+/* Une page. req : { lat, lng, km, jeu, limite = 400, budget = 8 (cases NOUVELLES lues au plus par appel), curseur, filtre (fonction sur une ligne, facultative) }.
+   Rend { etat : 'ok' | 'vide' | 'non_couvert' | 'interrompu', raison, couverture : 'entiere' | 'partielle' | 'hors', lignes (chaque ligne suivie de sa distance
+   en km), curseur, version, lues, octets }. « ok » avec un curseur = il y a une suite ; « ok » sans curseur = liste complète. Une recherche interrompue
+   n'est jamais « vide ». « vide » = centre en territoire couvert, aucune fiche dans le rayon ; « non_couvert » = centre hors des territoires de la base, aucune fiche. */
 export async function page(ctx, req) {
-  const { lat, lng, jeu } = req, rayon = req.km, limite = req.limite || 400, budget = req.budget || 8; let cur = req.curseur || null;
-  let index; try { index = await ctx.index(jeu); } catch (e) { return { etat: 'interrompu', raison: 'index illisible', lignes: [], curseur: cur, lues: [], octets: 0 }; }
+  const { lat, lng, jeu } = req, rayon = req.km, limite = req.limite || 400, budget = req.budget || 8, filtre = req.filtre || null; const cur = req.curseur || null;
+  let index, cv; try { index = await ctx.index(jeu); cv = await ctx.couverture(); } catch (e) { return { etat: 'interrompu', raison: 'index ou couverture illisible', lignes: [], curseur: cur, lues: [], octets: 0 }; }
   if (cur && cur.v !== index.version) return { etat: 'interrompu', raison: 'version', lignes: [], curseur: null, version: index.version, lues: [], octets: 0 };   /* les données ont changé : reprendre au début */
-  const C = casesDe(index, lat, lng, rayon);
-  if (!C.length) { const proche = index.cases.some(c => distMin(lat, lng, c.bbox) <= Math.max(rayon, 60)); return { etat: proche ? 'vide' : 'non_couvert', lignes: [], curseur: null, version: index.version, lues: [], octets: 0 }; }
+  const couverture = couvertureDe(cv, lat, lng, rayon), C = casesDe(index, lat, lng, rayon);
   const cand = [], vus = new Set(), lues = []; let octets = 0, n = 0, i = 0, panne = null, front = Infinity, dern = -1;
   for (; i < C.length; i++) {
     const { c, dmin } = C[i];
@@ -35,26 +66,24 @@ export async function page(ctx, req) {
     /* une case à cheval sur le curseur (elle commence avant lui et finit après) doit être relue pour livrer la suite : elle ne compte pas dans le budget,
        qui ne borne que les cases nouvelles ; chaque appel lit donc au moins une case nouvelle et la recherche avance toujours */
     const oblig = !!cur && dmin <= cur.d;
-    if (!oblig && n >= budget && dmin > dern + 1e-9) { front = dmin; break; }   /* des cases à la même distance sont lues ensemble, sinon le curseur n'avancerait pas */
+    if (!oblig && n >= budget && dmin > dern) { front = dmin; break; }       /* des cases à la même distance sont lues ensemble */
     let f; try { f = await ctx.lireCase(jeu, c.case); } catch (e) { panne = c.case; front = dmin; break; }
     if (!oblig) { n++; dern = dmin; } lues.push(c.case); octets += f.octets || 0;
-    for (const l of f.lignes) { const d = km(lat, lng, l[2], l[3]); if (d <= rayon && apres(d, l[0], cur) && !vus.has(l[0])) { vus.add(l[0]); cand.push([d, l]); } }
+    for (const l of f.lignes) { if (filtre && !filtre(l)) continue; const d = km(lat, lng, l[2], l[3]); if (d <= rayon && apres(d, l[0], cur) && !vus.has(l[0])) { vus.add(l[0]); cand.push([d, l]); } }
     front = i + 1 < C.length ? C[i + 1].dmin : Infinity;
-    if (cand.filter(x => x[0] < front).length >= limite) { i++; break; }
+    let surs = 0; for (const x of cand) if (x[0] < front) surs++;
+    if (surs >= limite) { i++; break; }
   }
   const fini = i >= C.length && !panne; if (fini) front = Infinity;
-  cand.sort((a, b) => a[0] - b[0] || (String(a[1][0]) < String(b[1][0]) ? -1 : 1));
-  const surs = cand.filter(x => x[0] < front), livre = surs.slice(0, limite), reste = surs.length > livre.length || !fini;
+  cand.sort((a, b) => a[0] - b[0] || (String(a[1][0]) < String(b[1][0]) ? -1 : (String(a[1][0]) > String(b[1][0]) ? 1 : 0)));
+  const surs = cand.filter(x => x[0] < front), livre = surs.slice(0, limite);
   const lignes = livre.map(x => x[1].concat([Math.round(x[0] * 1e6) / 1e6]));
   let curseur = null;
-  if (reste) {
-    if (surs.length > livre.length) { const x = livre[livre.length - 1]; curseur = { v: index.version, d: x[0], id: x[1][0] }; }
-    /* tout ce qui est plus proche que la prochaine case non lue est livré : le curseur avance jusqu'à cette distance, même sans ligne (progrès garanti) */
-    else curseur = { v: index.version, d: Math.max(front - 1e-7, cur ? cur.d : 0), id: '￿' };
-  }
-  const sortie = { lignes, curseur, version: index.version, lues, octets };
+  if (surs.length > livre.length) { const x = livre[livre.length - 1]; curseur = { v: index.version, d: x[0], id: x[1][0] }; }
+  else if (!fini) curseur = (cur && front <= cur.d) ? cur : { v: index.version, d: front, id: null };   /* une panne en deçà du curseur ne le fait pas reculer ; sinon tout ce qui est strictement plus proche que la prochaine case non lue est livré */
+  const sortie = { couverture, lignes, curseur, version: index.version, lues, octets };
   if (panne) return Object.assign({ etat: 'interrompu', raison: 'case illisible : ' + panne }, sortie);
-  if (!cur && fini && !lignes.length) return Object.assign({ etat: 'vide' }, sortie);
+  if (!cur && fini && !lignes.length) return Object.assign({ etat: couverture === 'hors' ? 'non_couvert' : 'vide' }, sortie);
   return Object.assign({ etat: 'ok' }, sortie);
 }
 /* toutes les pages, pour les bancs et les mesures */

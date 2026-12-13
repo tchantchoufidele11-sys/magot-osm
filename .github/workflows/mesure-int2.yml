@@ -6,7 +6,7 @@ permissions: { contents: write, actions: read }
 jobs:
   mesure:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - uses: actions/checkout@v4
