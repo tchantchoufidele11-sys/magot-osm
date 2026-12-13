@@ -1,0 +1,28 @@
+# MAGOT-PHOTOS-GRATUITES — mesure M0 : photos de rue libres (Panoramax) autour des hôtels et restaurants de trois zones. Aucun secret.
+name: Mesure M0 Photos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["photos/**", ".github/workflows/m0-photos.yml"]
+permissions:
+  contents: write
+concurrency: mesure-photos
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow numpy
+      - name: Lieux OpenStreetMap (branches de mesure)
+        run: |
+          git fetch --depth 1 origin mesure-m0 && git show FETCH_HEAD:sortie/FR.json.gz > /tmp/hFR.json.gz && git show FETCH_HEAD:sortie/BE.json.gz > /tmp/hBE.json.gz
+          git fetch --depth 1 origin mesure-m0-explore && git show FETCH_HEAD:sortie-explore/FR.json.gz > /tmp/eFR.json.gz && git show FETCH_HEAD:sortie-explore/BE.json.gz > /tmp/eBE.json.gz
+          ls -la /tmp/*.json.gz
+      - run: python3 photos/mesure-panoramax.py /tmp/hFR.json.gz /tmp/hBE.json.gz /tmp/eFR.json.gz /tmp/eBE.json.gz sortie-photos
+      - run: |
+          du -sh sortie-photos; git config user.name "magot-osm"; git config user.email "magot-osm@users.noreply.github.com"
+          git checkout --orphan mesure-photos; git rm -rq --cached .; git add -f sortie-photos; git commit -qm "Mesure M0 Photos (Panoramax)"; git push -f origin mesure-photos
