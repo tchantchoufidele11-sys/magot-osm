@@ -1,0 +1,29 @@
+name: Mesure de lecture INT-2
+on:
+  workflow_dispatch:
+  workflow_run: { workflows: ["Fabrication pilote INT-1"], types: [completed] }
+permissions: { contents: write, actions: read }
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Banc du lecteur (données fabriquées)
+        run: set -o pipefail; node lecture/banc-lecteur.mjs | tee banc-lecteur.txt
+      - name: Base pilote de la dernière fabrication réussie
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -o pipefail
+          ID=$(gh run list --workflow fabrication.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId'); echo "fabrication : $ID" | tee origine.txt
+          gh run download "$ID" -n base-osm-pilote -D art; mkdir base; unzip -q art/base-osm-pilote.zip -d base; ls base/osm | tee -a origine.txt
+      - name: Mesure
+        run: set -o pipefail; node lecture/mesure.mjs "base/osm/$(ls base/osm | tail -1)" | tee mesure-lecture.txt
+      - name: Enregistrement
+        run: |
+          mkdir -p int2; cp banc-lecteur.txt origine.txt mesure-lecture.txt int2/
+          git config user.name "magot-osm"; git config user.email "magot-osm@users.noreply.github.com"
+          git checkout --orphan mesure-int2; git rm -rq --cached .; git add -f int2; git commit -qm "Mesure de lecture INT-2"; git push -f origin mesure-int2
