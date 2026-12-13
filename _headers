@@ -1,0 +1,7 @@
+/*
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+/osm/en-service.json
+  Cache-Control: no-cache
+/osm/2*
+  Cache-Control: public, max-age=31536000, immutable

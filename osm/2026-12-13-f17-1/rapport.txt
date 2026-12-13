@@ -1,0 +1,30 @@
+# MAGOT-INTERNATIONAL-1 — INT-1, fabrication pilote OpenStreetMap, version 2026-12-13-f17-1
+extraits : {'BE.jsonl.gz': 137943, 'CH.jsonl.gz': 117247, 'FR.jsonl.gz': 823754} | objets distincts : 1049450 | objets présents dans plusieurs extraits : 29494
+
+  ancienne activité fermée d'un objet occupé par autre chose, gardée sous son ancien nom : 209
+  heb : fermeture sans nom (non identifiable), écartée : 376
+  heb : fiches écrites : 66648
+  heb : objets extraits : 78294
+  heb : pays non couvert par cette fabrication (bande frontalière d'un extrait), écarté : 1090
+  heb : sans nom, écarté : 10180
+  lieux : fermeture sans nom (non identifiable), écartée : 9577
+  lieux : fiches écrites : 617874
+  lieux : objets extraits : 971167
+  lieux : pays non couvert par cette fabrication (bande frontalière d'un extrait), écarté : 7609
+  lieux : sans nom, écarté : 336107
+  objet à deux fiches : activité actuelle ouverte dans un jeu, ancienne activité fermée dans l'autre : 43
+  étiquette hors table de l'app : écarté : 32
+  fermetures gardées : {'heb ferme:abandoned': 36, 'heb ferme:closed': 9, 'heb ferme:date': 4, 'heb ferme:demolished': 4, 'heb ferme:disused': 641, 'heb ferme:horaires': 24, 'heb ferme:marque': 26, 'heb ferme:razed': 2, 'heb ferme:removed': 4, 'heb ferme:was': 215, 'lieux ferme:abandoned': 101, 'lieux ferme:closed': 109, 'lieux ferme:date': 572, 'lieux ferme:demolished': 58, 'lieux ferme:disused': 11697, 'lieux ferme:horaires': 362, 'lieux ferme:marque': 336, 'lieux ferme:razed': 45, 'lieux ferme:removed': 31, 'lieux ferme:was': 4725}
+  dates de fin futures (gardées ouvertes) : 20
+  noms numériques, hébergement : {'nom numérique isolé (moins de cinq voisins numériques à 300 m) : fiche normale': 20, 'cinq voisins numériques mais aucune preuve commune : fiche normale': 936, 'unité marquée (preuve : operator)': 22}
+
+  couverture : 3 contour(s), 2006 points, 34 ko
+
+== jeu « heb » : 66648 fiches, 376 fichiers, 12.7 Mo | par fichier : médiane 24 ko, 90e centile 65 ko, maximum 245 ko | fichiers au-dessus du seuil de 300 ko : 0
+   cases par niveau (1 = 0,5° ; chaque niveau coupe en quatre) : {1: 362, 2: 6, 3: 8}
+   fiches par pays : {'AD': 26, 'AT': 17, 'BE': 5185, 'CH': 7999, 'DE': 320, 'ES': 69, 'FR': 52742, 'IT': 123, 'LI': 11, 'LU': 25, 'MC': 16, 'NL': 115}
+   pays incertain (à moins de ~1 km d'un contour) : 1401 | dont trois pays possibles ou plus : 14 | pays déclaré différent du pays calculé : 0
+== jeu « lieux » : 617874 fiches, 1082 fichiers, 113.6 Mo | par fichier : médiane 87 ko, 90e centile 222 ko, maximum 299 ko | fichiers au-dessus du seuil de 300 ko : 0
+   cases par niveau (1 = 0,5° ; chaque niveau coupe en quatre) : {1: 271, 2: 321, 3: 187, 4: 124, 5: 71, 6: 76, 7: 32}
+   fiches par pays : {'AD': 43, 'AT': 202, 'BE': 76676, 'CH': 63539, 'DE': 2825, 'ES': 596, 'FR': 472155, 'IT': 498, 'LI': 66, 'LU': 463, 'MC': 353, 'NL': 458}
+   pays incertain (à moins de ~1 km d'un contour) : 11012 | dont trois pays possibles ou plus : 225 | pays déclaré différent du pays calculé : 1
