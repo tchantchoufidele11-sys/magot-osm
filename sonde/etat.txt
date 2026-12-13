@@ -1,0 +1,16 @@
+api.panoramax.xyz configuration 404
+api.panoramax.xyz bbox svs 200 26
+api.panoramax.xyz bbox abbeville 200 26
+api.panoramax.xyz bbox bruges 200 40492
+api.panoramax.xyz place abbeville 200 26
+panoramax.openstreetmap.fr configuration 200
+panoramax.openstreetmap.fr bbox svs 200 170
+panoramax.openstreetmap.fr bbox abbeville 200 170
+panoramax.openstreetmap.fr bbox bruges 200 30346
+panoramax.openstreetmap.fr place abbeville 200 170
+panoramax.ign.fr configuration 200
+panoramax.ign.fr bbox svs 200 160
+panoramax.ign.fr bbox abbeville 200 160
+panoramax.ign.fr bbox bruges 200 160
+panoramax.ign.fr place abbeville 200 160
+swagger 200 185153
