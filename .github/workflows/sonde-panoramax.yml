@@ -1,0 +1,30 @@
+# MAGOT-PHOTOS-GRATUITES — sonde : forme des réponses de Panoramax (aucune clé). Résultat dans la branche « sonde-panoramax ».
+name: Sonde Panoramax
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/sonde-panoramax.yml"]
+permissions:
+  contents: write
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p sonde; cd sonde; A="magot-osm (mesure ponctuelle)"
+          for h in api.panoramax.xyz panoramax.openstreetmap.fr panoramax.ign.fr; do
+            curl -sS -m 40 -A "$A" -o "conf-$h.json" -w "$h configuration %{http_code}\n" "https://$h/api/configuration" | tee -a etat.txt || true
+            # Saint-Valery (quai Blavet), Abbeville (place du Pilori), Bruges (Markt) : rectangle de 100 m
+            curl -sS -m 40 -A "$A" -o "bbox-svs-$h.json" -w "$h bbox svs %{http_code} %{size_download}\n" "https://$h/api/search?bbox=1.6400,50.1870,1.6420,50.1882&limit=5" | tee -a etat.txt || true
+            curl -sS -m 40 -A "$A" -o "bbox-abb-$h.json" -w "$h bbox abbeville %{http_code} %{size_download}\n" "https://$h/api/search?bbox=1.8322,50.1048,1.8342,50.1060&limit=5" | tee -a etat.txt || true
+            curl -sS -m 40 -A "$A" -o "bbox-bru-$h.json" -w "$h bbox bruges %{http_code} %{size_download}\n" "https://$h/api/search?bbox=3.2235,51.2080,3.2255,51.2092&limit=5" | tee -a etat.txt || true
+            curl -sS -m 40 -A "$A" -o "place-abb-$h.json" -w "$h place abbeville %{http_code} %{size_download}\n" "https://$h/api/search?place_position=1.8332,50.1054&place_distance=3-30&place_fov_tolerance=30&limit=5" | tee -a etat.txt || true
+          done
+          curl -sS -m 40 -A "$A" -o swagger.json -w "swagger %{http_code} %{size_download}\n" "https://panoramax.ign.fr/api/docs/specs.json" | tee -a etat.txt || true
+          ls -la
+      - run: |
+          git config user.name "magot-osm"; git config user.email "magot-osm@users.noreply.github.com"
+          git checkout --orphan sonde-panoramax; git rm -rq --cached .; git add -f sonde; git commit -qm "Sonde Panoramax"; git push -f origin sonde-panoramax
