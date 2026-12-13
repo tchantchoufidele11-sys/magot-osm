@@ -1,0 +1,65 @@
+# MAGOT-INTERNATIONAL-1, INT-1 — fabrication pilote de la base OpenStreetMap (hébergements et lieux d'Explore), France, Belgique, Suisse.
+# Aucun secret, aucun dépôt sur un site. Résultat : un fichier à télécharger (onglet Actions) et la branche « pilote-int1 » (rapport, index, échantillon).
+name: Fabrication pilote INT-1
+on:
+  workflow_dispatch:
+    inputs:
+      pays:
+        description: "Extraits (chemin sous europe/ : code), séparés par des espaces"
+        default: "belgium:BE switzerland:CH france:FR"
+  push:
+    branches: [main]
+    paths: ["fabrication/**", ".github/workflows/fabrication.yml"]
+permissions:
+  contents: write
+concurrency: fabrication
+jobs:
+  fabrication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install osmium shapely && sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool && osmium --version | head -1
+      - name: Banc de la fabrication (données fabriquées à la main)
+        run: python3 fabrication/essais.py /tmp/essais
+      - name: Le premier tri par osmium ne perd aucun objet du banc
+        run: |
+          osmium tags-filter /tmp/essais/a.osm $(python3 fabrication/extraire.py --filtre) -o /tmp/essais/a-tri.osm.pbf --overwrite
+          python3 fabrication/extraire.py /tmp/essais/a-tri.osm.pbf A /tmp/essais/a-tri.jsonl.gz
+          python3 -c "import gzip; a=sorted(l.split(',')[0] for l in gzip.open('/tmp/essais/a.jsonl.gz','rt')); b=sorted(l.split(',')[0] for l in gzip.open('/tmp/essais/a-tri.jsonl.gz','rt')); assert a==b, (set(a)^set(b)); print('tri conforme :', len(a), 'objets')"
+      - name: Extraction
+        run: |
+          mkdir -p brut pbf
+          telecharger() {   # extraits de l'association OpenStreetMap France d'abord ; sinon Geofabrik. Mêmes données OSM. Abandon si le débit reste sous 2 Mo/s pendant 60 s
+            for u in "https://download.openstreetmap.fr/extracts/europe/$1-latest.osm.pbf" "https://download.geofabrik.de/europe/$1-latest.osm.pbf"; do
+              curl -fL -sS --retry 1 --retry-connrefused --retry-delay 10 --connect-timeout 30 --speed-limit 2000000 --speed-time 60 -A "magot-osm (fabrication pilote)" -o "$2" "$u" && echo "source : $u" && return 0
+              echo "indisponible ou trop lent : $u"
+            done; return 1
+          }
+          for p in ${{ github.event.inputs.pays || 'belgium:BE switzerland:CH france:FR' }}; do
+            nom="${p%%:*}"; code="${p##*:}"; f="pbf/$(basename "$nom").osm.pbf"
+            telecharger "$nom" "$f" | tee -a brut/extraits.txt
+            ls -la "$f"; md5sum "$f" | tee -a brut/extraits.txt; osmium fileinfo -g header.option.osmosis_replication_timestamp "$f" | tee -a brut/extraits.txt || true
+            time osmium tags-filter "$f" $(python3 fabrication/extraire.py --filtre) -o pbf/tri.osm.pbf --overwrite
+            rm -f "$f"; ls -la pbf/tri.osm.pbf
+            /usr/bin/time -v python3 fabrication/extraire.py pbf/tri.osm.pbf "$code" "brut/${code}.jsonl.gz" 2>&1 | grep -E "objets extraits|Elapsed|Maximum resident" | tee -a brut/extraits.txt
+            rm -f pbf/tri.osm.pbf
+          done
+      - name: Contours des pays (Natural Earth, domaine public)
+        run: curl -fsSL -o pays.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson && ls -la pays.geojson
+      - name: Fabrication
+        run: |
+          V=$(date -u +%F)
+          /usr/bin/time -v python3 fabrication/fabriquer.py base pays.geojson "$V" brut/[A-Z][A-Z].jsonl.gz 2> temps.txt; grep -E "Elapsed|Maximum resident" temps.txt
+          echo "$V" > version.txt; du -sh base; find base -name "c*.json" | wc -l
+          mkdir -p pilote/echantillon; python3 fabrication/echantillon.py "base/osm/$V" pilote/echantillon | tee pilote/echantillon.txt
+          cp "base/osm/$V/rapport.txt" "base/osm/$V/manifeste.json" brut/extraits.txt pilote/; mkdir -p pilote/index; cp "base/osm/$V/heb/index.json" pilote/index/heb-index.json; cp "base/osm/$V/lieux/index.json" pilote/index/lieux-index.json
+          gzip -9 pilote/manifeste.json; (cd base && zip -qr ../base-osm-pilote.zip .); ls -la base-osm-pilote.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: base-osm-pilote, path: base-osm-pilote.zip, retention-days: 30 }
+      - name: Enregistrement dans la branche pilote-int1
+        run: |
+          git config user.name "magot-osm"; git config user.email "magot-osm@users.noreply.github.com"
+          git checkout --orphan pilote-int1; git rm -rq --cached .; git add -f pilote; git commit -qm "Fabrication pilote INT-1 du $(cat version.txt)"; git push -f origin pilote-int1
