@@ -28,10 +28,11 @@ jobs:
       - name: Extraction
         run: |
           mkdir -p sortie-explore pbf
-          telecharger() {   # Geofabrik d'abord ; s'il ne répond pas ou cale, les extraits de l'association OpenStreetMap France (mêmes données OSM)
-            curl -fL -sS --retry 2 --retry-connrefused --retry-delay 15 --connect-timeout 30 --speed-limit 300000 --speed-time 90 -A "magot-osm (mesure ponctuelle)" -o "$2" "https://download.geofabrik.de/europe/$1-latest.osm.pbf" && echo "source : download.geofabrik.de" && return 0
-            echo "Geofabrik indisponible : essai sur download.openstreetmap.fr"
-            curl -fL -sS --retry 2 --retry-connrefused --retry-delay 15 --connect-timeout 30 --speed-limit 300000 --speed-time 90 -A "magot-osm (mesure ponctuelle)" -o "$2" "https://download.openstreetmap.fr/extracts/europe/$1-latest.osm.pbf" && echo "source : download.openstreetmap.fr"
+          telecharger() {   # extraits de l'association OpenStreetMap France d'abord (rapides le 13 déc.) ; sinon Geofabrik. Mêmes données OSM. Abandon si le débit reste sous 2 Mo/s pendant 60 s
+            for u in "https://download.openstreetmap.fr/extracts/europe/$1-latest.osm.pbf" "https://download.geofabrik.de/europe/$1-latest.osm.pbf"; do
+              curl -fL -sS --retry 1 --retry-connrefused --retry-delay 10 --connect-timeout 30 --speed-limit 2000000 --speed-time 60 -A "magot-osm (mesure ponctuelle)" -o "$2" "$u" && echo "source : $u" && return 0
+              echo "indisponible ou trop lent : $u"
+            done; return 1
           }
           for p in ${{ github.event.inputs.pays || 'belgium:BE france:FR' }}; do
             nom="${p%%:*}"; code="${p##*:}"; f="pbf/$(basename "$nom").osm.pbf"
