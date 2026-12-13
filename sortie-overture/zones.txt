@@ -1,0 +1,7 @@
+saint-valery : 1693 lieux Overture dans 10 km (fichier lu : 1910 lignes)
+abbeville : 2464 lieux Overture dans 10 km (fichier lu : 2625 lignes)
+paris : 369185 lieux Overture dans 10 km (fichier lu : 391011 lignes)
+bruges : 16478 lieux Overture dans 10 km (fichier lu : 18175 lignes)
+bruxelles : 95395 lieux Overture dans 10 km (fichier lu : 99638 lignes)
+geneve : 53693 lieux Overture dans 10 km (fichier lu : 55409 lignes)
+Version: 2.1.2
