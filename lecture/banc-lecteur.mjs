@@ -112,4 +112,13 @@ const dla = m => m / 111195, dlo = (m, lat) => m / (111195 * Math.cos(lat * Math
   B.st.version = 'v2'; const p2 = await page(ctx, { lat: 50.2, lng: 1.6, km: 1, jeu: 'heb' });
   t('L-12', 'contre-test de GPT : même case lue en version 1 (deux fois : une seule lecture), puis les données passent en version 2 : la mémoire est vidée et la lecture rend la version 2, jamais la case gardée de la version 1', p1.lignes[0][1] === 'version 1' && p1b.lignes[0][1] === 'version 1' && l1 === 1 && p2.version === 'v2' && p2.lignes.length === 2 && p2.lignes[0][1] === 'version 2' && m.st.vidages === 1 && B.st.lectures === 2, [p1.lignes, p2.lignes, m.st.vidages, B.st.lectures]);
 }
+{ /* L-13, L-14 : contre-tests de GPT — lectures simultanées */
+  const att = {}; const lire = (jeu, k, version) => new Promise(r => { (att[version + k] = att[version + k] || []).push(() => r({ lignes: [[k, version]], octets: 100 })); });
+  const m = memoire(lire, 16, 1000), tardive = m('j', 'a', 'v1');            /* ancienne recherche, version 1, pas encore arrivée */
+  const nouvelle = m('j', 'a', 'v2'); att['v2a'][0](); const r2 = await nouvelle;   /* la version 2 est chargée entre-temps */
+  att['v1a'][0](); const r1 = await tardive; const apres = await m('j', 'a', 'v2');
+  t('L-13', 'contre-test de GPT : une ancienne lecture (version 1) arrive après le chargement de la version 2 : elle est rendue à son demandeur mais n\'est pas gardée ; la mémoire rend toujours la version 2', r1.lignes[0][1] === 'v1' && r2.lignes[0][1] === 'v2' && apres.lignes[0][1] === 'v2' && m.taille() === 1 && m.st.octets === 100, [r1.lignes, apres.lignes, m.taille(), m.st.octets]);
+  const m2 = memoire(lire, 16, 1000), x = m2('j', 'b', 'v3'), y = m2('j', 'b', 'v3'); att['v3b'].forEach(f => f()); const [rx, ry] = await Promise.all([x, y]);
+  t('L-14', 'contre-test de GPT : deux lectures simultanées du même fichier de 100 octets : une seule case gardée, 100 octets comptés (et non 200), les deux demandeurs reçoivent la case', m2.taille() === 1 && m2.st.octets === 100 && rx.lignes[0][0] === 'b' && ry.lignes[0][0] === 'b', [m2.taille(), m2.st.octets]);
+}
 console.log(ok + '/' + n); process.exit(ok === n ? 0 : 1);

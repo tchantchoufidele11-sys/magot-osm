@@ -48,7 +48,10 @@ export function memoire(lire, maxCases, maxOctets = Infinity) {
   const f = async (jeu, k, version) => {
     if (version !== st.version) { if (M.size) st.vidages++; M.clear(); st.octets = 0; st.vus.clear(); st.version = version; }
     const cle = jeu + '/' + k; if (M.has(cle)) { const v = M.get(cle); M.delete(cle); M.set(cle, v); return v; }
-    const v = await lire(jeu, k, version); st.lectures++; if (st.vus.has(cle)) st.relectures++; st.vus.add(cle); M.set(cle, v); st.octets += v.octets || 0; st.pic = Math.max(st.pic, st.octets);
+    const v = await lire(jeu, k, version); st.lectures++;
+    if (version !== st.version) return v;        /* lecture d'une ancienne recherche, terminée après un changement de version : rendue à son demandeur, jamais gardée */
+    if (M.has(cle)) return M.get(cle);           /* deux lectures simultanées de la même case : une seule est gardée et comptée (audit GPT de r2) */
+    if (st.vus.has(cle)) st.relectures++; st.vus.add(cle); M.set(cle, v); st.octets += v.octets || 0; st.pic = Math.max(st.pic, st.octets);
     while (M.size > 0 && (M.size > maxCases || st.octets > maxOctets)) { const a = M.keys().next().value; st.octets -= M.get(a).octets || 0; M.delete(a); }
     return v; };
   f.st = st; f.taille = () => M.size; return f;
