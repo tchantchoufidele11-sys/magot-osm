@@ -52,6 +52,11 @@ class Pays:
             if self.prep[k].contains(pt): dans.append(self.codes[k])
             if self.larges[k].contains(pt): proches.append(self.codes[k])
         pays = sorted(set(dans))[0] if dans else ""; poss = sorted(set(proches))
+        if not pays and len(poss) == 1: return poss[0], ""   # trait de côte grossier des contours : un seul pays à moins de ~1 km, aucun doute
+        if not pays and not poss:   # îlot, jetée, estuaire : un seul pays à moins de ~5 km
+            loin = sorted(set(self.codes[int(k)] for k in self.arbre.query(pt.buffer(5 * self.marge)) if self.geoms[int(k)].distance(pt) <= 5 * self.marge))
+            if len(loin) == 1: return loin[0], ""
+            return "", ",".join(loin)
         return pays, ("" if (len(poss) <= 1 and pays) else ",".join(poss))   # « pays_possibles » vide = aucun doute
 
 def case_de(lat, lng, niv):
@@ -67,7 +72,7 @@ def decouper(lignes, seuil, niv=1, niv_max=8):
     for l in lignes: G[case_de(l[2], l[3], niv)].append(l)
     out = {}
     for c, L in G.items():
-        if len(texte(L).encode()) > seuil and niv < niv_max and len(L) > 1: out.update(decouper(L, seuil, niv + 1, niv_max))
+        if len(texte(L).encode()) + 700 > seuil and niv < niv_max and len(L) > 1: out.update(decouper(L, seuil, niv + 1, niv_max))   # 700 octets : en-tête du fichier
         else: out[c] = sorted(L, key=lambda l: (l[0][0], int(l[0][1:])))
     return out
 
@@ -96,12 +101,13 @@ def unites(H):
     return bilan
 
 def main(argv):
-    out, geo, version = argv[0], argv[1], argv[2]; rest = argv[3:]; seuil = 300000; precedent = None; accepter = False; fichiers = []
+    out, geo, version = argv[0], argv[1], argv[2]; rest = argv[3:]; seuil = 300000; precedent = None; accepter = False; fichiers = []; couverts = None
     while rest:
         a = rest.pop(0)
         if a == "--seuil": seuil = int(rest.pop(0))
         elif a == "--precedent": precedent = rest.pop(0)
         elif a == "--accepter": accepter = True
+        elif a == "--pays": couverts = set(rest.pop(0).upper().split(","))
         else: fichiers.append(a)
     R = []; P = lambda *a: (R.append(" ".join(str(x) for x in a)), print(*a, flush=True))
     aujourdhui = version[:10]; pays = Pays(geo)
@@ -130,6 +136,10 @@ def main(argv):
             C[jeu + (" : fermeture sans nom (non identifiable), écartée" if etat else " : sans nom, écarté")] += 1; continue
         p, pp = pays.de(lat, lng)
         if not p and not pp: C[jeu + " : hors des contours de pays (mer, hors Europe), gardé sans pays"] += 1
+        # pays couverts par cette fabrication : un extrait national déborde sur ses voisins, dont il ne contient qu'une bande. Une fiche d'un pays
+        # non couvert est écartée (elle ferait croire à une couverture) ; une fiche au pays incertain est gardée si un pays possible est couvert.
+        if couverts is not None and (p or pp) and not ((p in couverts) or (set(pp.split(",")) & couverts)):
+            C[jeu + " : pays non couvert par cette fabrication (bande frontalière d'un extrait), écarté"] += 1; continue
         typ = next((x for x in valeurs(act.get("tourism")) if x in HEB), "") if jeu == "heb" else ""
         tt = {k: act[k] for k in CLES if k in act}
         for k in ("cuisine", "stars", "wikidata", "memorial", "opening_hours", "operator", "brand"):
@@ -142,7 +152,7 @@ def main(argv):
     P("  noms numériques, hébergement :", dict(bu)); P("")
     # 3. lignes, cases, fichiers
     man = {"format": "magot-manifeste/1", "base": "osm", "version": version, "attribution": ATTRIBUTION, "licence": LICENCE, "format_lignes": FORMAT, "champs": CHAMPS, "seuil_octets": seuil,
-           "extraits": par_extrait, "jeux": {}}
+           "extraits": par_extrait, "pays_couverts": sorted(couverts) if couverts else None, "jeux": {}}
     for jeu, objs in J.items():
         L = []
         for o in objs:

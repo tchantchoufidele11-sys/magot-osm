@@ -57,7 +57,7 @@ jobs:
       - name: Fabrication
         run: |
           V=$(date -u +%F)
-          /usr/bin/time -v python3 fabrication/fabriquer.py base pays.geojson "$V" brut/[A-Z][A-Z].jsonl.gz 2> temps.txt; grep -E "Elapsed|Maximum resident" temps.txt
+          /usr/bin/time -v python3 fabrication/fabriquer.py base pays.geojson "$V" --pays "$(ls brut/[A-Z][A-Z].jsonl.gz | xargs -n1 basename | cut -c1-2 | paste -sd,)" brut/[A-Z][A-Z].jsonl.gz 2> temps.txt; grep -E "Elapsed|Maximum resident" temps.txt
           echo "$V" > version.txt; du -sh base; find base -name "c*.json" | wc -l
           mkdir -p pilote/echantillon; python3 fabrication/echantillon.py "base/osm/$V" pilote/echantillon | tee pilote/echantillon.txt
           cp "base/osm/$V/rapport.txt" "base/osm/$V/manifeste.json" brut/extraits.txt pilote/; mkdir -p pilote/index; cp "base/osm/$V/heb/index.json" pilote/index/heb-index.json; cp "base/osm/$V/lieux/index.json" pilote/index/lieux-index.json
