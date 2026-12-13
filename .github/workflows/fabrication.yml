@@ -102,7 +102,7 @@ jobs:
             ANC=$(git show FETCH_HEAD:osm/en-service.json | python3 -c "import json,sys; print(json.load(sys.stdin)['version'])")
             if [ "$ANC" != "$V" ]; then git archive FETCH_HEAD "osm/$ANC" | tar -x -C pub; echo "version précédente gardée : $ANC"; fi
           fi
-          printf '/*\n  Access-Control-Allow-Origin: *\n  X-Content-Type-Options: nosniff\n/osm/en-service.json\n  Cache-Control: no-cache\n/osm/*/*\n  Cache-Control: public, max-age=31536000, immutable\n' > pub/_headers
+          printf '/*\n  Access-Control-Allow-Origin: *\n  X-Content-Type-Options: nosniff\n/osm/en-service.json\n  Cache-Control: no-cache\n/osm/2*\n  Cache-Control: public, max-age=31536000, immutable\n' > pub/_headers
           printf '<!doctype html><meta charset="utf-8"><title>magot-data</title><p>Données © les contributeurs d’OpenStreetMap, licence ODbL 1.0. Version en service : %s.</p>\n' "$V" > pub/index.html
           cd pub; find . -type f | wc -l; du -sh .
           git init -q -b magot-data; git config user.name "magot-osm"; git config user.email "magot-osm@users.noreply.github.com"
