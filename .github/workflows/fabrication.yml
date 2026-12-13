@@ -104,6 +104,8 @@ jobs:
           fi
           printf '/*\n  Access-Control-Allow-Origin: *\n  X-Content-Type-Options: nosniff\n/osm/en-service.json\n  Cache-Control: no-cache\n/osm/2*\n  Cache-Control: public, max-age=31536000, immutable\n' > pub/_headers
           printf '<!doctype html><meta charset="utf-8"><title>magot-data</title><p>Données © les contributeurs d’OpenStreetMap, licence ODbL 1.0. Version en service : %s.</p>\n' "$V" > pub/index.html
+          printf '{ "name": "magot-data", "compatibility_date": "2026-06-01", "assets": { "directory": "./" } }\n' > pub/wrangler.jsonc
+          printf 'wrangler.jsonc\n.assetsignore\n.git\n' > pub/.assetsignore
           cd pub; find . -type f | wc -l; du -sh .
           git init -q -b magot-data; git config user.name "magot-osm"; git config user.email "magot-osm@users.noreply.github.com"
           git add -A; git commit -qm "Base OpenStreetMap $V"; git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" magot-data
