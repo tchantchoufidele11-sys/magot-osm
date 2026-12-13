@@ -1,0 +1,16 @@
+name: Vérification du site de la base
+on: { workflow_dispatch: {} }
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          U=https://tchantchoufidele11-sys.github.io/magot-osm
+          echo "== en-service.json"; curl -s -m 30 -D - -H "Origin: https://magot-test.fidelevictoire01.workers.dev" "$U/osm/en-service.json" | grep -iE "^HTTP|access-control|cache-control|content-type|content-encoding|^\{" 
+          V=$(curl -s -m 30 "$U/osm/en-service.json" | python3 -c "import json,sys;print(json.load(sys.stdin)['version'])"); echo "version en service : $V"
+          for f in couverture.json heb/index.json lieux/index.json rapport.txt; do curl -s -m 60 -o /tmp/f --compressed -H "Origin: https://magot-test.fidelevictoire01.workers.dev" -D /tmp/h -w "$f : HTTP %{http_code}, %{size_download} octets transmis, %{time_total} s\n" "$U/osm/$V/$f"; grep -iE "access-control|content-encoding|cache-control" /tmp/h | tr -d '\r' | sed 's/^/     /'; echo "     taille réelle : $(wc -c < /tmp/f) octets"; done
+          C=$(curl -s -m 60 --compressed "$U/osm/$V/lieux/index.json" | python3 -c "import json,sys;I=json.load(sys.stdin);print(len(I['cases']), max(I['cases'],key=lambda c:c['octets'])['case'])"); echo "cases lieux, plus grosse : $C"
+          K=$(echo $C | cut -d' ' -f2); curl -s -m 60 -o /tmp/f --compressed -w "lieux/$K.json : HTTP %{http_code}, %{size_download} octets transmis, %{time_total} s\n" "$U/osm/$V/lieux/$K.json"; python3 -c "import json;d=json.load(open('/tmp/f'));print('     lignes :',len(d['lignes']))"
+          curl -s -m 30 -o /dev/null -w "fichier absent : HTTP %{http_code}\n" "$U/osm/$V/lieux/c9_0_0.json"
+          curl -s -m 30 -o /dev/null -w "_headers : HTTP %{http_code} | wrangler.jsonc : " "$U/_headers"; curl -s -m 30 -o /dev/null -w "HTTP %{http_code}\n" "$U/wrangler.jsonc"
