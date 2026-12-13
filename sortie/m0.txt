@@ -1,0 +1,106 @@
+# MAGOT-OSM-1 — mesure M0
+fichiers : sortie/BE.json, sortie/FR.json
+
+== par extrait
+  BE : 8321 objets | sans nom 2773 | fermés 133 | hotel 1699, motel 26, guest_house 1583, chalet 3352, apartment 449, camp_site 713, caravan_site 213, hostel 271, alpine_hut 7, wilderness_hut 8
+  FR : 62004 objets | sans nom 7657 | fermés 712 | hotel 19791, motel 126, guest_house 9289, chalet 9237, apartment 6861, camp_site 9548, caravan_site 3781, hostel 1280, alpine_hut 817, wilderness_hut 1274
+objets distincts après fusion : 69681 | objets présents dans plusieurs extraits : 644 | écarts à la fusion : {'maj : deux valeurs': 1}
+
+== objets extraits / fiches exploitables (nommées, non fermées)
+  extraits 69681 | sans nom 10143 (14.6 %) | fermés 841 | exploitables 59166 (84.9 %)
+  hotel                extraits   21578 | exploitables   20552 (95 %)
+  bnb                  extraits   10786 | exploitables    9754 (90 %)
+  gite                 extraits   19517 | exploitables   12183 (62 %)
+  camping              extraits   14155 | exploitables   13325 (94 %)
+  autre                extraits    1539 | exploitables    1445 (94 %)
+  refuges (proposés)   extraits    2106 | exploitables    1907 (91 %)
+
+== fermetures
+  nature : {'ferme:disused': 537, 'ferme:was': 215, 'ferme:abandoned': 35, 'ferme:marque': 23, 'ferme:horaires': 18, 'ferme:demolished': 4, 'ferme:closed': 4, 'ferme:removed': 3, 'ferme:razed': 2}
+  date de fin (end_date) renseignée : 23 | dont future (après 2026-12-13) : 0
+
+== colonnes remplies (objets extraits)
+  nom         59538 (85 %)
+  adresse     25949 (37 %)
+  cp          19192 (28 %)
+  pays          764 (1 %)
+  tel         26616 (38 %)
+  site        34647 (50 %)
+  stars       11895 (17 %)
+  wikidata     1474 (2 %)
+  maj         69681 (100 %)
+  origine (n point, w contour, r relation) : {'n': 33799, 'r': 514, 'w': 35368}
+  année de dernière modification : {'2007': 9, '2008': 20, '2009': 83, '2010': 199, '2011': 483, '2012': 565, '2013': 719, '2014': 600, '2015': 738, '2016': 997, '2017': 1357, '2018': 1375, '2019': 2452, '2020': 2887, '2021': 3171, '2022': 3640, '2023': 5948, '2024': 9237, '2025': 12870, '2026': 22331}
+
+== poids : 9724633 octets pour 69681 lignes (140 octets par ligne, colonne maj comprise)
+
+== grille de 0,5° (identifiant de case : ligne = (lat + 90) × 2, colonne = (lng + 180) × 2)
+  cases non vides : 341 | lignes par case : médiane 144, 90e centile 377, 99e centile 948, maximum 2822
+  octets par case : médiane 20054, 90e centile 50657, 99e centile 126212, maximum 523775
+  cases de plus de 100 ko : 8 | de plus de 250 ko : 2 | de plus de 500 ko : 1 | de plus de 1 Mo : 0
+  vingt cases les plus denses (coin sud-ouest ; lignes ; ko ; un nom de la case) :
+    lat   48.5 lng    2.0 :   2822 lignes,     393 ko — Novotel Paris La Défense Nanterre
+    lat   46.0 lng   -1.5 :   2734 lignes,     524 ko — Hôtel Les Brises
+    lat   51.0 lng    3.0 :   1501 lignes,     165 ko — Cottage
+    lat   48.5 lng    2.5 :    948 lignes,     126 ko — Campanile
+    lat   45.0 lng    6.0 :    873 lignes,     113 ko — Atmosphere Hôtel
+    lat   45.5 lng    6.5 :    787 lignes,     106 ko — Hôtel Eden
+    lat   45.0 lng    6.5 :    768 lignes,      92 ko — Hôtel les Hauts de Tovière
+    lat   46.0 lng    6.5 :    757 lignes,     112 ko — Hôtel de la Plage
+    lat   48.0 lng    7.0 :    735 lignes,     105 ko — B & B hotel
+    lat   43.5 lng    5.0 :    701 lignes,      84 ko — Grand Hôtel du Roi René
+    lat   43.5 lng    7.0 :    670 lignes,      95 ko — Hôtel Josse
+    lat   43.0 lng    3.0 :    637 lignes,      74 ko — Hôtel Le Languedoc
+    lat   50.0 lng    5.5 :    602 lignes,      74 ko — Hôtel Giorgi
+    lat   50.0 lng    5.0 :    577 lignes,      64 ko — Hostellerie Gilain
+    lat   44.0 lng    1.5 :    564 lignes,      91 ko — Hostellerie du Parc
+    lat   50.5 lng    3.0 :    525 lignes,      68 ko — Het Elsland
+    lat   44.0 lng    4.0 :    517 lignes,      69 ko — Hôtel Le Riche
+    lat   50.5 lng    4.0 :    507 lignes,      73 ko — Novotel Brussels Airport
+    lat   46.0 lng   -2.0 :    500 lignes,      91 ko — Côté Thalasso
+    lat   45.5 lng    6.0 :    494 lignes,      70 ko — Ibis
+
+== résultats autour d'un centre (2581 centres = 1 hébergement sur 27 ; les bords des extraits sous-comptent)
+    1 km, toutes catégories : médiane 4, 90e centile 116, maximum 673 (autour de « 6168 », 48.829, 2.821) | au-dessus de 400 : 2.05 %
+         par groupe interrogé (le plus chargé des groupes) : maximum 673 | centres dont un groupe dépasse 400 : 1.90 %
+           hotel                médiane      1, 90e centile     13, maximum    265 | au-dessus de 400 : 0.00 % | maximum exploitable 260
+           bnb                  médiane      0, 90e centile      2, maximum     92 | au-dessus de 400 : 0.00 % | maximum exploitable 92
+           gite                 médiane      0, 90e centile     76, maximum    673 | au-dessus de 400 : 1.90 % | maximum exploitable 673
+           camping              médiane      0, 90e centile      3, maximum     19 | au-dessus de 400 : 0.00 % | maximum exploitable 18
+           autre                médiane      0, 90e centile      1, maximum     20 | au-dessus de 400 : 0.00 % | maximum exploitable 19
+           refuges (proposés)   médiane      0, 90e centile      0, maximum      7 | au-dessus de 400 : 0.00 % | maximum exploitable 4
+   10 km, toutes catégories : médiane 68, 90e centile 758, maximum 2574 (autour de « Villa Ventouse », 46.192, -1.420) | au-dessus de 400 : 11.16 %
+         par groupe interrogé (le plus chargé des groupes) : maximum 2437 | centres dont un groupe dépasse 400 : 11.08 %
+           hotel                médiane     15, 90e centile    102, maximum   2217 | au-dessus de 400 : 4.49 % | maximum exploitable 2165
+           bnb                  médiane      8, 90e centile     32, maximum    145 | au-dessus de 400 : 0.00 % | maximum exploitable 141
+           gite                 médiane     10, 90e centile    188, maximum   2437 | au-dessus de 400 : 6.59 % | maximum exploitable 1145
+           camping              médiane      9, 90e centile     34, maximum    115 | au-dessus de 400 : 0.00 % | maximum exploitable 110
+           autre                médiane      1, 90e centile      7, maximum     58 | au-dessus de 400 : 0.00 % | maximum exploitable 54
+           refuges (proposés)   médiane      0, 90e centile      7, maximum     49 | au-dessus de 400 : 0.00 % | maximum exploitable 48
+   50 km, toutes catégories : médiane 985, 90e centile 3508, maximum 4110 (autour de « All Suites Appart Hôtel », 48.762, 2.413) | au-dessus de 400 : 91.28 %
+         par groupe interrogé (le plus chargé des groupes) : maximum 3000 | centres dont un groupe dépasse 400 : 41.92 %
+           hotel                médiane    239, 90e centile    641, maximum   3000 | au-dessus de 400 : 25.80 % | maximum exploitable 2901
+           bnb                  médiane    130, 90e centile    284, maximum    451 | au-dessus de 400 : 1.47 % | maximum exploitable 428
+           gite                 médiane    221, 90e centile    970, maximum   2828 | au-dessus de 400 : 31.27 % | maximum exploitable 1350
+           camping              médiane    171, 90e centile    334, maximum    534 | au-dessus de 400 : 1.67 % | maximum exploitable 509
+           autre                médiane     17, 90e centile     67, maximum    101 | au-dessus de 400 : 0.00 % | maximum exploitable 97
+           refuges (proposés)   médiane      3, 90e centile    153, maximum    334 | au-dessus de 400 : 0.00 % | maximum exploitable 314
+  150 km, toutes catégories : médiane 6361, 90e centile 8926, maximum 11286 (autour de « Gîte du Col Vert », 45.063, 5.558) | au-dessus de 400 : 100.00 %
+         par groupe interrogé (le plus chargé des groupes) : maximum 4520 | centres dont un groupe dépasse 400 : 99.92 %
+           hotel                médiane   1586, 90e centile   3344, maximum   4520 | au-dessus de 400 : 99.81 % | maximum exploitable 4351
+           bnb                  médiane    837, 90e centile   1609, maximum   1937 | au-dessus de 400 : 97.52 % | maximum exploitable 1800
+           gite                 médiane   1560, 90e centile   3342, maximum   4005 | au-dessus de 400 : 98.37 % | maximum exploitable 2622
+           camping              médiane   1096, 90e centile   1908, maximum   2337 | au-dessus de 400 : 98.49 % | maximum exploitable 2203
+           autre                médiane    123, 90e centile    241, maximum    292 | au-dessus de 400 : 0.00 % | maximum exploitable 280
+           refuges (proposés)   médiane     44, 90e centile    681, maximum    953 | au-dessus de 400 : 18.29 % | maximum exploitable 889
+
+== géométrie : cases de 0,5° touchées par une recherche, moyenne / maximum (4 000 centres au hasard par latitude ; longitudes négatives et positives)
+  latitude |   1 km |  10 km |  50 km | 150 km
+     36°   |   1.1/  4 |   2.0/  4 |   8.2/ 10 |  41.7/ 46
+     43°   |   1.1/  4 |   2.0/  4 |   8.8/ 12 |  45.5/ 49
+     47°   |   1.1/  4 |   2.1/  4 |   9.2/ 12 |  48.4/ 52
+     50°   |   1.1/  4 |   2.1/  4 |   9.6/ 12 |  51.1/ 56
+     55°   |   1.1/  4 |   2.2/  4 |  10.5/ 13 |  56.5/ 61
+     60°   |   1.1/  4 |   2.3/  4 |  11.6/ 15 |  64.0/ 68
+     65°   |   1.1/  4 |   2.4/  4 |  13.3/ 16 |  74.9/ 79
+     70°   |   1.1/  4 |   2.7/  6 |  15.9/ 19 |  91.5/ 98

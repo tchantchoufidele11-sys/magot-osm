@@ -1,0 +1,10 @@
+source : https://download.openstreetmap.fr/extracts/europe/belgium-latest.osm.pbf
+10dc40c776ebe6c7782f3e87e581852c  pbf/belgium.osm.pbf
+BE : 8321 objets écrits, 0 sans position (pbf/tri.osm.pbf)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.78
+	Maximum resident set size (kbytes): 1804212
+source : https://download.openstreetmap.fr/extracts/europe/france-latest.osm.pbf
+040a010b3fb4c14c8685f5b4db887813  pbf/france.osm.pbf
+FR : 62004 objets écrits, 3 sans position (pbf/tri.osm.pbf)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.75
+	Maximum resident set size (kbytes): 1995900
