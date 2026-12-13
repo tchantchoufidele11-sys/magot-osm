@@ -40,13 +40,17 @@ export function distBord(cv, lat, lng) {
    au-delà de la frontière) ; « hors » : le centre est hors couverture (des fiches du territoire couvert peuvent quand même se trouver dans le rayon). */
 export function couvertureDe(cv, lat, lng, rayon) { if (!couvert(cv, lat, lng)) return 'hors'; return distBord(cv, lat, lng) >= rayon ? 'entiere' : 'partielle'; }
 
-/* Mémoire bornée des cases, pour le téléphone : au plus maxCases cases ET au plus maxOctets octets (taille des fichiers lus) ; la plus anciennement utilisée sort. */
+/* Mémoire bornée des cases, pour le téléphone : au plus maxCases cases ET au plus maxOctets octets (taille des fichiers lus) ; la plus anciennement utilisée sort.
+   La mémoire appartient à UNE version des données : à la première demande d'une autre version elle est vidée entièrement, une case d'une ancienne version
+   n'est jamais rendue. Un fichier qui dépasse à lui seul le plafond est rendu mais n'est pas gardé (audit GPT de r1). */
 export function memoire(lire, maxCases, maxOctets = Infinity) {
-  const M = new Map(); const st = { lectures: 0, relectures: 0, octets: 0, pic: 0, vus: new Set() };
-  const f = async (jeu, k) => { const cle = jeu + '/' + k; if (M.has(cle)) { const v = M.get(cle); M.delete(cle); M.set(cle, v); return v; }
-    const v = await lire(jeu, k); st.lectures++; if (st.vus.has(cle)) st.relectures++; st.vus.add(cle); M.set(cle, v); st.octets += v.octets || 0;
-    while (M.size > 1 && (M.size > maxCases || st.octets > maxOctets)) { const a = M.keys().next().value; st.octets -= M.get(a).octets || 0; M.delete(a); }
-    st.pic = Math.max(st.pic, st.octets); return v; };
+  const M = new Map(); const st = { lectures: 0, relectures: 0, octets: 0, pic: 0, vidages: 0, version: undefined, vus: new Set() };
+  const f = async (jeu, k, version) => {
+    if (version !== st.version) { if (M.size) st.vidages++; M.clear(); st.octets = 0; st.vus.clear(); st.version = version; }
+    const cle = jeu + '/' + k; if (M.has(cle)) { const v = M.get(cle); M.delete(cle); M.set(cle, v); return v; }
+    const v = await lire(jeu, k, version); st.lectures++; if (st.vus.has(cle)) st.relectures++; st.vus.add(cle); M.set(cle, v); st.octets += v.octets || 0; st.pic = Math.max(st.pic, st.octets);
+    while (M.size > 0 && (M.size > maxCases || st.octets > maxOctets)) { const a = M.keys().next().value; st.octets -= M.get(a).octets || 0; M.delete(a); }
+    return v; };
   f.st = st; f.taille = () => M.size; return f;
 }
 
@@ -67,7 +71,7 @@ export async function page(ctx, req) {
        qui ne borne que les cases nouvelles ; chaque appel lit donc au moins une case nouvelle et la recherche avance toujours */
     const oblig = !!cur && dmin <= cur.d;
     if (!oblig && n >= budget && dmin > dern) { front = dmin; break; }       /* des cases à la même distance sont lues ensemble */
-    let f; try { f = await ctx.lireCase(jeu, c.case); } catch (e) { panne = c.case; front = dmin; break; }
+    let f; try { f = await ctx.lireCase(jeu, c.case, index.version); } catch (e) { panne = c.case; front = dmin; break; }
     if (!oblig) { n++; dern = dmin; } lues.push(c.case); octets += f.octets || 0;
     for (const l of f.lignes) { if (filtre && !filtre(l)) continue; const d = km(lat, lng, l[2], l[3]); if (d <= rayon && apres(d, l[0], cur) && !vus.has(l[0])) { vus.add(l[0]); cand.push([d, l]); } }
     front = i + 1 < C.length ? C[i + 1].dmin : Infinity;

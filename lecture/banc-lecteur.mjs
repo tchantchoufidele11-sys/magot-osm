@@ -10,7 +10,7 @@ function base(objs, niveauDe = () => 1, version = 'v1', polygones = MONDE) {
   for (const o of objs) { const [niv, r, c] = caseDe(o[2], o[3], niveauDe(o)); const k = `c${niv}_${r}_${c}`; if (!F.has(k)) F.set(k, { niv, r, c, lignes: [] }); F.get(k).lignes.push(o); }
   const idx = { version, cases: [...F.entries()].map(([k, f]) => ({ case: k, niveau: f.niv, bbox: bboxCase(f.niv, f.r, f.c), n: f.lignes.length })) };
   const st = { lectures: 0, pannes: new Set(), version };
-  return { st, F, ctx: { couverture: async () => ({ polygones }), index: async () => ({ version: st.version, cases: idx.cases }), lireCase: async (jeu, k) => { st.lectures++; if (st.pannes.has(k)) throw new Error('illisible'); return { lignes: F.get(k).lignes, octets: 100 * F.get(k).lignes.length }; } } };
+  return { st, F, ctx: { couverture: async () => ({ polygones }), index: async () => ({ version: st.version, cases: idx.cases }), lireCase: async (jeu, k, version) => { st.lectures++; if (st.pannes.has(k)) throw new Error('illisible'); const L = st.donnees && st.donnees[version] ? st.donnees[version] : F.get(k).lignes; return { lignes: L, octets: 100 * L.length }; } } };
 }
 const brut = (objs, lat, lng, r) => objs.map(o => [km(lat, lng, o[2], o[3]), o]).filter(x => x[0] <= r).sort((a, b) => a[0] - b[0] || (a[1][0] < b[1][0] ? -1 : 1)).map(x => x[1][0]);
 let g = 1; const alea = () => { g = (g * 1103515245 + 12345) % 2147483648; return g / 2147483648; };
@@ -72,9 +72,10 @@ const dla = m => m / 111195, dlo = (m, lat) => m / (111195 * Math.cos(lat * Math
 }
 { /* L-8 : mémoire bornée du téléphone (fonction du lecteur, celle que la mesure utilise) */
   const lire = async (jeu, k) => ({ lignes: [], octets: k === 'gros' ? 700 : 100 }), m = memoire(lire, 4, 1000);
-  for (const k of ['a', 'b', 'c', 'a', 'd', 'e', 'f', 'a', 'b']) await m('j', k);
-  const s1 = [m.taille(), m.st.lectures, m.st.relectures]; await m('j', 'gros'); const s2 = [m.taille(), m.st.octets <= 1000, m.st.pic <= 1100 + 700];
-  t('L-8', 'mémoire bornée : au plus quatre cases gardées, la plus anciennement utilisée sort la première, une case utilisée récemment reste (neuf demandes : sept lectures dont une relecture) ; plafond en octets : une grosse case fait sortir les autres jusqu\'à repasser sous le plafond', s1[0] === 4 && s1[1] === 7 && s1[2] === 1 && s2[0] <= 4 && s2[1] === true, [s1, s2, m.st]);
+  for (const k of ['a', 'b', 'c', 'a', 'd', 'e', 'f', 'a', 'b']) await m('j', k, 'v1');
+  const s1 = [m.taille(), m.st.lectures, m.st.relectures]; await m('j', 'gros', 'v1'); const s2 = [m.taille(), m.st.octets <= 1000];
+  const m2 = memoire(async () => ({ lignes: [1], octets: 5000 }), 4, 1000), v = await m2('j', 'enorme', 'v1'), s3 = [v.lignes.length, m2.taille(), m2.st.octets];
+  t('L-8', 'mémoire bornée : au plus quatre cases gardées, la plus anciennement utilisée sort la première, une case utilisée récemment reste (neuf demandes : sept lectures dont une relecture) ; plafond en octets : une grosse case fait sortir les autres jusqu\'à repasser sous le plafond ; contre-test de GPT : un fichier qui dépasse à lui seul le plafond est rendu mais n\'est pas gardé', s1[0] === 4 && s1[1] === 7 && s1[2] === 1 && s2[0] <= 4 && s2[1] === true && s3.join() === '1,0,0', [s1, s2, s3]);
 }
 { /* L-9 : contre-test de GPT — panne sur la première case, un lieu exactement au centre */
   const lat = 50.25, lng = 1.75, O = [['c0', 'au centre', lat, lng], ['c1', 'à côté', lat + dla(40), lng]], B = base(O), k0 = [...B.F.keys()][0];
@@ -103,5 +104,12 @@ const dla = m => m / 111195, dlo = (m, lat) => m / (111195 * Math.cos(lat * Math
   const B = base(O, o => (Math.abs(o[2] - 48.86) < 0.1 ? 4 : 2)), filtre = l => l[1] === 'rare', att = brut(O.filter(o => o[1] === 'rare'), 48.86, 2.35, 60);
   const T = await tout(B.ctx, { lat: 48.86, lng: 2.35, km: 60, jeu: 'lieux', filtre, limite: 20, budget: 2 });
   t('L-11', 'recherche d\'une catégorie rare (un lieu sur 37) : les pages mises bout à bout donnent exactement les lieux de cette catégorie, dans l\'ordre de distance', att.length > 30 && JSON.stringify(T.lignes.map(l => l[0])) === JSON.stringify(att) && T.etat === 'ok', [att.length, T.lignes.length, T.etat]);
+}
+{ /* L-12 : contre-test de GPT — la mémoire ne rend jamais une case d'une ancienne version */
+  const O = [['a1', 'version 1', 50.2, 1.6]], B = base(O), m = memoire(B.ctx.lireCase, 16), ctx = Object.assign({}, B.ctx, { lireCase: m });
+  B.st.donnees = { v1: [['a1', 'version 1', 50.2, 1.6]], v2: [['a1', 'version 2', 50.2, 1.6], ['a2', 'nouveau', 50.2001, 1.6]] };
+  const p1 = await page(ctx, { lat: 50.2, lng: 1.6, km: 1, jeu: 'heb' }), p1b = await page(ctx, { lat: 50.2, lng: 1.6, km: 1, jeu: 'heb' }); const l1 = B.st.lectures;
+  B.st.version = 'v2'; const p2 = await page(ctx, { lat: 50.2, lng: 1.6, km: 1, jeu: 'heb' });
+  t('L-12', 'contre-test de GPT : même case lue en version 1 (deux fois : une seule lecture), puis les données passent en version 2 : la mémoire est vidée et la lecture rend la version 2, jamais la case gardée de la version 1', p1.lignes[0][1] === 'version 1' && p1b.lignes[0][1] === 'version 1' && l1 === 1 && p2.version === 'v2' && p2.lignes.length === 2 && p2.lignes[0][1] === 'version 2' && m.st.vidages === 1 && B.st.lectures === 2, [p1.lignes, p2.lignes, m.st.vidages, B.st.lectures]);
 }
 console.log(ok + '/' + n); process.exit(ok === n ? 0 : 1);

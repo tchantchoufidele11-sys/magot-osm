@@ -191,7 +191,10 @@ def main(argv):
         for k in ("cuisine", "stars", "wikidata", "memorial", "opening_hours", "operator", "brand"):
             if t.get(k) and not (autre and autre[0] == "actuel"): tt[k] = t[k]   # les précisions de l'objet décrivent son activité actuelle, pas l'ancienne
         if autre and autre[1]: tt[autre[0]] = autre[1]
-        J[jeu].append({"id": i, "nom": nom, "lat": lat, "lng": lng, "pays": p, "pp": pp, "t": tt, "t0": t, "type": typ, "etat": etat, "fin": fin, "maj": maj, "ver": ver, "unite": ""})
+        # l'ancienne activité fermée ne reçoit jamais les coordonnées commerciales de l'activité actuelle (téléphone, site, exploitant) : elles serviraient
+        # à un rapprochement faux. Elle garde l'adresse, qui est celle du bâtiment (audit GPT de r1).
+        t0 = {k: v for k, v in t.items() if k.startswith("addr:")} if (autre and autre[0] == "actuel") else t
+        J[jeu].append({"id": i, "nom": nom, "lat": lat, "lng": lng, "pays": p, "pp": pp, "t": tt, "t0": t0, "type": typ, "etat": etat, "fin": fin, "maj": maj, "ver": ver, "unite": ""})
         C[jeu + " : fiches écrites"] += 1
     bu = unites(J["heb"])
     for k in sorted(C): P(f"  {k} : {C[k]}")
