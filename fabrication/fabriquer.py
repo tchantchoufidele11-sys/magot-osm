@@ -15,23 +15,34 @@ NUMERIQUE = re.compile(r"^[0-9][0-9 \-–/]*$")
 
 def valeurs(v): return [x.strip() for x in str(v or "").split(";") if x.strip()]
 
-def lire_objet(i, ver, maj, lat, lng, t, aujourdhui):
-    """Étiquettes d'activité (en cours ou fermées), fermeture, jeu. La fermeture est lue AVANT tout filtre de catégorie ou de nom."""
-    act = {}; etat = ""
-    for k in CLES:
-        if t.get(k): act[k] = t[k]
-    for p in PREF:   # forme fermée : « disused:tourism=hotel » sans « tourism=hotel »
-        for k in CLES:
-            v = t.get(p + ":" + k)
-            if v and k not in act: act[k] = v; etat = etat or ("ferme:" + p)
-    if not etat:
-        if t.get("disused") == "yes" or t.get("abandoned") == "yes": etat = "ferme:marque"
-        elif re.match(r"^\s*(closed|off)\s*$", str(t.get("opening_hours", "")), re.I): etat = "ferme:horaires"
-    fin = str(t.get("end_date", "")).strip(); fin_ok = bool(re.match(r"^\d{4}(-\d{2}(-\d{2})?)?$", fin))
-    if not etat and fin_ok and fin <= aujourdhui[:len(fin)]: etat = "ferme:date"
+def jeu_de(act):
     heb = any(x in HEB for x in valeurs(act.get("tourism")))
     lieu = (not heb) and (any(x in TAB[k] for k in CLES for x in valeurs(act.get(k))) or any(x in SUP for x in valeurs(act.get("shop"))))
-    return act, etat, (fin if fin_ok else ""), ("heb" if heb else ("lieux" if lieu else ""))
+    return "heb" if heb else ("lieux" if lieu else "")
+
+def lire_objet(i, ver, maj, lat, lng, t, aujourdhui):
+    """Fiches d'un objet : liste de (étiquettes d'activité, état, date de fin, jeu, autre activité). La fermeture est lue AVANT tout filtre de catégorie ou de nom.
+    Les activités ACTUELLES (« amenity=restaurant ») et les ANCIENNES activités fermées (« disused:tourism=hotel ») sont lues séparément (audit GPT d'INT-1) :
+    une ancienne activité ne ferme jamais l'activité actuelle. Un ancien hôtel devenu restaurant donne un restaurant ouvert (jeu « lieux ») ET un hébergement
+    fermé (jeu « heb »), chacun portant la trace de l'autre. Seule une marque portant sur l'objet entier (disused=yes, horaires « closed », date de fin passée)
+    ferme l'activité actuelle."""
+    cur = {k: t[k] for k in CLES if t.get(k)}; anc = {}; pref = {}
+    for p in PREF:   # forme fermée : « disused:tourism=hotel »
+        for k in CLES:
+            v = t.get(p + ":" + k)
+            if v and k not in anc: anc[k] = v; pref[k] = p
+    etat = ""
+    if t.get("disused") == "yes" or t.get("abandoned") == "yes": etat = "ferme:marque"
+    elif re.match(r"^\s*(closed|off)\s*$", str(t.get("opening_hours", "")), re.I): etat = "ferme:horaires"
+    fin = str(t.get("end_date", "")).strip(); fin_ok = bool(re.match(r"^\d{4}(-\d{2}(-\d{2})?)?$", fin))
+    if not etat and fin_ok and fin <= aujourdhui[:len(fin)]: etat = "ferme:date"
+    fin = fin if fin_ok else ""; F = []; jc = jeu_de(cur); ja = jeu_de(anc) if anc else ""
+    trace = lambda d, pr=None: ";".join(((pr[k] + ":") if pr else "") + k + "=" + d[k] for k in CLES if k in d)
+    if jc: F.append((cur, etat, fin, jc, ("ancien", trace(anc, pref)) if ja else None))
+    if ja and ja != jc:   # ancienne activité d'un autre jeu que l'activité actuelle (ou seule) : fiche fermée, preuve de fermeture gardée
+        k0 = next((k for k in CLES if k in anc and jeu_de({k: anc[k]})), next(iter(anc)))
+        F.append((anc, "ferme:" + pref[k0], "", ja, ("actuel", trace(cur)) if jc else None))
+    return F
 
 class Pays:
     """Pays d'un point par sa position (contours précis, voir contours.py) ; pays possibles à moins de ~1 km d'un contour.
@@ -77,29 +88,60 @@ def decouper(lignes, seuil, niv=1, niv_max=8):
         else: out[c] = sorted(L, key=lambda l: (l[0][0], int(l[0][1:])))
     return out
 
+def metres(a, b, c, d):
+    x = math.sin(math.radians(c - a) / 2) ** 2 + math.cos(math.radians(a)) * math.cos(math.radians(c)) * math.sin(math.radians(d - b) / 2) ** 2
+    return 2 * 6371008.8 * math.asin(min(1, math.sqrt(x)))
+
 def unites(H):
-    """Unité numérotée d'un même ensemble (hébergement seulement) : nom numérique, au moins cinq voisins numériques de même type dans 300 m,
-    ET une preuve d'appartenance partagée avec eux (même exploitant, même marque, même site, même téléphone ou même adresse). Sans preuve : fiche normale."""
-    num = [o for o in H if NUMERIQUE.match(o["nom"])]; G = collections.defaultdict(list)
-    for o in num: G[(o["type"], int(o["lat"] * 300), int(o["lng"] * 300))].append(o)
+    """Unité numérotée d'un même ensemble (hébergement seulement) : nom numérique, au moins cinq voisins numériques de même type à 300 m RÉELS au plus,
+    ET une preuve d'appartenance PROPRE AU SITE partagée avec eux. Règles (audit GPT d'INT-1) :
+    - la marque n'est jamais une preuve ;
+    - exploitant, site ou téléphone ne comptent que s'ils ne sont portés par aucun hébergement à plus de 2 km (sinon : chaîne, standard, site de groupe) ;
+    - un voisin dont l'adresse complète contredit celle de l'objet ne compte pas, sauf si la preuve est l'adresse elle-même ;
+    - sans preuve : fiche normale. Jamais de suppression."""
     def preuves(o):
+        if "_p" in o: return o["_p"]
         t = o["t0"]; P = []
-        for k in ("operator", "brand"):
-            if t.get(k): P.append(k + "=" + t[k].strip().lower())
+        if t.get("operator"): P.append("operator=" + t["operator"].strip().lower())
         w = (t.get("website") or t.get("contact:website") or "").strip().lower().rstrip("/")
         if w: P.append("site=" + re.sub(r"^https?://(www\.)?", "", w))
         ph = re.sub(r"\D", "", t.get("phone") or t.get("contact:phone") or "")[-9:]
         if len(ph) >= 8: P.append("tel=" + ph)
-        if t.get("addr:street") and t.get("addr:housenumber"): P.append("adr=" + (t["addr:housenumber"] + " " + t["addr:street"]).strip().lower())
-        return P
+        o["_a"] = (t["addr:housenumber"] + " " + t["addr:street"] + " " + t.get("addr:postcode", "")).strip().lower() if t.get("addr:street") and t.get("addr:housenumber") else ""
+        if o["_a"]: P.append("adr=" + o["_a"])
+        o["_p"] = P; return P
+    E = {}   # emprise de chaque preuve sur TOUS les hébergements : une preuve portée à plus de 2 km est générique
+    for o in H:
+        for p in preuves(o):
+            e = E.get(p)
+            if e is None: E[p] = [o["lat"], o["lng"], o["lat"], o["lng"]]
+            else: e[0] = min(e[0], o["lat"]); e[1] = min(e[1], o["lng"]); e[2] = max(e[2], o["lat"]); e[3] = max(e[3], o["lng"])
+    generique = lambda p: not p.startswith("adr=") and metres(E[p][0], E[p][1], E[p][2], E[p][3]) > 2000
+    num = [o for o in H if NUMERIQUE.match(o["nom"])]; G = collections.defaultdict(list)
+    for o in num: G[(o["type"], math.floor(o["lat"] * 200), math.floor(o["lng"] * 200))].append(o)   # cases de 0,005° (≥ 300 m jusqu'à 57° de latitude) ; la distance réelle décide
     bilan = collections.Counter()
     for o in num:
-        V = [m for i in (-1, 0, 1) for j in (-1, 0, 1) for m in G.get((o["type"], int(o["lat"] * 300) + i, int(o["lng"] * 300) + j), ()) if m is not o and abs(m["lat"] - o["lat"]) < 0.0027 and abs(m["lng"] - o["lng"]) < 0.0045]
-        if len(V) < 5: bilan["nom numérique isolé : fiche normale"] += 1; continue
-        P = preuves(o); commun = [p for p in P if sum(1 for m in V if p in preuves(m)) >= 5]
+        pas = 1 if abs(o["lat"]) < 57 else (2 if abs(o["lat"]) < 74 else 6)
+        V = [m for i in range(-1, 2) for j in range(-pas, pas + 1) for m in G.get((o["type"], math.floor(o["lat"] * 200) + i, math.floor(o["lng"] * 200) + j), ()) if m is not o and metres(o["lat"], o["lng"], m["lat"], m["lng"]) <= 300]
+        if len(V) < 5: bilan["nom numérique isolé (moins de cinq voisins numériques à 300 m) : fiche normale"] += 1; continue
+        P = preuves(o); commun = []; gen = 0
+        for p in P:
+            if generique(p): gen += 1; continue
+            if sum(1 for m in V if p in preuves(m) and (p.startswith("adr=") or not (o["_a"] and m["_a"] and o["_a"] != m["_a"]))) >= 5: commun.append(p)
         if commun: o["unite"] = hashlib.md5(commun[0].encode()).hexdigest()[:10]; bilan["unité marquée (preuve : " + commun[0].split("=")[0] + ")"] += 1
+        elif gen: bilan["cinq voisins numériques, preuve générique seulement (portée à plus de 2 km) : fiche normale"] += 1
         else: bilan["cinq voisins numériques mais aucune preuve commune : fiche normale"] += 1
     return bilan
+
+def couverture(pays, couverts, tol=0.004):
+    """Territoires réellement couverts par cette fabrication, pour distinguer « zone couverte sans résultat » et « zone non couverte » (audit GPT d'INT-2).
+    Contours des pays couverts (terre et eaux territoriales), simplifiés puis élargis : un point d'un pays couvert n'est jamais déclaré hors couverture ;
+    en contrepartie la couverture déborde d'environ 1 km au plus chez le voisin. Les enclaves étrangères (trous) ne sont pas retirées."""
+    from shapely.ops import unary_union
+    g = unary_union([pays.geoms[k] for k in range(len(pays.codes)) if pays.codes[k] in couverts])
+    g = g.simplify(tol, preserve_topology=True).buffer(1.5 * tol).simplify(0.5 * tol, preserve_topology=True)
+    polys = list(g.geoms) if g.geom_type == "MultiPolygon" else [g]
+    return [[[round(x, 4), round(y, 4)] for x, y in q.exterior.coords] for q in polys if not q.is_empty]
 
 def main(argv):
     out, geo, version = argv[0], argv[1], argv[2]; rest = argv[3:]; seuil = 300000; precedent = None; accepter = False; fichiers = []; couverts = None
@@ -128,11 +170,14 @@ def main(argv):
     # 2. fermeture (avant tout filtre), jeu, nom, pays
     J = {"heb": [], "lieux": []}; C = collections.Counter(); ferm = collections.Counter()
     for i, (_, ver, maj, lat, lng, t) in O.items():
-        act, etat, fin, jeu = lire_objet(i, ver, maj, lat, lng, t, aujourdhui)
-        if not jeu: C["étiquette hors table de l'app : écarté"] += 1; continue
+      F = lire_objet(i, ver, maj, lat, lng, t, aujourdhui)
+      if not F: C["étiquette hors table de l'app : écarté"] += 1; continue
+      if len(F) > 1: C["objet à deux fiches : activité actuelle ouverte dans un jeu, ancienne activité fermée dans l'autre"] += 1
+      for act, etat, fin, jeu, autre in F:
         C[jeu + " : objets extraits"] += 1
         if etat: ferm[jeu + " " + etat] += 1
         nom = str(t.get("name") or "").strip() or (str(t.get("old_name") or "").strip() if etat else "")
+        if autre and autre[0] == "actuel": nom = str(t.get("old_name") or "").strip() or nom   # ancienne activité d'un objet qui vit autrement : son ancien nom s'il est connu
         if not nom:
             C[jeu + (" : fermeture sans nom (non identifiable), écartée" if etat else " : sans nom, écarté")] += 1; continue
         p, pp = pays.de(lat, lng)
@@ -144,13 +189,18 @@ def main(argv):
         typ = next((x for x in valeurs(act.get("tourism")) if x in HEB), "") if jeu == "heb" else ""
         tt = {k: act[k] for k in CLES if k in act}
         for k in ("cuisine", "stars", "wikidata", "memorial", "opening_hours", "operator", "brand"):
-            if t.get(k): tt[k] = t[k]
+            if t.get(k) and not (autre and autre[0] == "actuel"): tt[k] = t[k]   # les précisions de l'objet décrivent son activité actuelle, pas l'ancienne
+        if autre and autre[1]: tt[autre[0]] = autre[1]
         J[jeu].append({"id": i, "nom": nom, "lat": lat, "lng": lng, "pays": p, "pp": pp, "t": tt, "t0": t, "type": typ, "etat": etat, "fin": fin, "maj": maj, "ver": ver, "unite": ""})
         C[jeu + " : fiches écrites"] += 1
     bu = unites(J["heb"])
     for k in sorted(C): P(f"  {k} : {C[k]}")
     P("  fermetures gardées :", dict(sorted(ferm.items()))); P("  dates de fin futures (gardées ouvertes) :", sum(1 for j in J.values() for o in j if o["fin"] and not o["etat"]))
     P("  noms numériques, hébergement :", dict(bu)); P("")
+    os.makedirs(os.path.join(out, "osm", version), exist_ok=True)
+    if couverts:
+        cv = couverture(pays, couverts); corps = json.dumps({"format": "magot-couverture/1", "base": "osm", "version": version, "pays": sorted(couverts), "polygones": cv}, separators=(",", ":"))
+        open(os.path.join(out, "osm", version, "couverture.json"), "w").write(corps); P(f"  couverture : {len(cv)} contour(s), {sum(len(q) for q in cv)} points, {len(corps)//1000} ko"); P("")
     # 3. lignes, cases, fichiers
     man = {"format": "magot-manifeste/1", "base": "osm", "version": version, "attribution": ATTRIBUTION, "licence": LICENCE, "format_lignes": FORMAT, "champs": CHAMPS, "seuil_octets": seuil,
            "extraits": par_extrait, "pays_couverts": sorted(couverts) if couverts else None, "jeux": {}}

@@ -28,6 +28,17 @@ A += nd(61, 50.7, 1.1, {}) + nd(62, 50.701, 1.1, {}) + nd(63, 50.701, 1.102, {})
 A += ' <way id="100" version="1" timestamp="2026-03-04T00:00:00Z"><nd ref="61"/><nd ref="62"/><nd ref="63"/><nd ref="64"/><nd ref="61"/><tag k="tourism" v="guest_house"/><tag k="name" v="Maison Contour"/></way>\n'
 A += ' <way id="101" version="1" timestamp="2024-01-01T00:00:00Z"><nd ref="71"/><nd ref="72"/></way>\n'
 A += ' <relation id="200" version="1" timestamp="2026-06-07T00:00:00Z"><member type="way" ref="101" role="outer"/><tag k="type" v="multipolygon"/><tag k="tourism" v="museum"/><tag k="name" v="Musée Relation"/></relation>\n'
+# --- audit GPT d'INT-1 : activité actuelle et ancienne activité fermée
+A += nd(300, 49.2, 0.2, {"amenity": "restaurant", "disused:tourism": "hotel", "name": "Chez Paul", "old_name": "Hôtel du Nord", "cuisine": "french"})
+A += nd(301, 49.21, 0.2, {"tourism": "hotel", "disused:amenity": "restaurant", "name": "Hôtel du Lac"}) + nd(302, 49.22, 0.2, {"amenity": "cafe", "disused:shop": "bakery", "name": "Café Neuf"})
+A += nd(303, 49.23, 0.2, {"amenity": "restaurant", "disused:tourism": "hotel", "disused": "yes", "name": "Tout Fermé"}) + nd(304, 49.24, 0.2, {"amenity": "cafe", "disused:amenity": "restaurant", "name": "Café Ex-Resto"})
+# --- audit GPT d'INT-1 : unités numérotées
+for k in range(6): A += nd(310 + k, 49.3 + k * 0.00009, 0.3, {"tourism": "hotel", "name": str(k + 1), "brand": "Ibis", "addr:housenumber": str(k + 1), "addr:street": "Rue de la Gare"})   # même marque seulement
+for k in range(6): A += nd(320 + k, 49.35 + (k % 3) * 0.0005, 0.4 + (k // 3) * 0.0043, {"tourism": "apartment", "name": str(100 + k), "operator": "Domaine Écarté"})   # même exploitant, deux groupes de trois à 313 m l'un de l'autre (dans l'ancien rectangle, hors des 300 m réels)
+for k in range(7): A += nd(330 + k, 49.4 + k * 0.00009, 0.5, {"tourism": "apartment", "name": str(200 + k), "operator": "Grande Chaîne", "phone": "+33 1 00 00 00 00"})
+A += nd(337, 49.25, 0.9, {"tourism": "hotel", "name": "Autre Hôtel", "operator": "Grande Chaîne", "phone": "+33 1 00 00 00 00"})                                         # même exploitant et même standard à 30 km : génériques
+for k in range(7): A += nd(340 + k, 49.45 + k * 0.00009, 0.6, {"tourism": "apartment", "name": str(300 + k), "operator": "Résidence Sud", "addr:housenumber": str(2 * k + 1), "addr:street": "Rue du Sud"})   # adresses contradictoires
+for k in range(7): A += nd(350 + k, 49.5 + k * 0.00009, 0.7, {"tourism": "apartment", "name": str(400 + k), "addr:housenumber": "12", "addr:street": "Rue du Parc", "addr:postcode": "80000"})              # même adresse
 B = nd(1, 50.1, 1.8, {"tourism": "hotel", "name": "Hôtel Un Rénové"}, v=2, d="2026-05-05") + nd(80, 50.2, 2.5, {"amenity": "restaurant", "name": "Resto Voisin"})
 open(f"{W}/a.osm", "w", encoding="utf-8").write(osm(A)); open(f"{W}/b.osm", "w", encoding="utf-8").write(osm(B))
 carre = lambda c, x0, y0, x1, y1: {"type": "Feature", "properties": {"iso": c}, "geometry": {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}}
@@ -63,6 +74,21 @@ t("F-11", "contour et relation : fiches écrites au centre de leur emprise", H["
 t("F-17", "trait de côte : un lieu juste hors du contour, avec un seul pays à moins de 1 km puis à moins de 5 km, reçoit ce pays sans doute", L["n43"]["pays"] == "AA" and L["n43"]["pays_possibles"] == "" and L["n44"]["pays"] == "AA", [L.get("n43"), L.get("n44")])
 d7, r7 = fab("s7", [f"{W}/a.jsonl.gz", f"{W}/b.jsonl.gz"], "--pays", "AA,BB"); I7, L7 = lire(d7, "lieux"); M7 = json.load(open(f"{d7}/osm/2026-12-13/manifeste.json"))
 t("F-18", "pays couverts : une fiche d'un pays non couvert (bande frontalière d'un extrait) est écartée et comptée ; une fiche au pays incertain dont un pays possible est couvert est gardée ; le manifeste liste les pays couverts", "n45" not in L7 and "n46" in L7 and "n41" in L7 and "n4" in L7 and M7["pays_couverts"] == ["AA", "BB"] and "pays non couvert" in r7.stdout, [sorted(L7)[:8], M7.get("pays_couverts")])
+etat = lambda D, i: D[i]["etat"] if i in D else None
+t("F-19", "contre-test de GPT : ancien hôtel devenu restaurant (amenity=restaurant + disused:tourism=hotel) : le restaurant reste OUVERT dans Explore et garde la trace de l'ancien hôtel ; l'hôtel est une fiche fermée de l'hébergement, sous son ancien nom, avec la trace de l'activité actuelle", etat(L, "n300") == "" and L["n300"]["t"].get("ancien") == "disused:tourism=hotel" and L["n300"]["t"].get("cuisine") == "french" and etat(H, "n300") == "ferme:disused" and H["n300"]["nom"] == "Hôtel du Nord" and H["n300"]["t"].get("actuel") == "amenity=restaurant" and "cuisine" not in H["n300"]["t"] and "amenity" not in H["n300"]["t"], [L.get("n300"), H.get("n300")])
+t("F-20", "même règle dans l'autre sens et dans le même jeu : hôtel dont le restaurant a fermé : hôtel ouvert, restaurant fermé dans Explore ; café installé dans une ancienne boulangerie ou un ancien restaurant : café ouvert, une seule fiche ; marque portant sur l'objet entier (disused=yes) : l'activité actuelle est fermée", etat(H, "n301") == "" and "amenity" not in H["n301"]["t"] and etat(L, "n301") == "ferme:disused" and etat(L, "n302") == "" and etat(L, "n304") == "" and L["n304"]["t"]["amenity"] == "cafe" and L["n304"]["t"].get("ancien") == "disused:amenity=restaurant" and etat(L, "n303") == "ferme:marque" and etat(H, "n303") == "ferme:disused", [H.get("n301"), L.get("n301"), L.get("n302"), L.get("n303"), L.get("n304")])
+U = lambda a, b: [H[f"n{k}"]["unite"] for k in range(a, b)]
+t("F-21", "contre-test de GPT : six hôtels numériques de même marque, adresses différentes : aucune unité (la marque n'est pas une preuve)", not any(U(310, 316)), U(310, 316))
+t("F-22", "contre-test de GPT : distance réelle : six logements du même exploitant en deux groupes de trois distants de 313 m (deux voisins seulement à 300 m réels) : aucune unité", not any(U(320, 326)), U(320, 326))
+t("F-23", "preuve générique : exploitant et standard téléphonique portés aussi par un hôtel à 30 km : aucune unité ; adresses complètes contradictoires malgré un exploitant commun : aucune unité ; même adresse complète : unités marquées", not any(U(330, 337)) and not any(U(340, 347)) and len(set(U(350, 357))) == 1 and U(350, 357)[0] != "", [U(330, 337), U(340, 347), U(350, 357)])
+def dans_anneau(R, x, y):
+    d = False
+    for k in range(len(R) - 1):
+        (x1, y1), (x2, y2) = R[k], R[k + 1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: d = not d
+    return d
+CV = json.load(open(f"{d7}/osm/2026-12-13/couverture.json")); couv = lambda lat, lng: any(dans_anneau(R, lng, lat) for R in CV["polygones"])
+t("F-24", "couverture : la fabrication écrit les territoires réellement couverts (pays demandés), indépendamment des établissements : un point du pays couvert sans aucun établissement est couvert ; un point du pays voisin non couvert, à 100 km, ne l'est pas ; sans liste de pays, aucun fichier de couverture", CV["pays"] == ["AA", "BB"] and couv(49.05, -0.9) and couv(50.0, 3.9) and not couv(52.0, 1.0) and not couv(51.05, 1.0) and couv(50.999, 1.0) and not os.path.exists(f"{d1}/osm/2026-12-13/couverture.json"), [CV["pays"], [len(R) for R in CV["polygones"]]])
 d3, r3 = fab("s3", [f"{W}/a.jsonl.gz", f"{W}/b.jsonl.gz"], "--seuil", "900"); I3, L3 = lire(d3, "lieux"); I3h, H3 = lire(d3, "heb")
 dans = lambda o: o["_bbox"][0] <= o["lng"] < o["_bbox"][2] and o["_bbox"][1] <= o["lat"] < o["_bbox"][3]
 t("F-12", "case trop lourde coupée en quatre, plusieurs fois s'il le faut : mêmes fiches, chacune dans une seule case, chaque fiche dans l'emprise de sa case, niveaux supérieurs à 1 présents", sorted(L3) == sorted(L) and sorted(H3) == sorted(H) and all(dans(o) for o in list(L3.values()) + list(H3.values())) and max(c["niveau"] for c in I3h["cases"]) > 1, [max(c["niveau"] for c in I3h["cases"]), len(I3["cases"])])
