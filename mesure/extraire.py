@@ -10,7 +10,7 @@ TYPES = ["hotel", "motel", "guest_house", "apartment", "chalet", "camp_site", "c
 FERMES = ["disused", "abandoned", "was", "closed", "demolished", "removed", "razed"]   # préfixes de cycle de vie OSM
 CHAMPS = ["id", "nom", "lat", "lng", "tourism", "adresse", "cp", "pays", "tel", "site", "stars", "etat", "wikidata", "maj", "fin"]
 
-def lire(o, pays):
+def lire(o, pays):   # « pays » n'est écrit que si l'objet le dit (addr:country) : un extrait national déborde sur ses voisins
     t = dict((k, v) for k, v in ((x.k, x.v) for x in o.tags))
     ty, etat = t.get("tourism", ""), ""
     if ty not in TYPES:
@@ -23,7 +23,7 @@ def lire(o, pays):
         elif t.get("opening_hours") in ("closed", "off"): etat = "ferme:horaires"
     adr = " ".join(x for x in (t.get("addr:housenumber", ""), t.get("addr:street", "") or t.get("addr:place", "")) if x).strip()
     return {"nom": t.get("name", "").strip(), "tourism": ty, "adresse": adr, "cp": t.get("addr:postcode", "").strip(),
-            "pays": t.get("addr:country", "").strip().upper(),   # seulement si l'objet le dit : un extrait national déborde sur ses voisins "tel": (t.get("phone") or t.get("contact:phone") or "").strip(),
+            "pays": t.get("addr:country", "").strip().upper(), "tel": (t.get("phone") or t.get("contact:phone") or "").strip(),
             "site": (t.get("website") or t.get("contact:website") or "").strip(), "stars": t.get("stars", "").strip(), "etat": etat,
             "wikidata": t.get("wikidata", "").strip(), "maj": o.timestamp.strftime("%Y-%m-%d") if o.timestamp else "", "fin": t.get("end_date", "").strip()}
 
