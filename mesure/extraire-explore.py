@@ -67,4 +67,12 @@ def main(src, pays, dst):
         json.dump({"format": "magot-osm-mesure-explore/1", "pays": pays, "champs": CHAMPS, "sans_position": len(O) - len(lignes), "attribution": "© contributeurs OpenStreetMap · ODbL", "lignes": lignes}, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{pays} (Explore) : {len(lignes)} objets écrits, {len(O) - len(lignes)} sans position ({src})")
 
-if __name__ == "__main__": main(*sys.argv[1:4])
+def filtre():   # expressions pour « osmium tags-filter » : les mêmes clés et valeurs que GARDE, formes fermées comprises
+    E = []
+    for k in ORDRE:
+        for p in [""] + [x + ":" for x in FERMES]: E.append("nwr/" + p + k + ("" if GARDE[k] == "*" else "=" + ",".join(sorted(GARDE[k]))))
+    return " ".join(E)
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--filtre"]: print(filtre())
+    else: main(*sys.argv[1:4])

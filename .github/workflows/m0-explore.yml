@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install osmium
+      - run: pip install osmium && sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool && osmium --version | head -1
       - name: Essai de l'extraction sur le petit fichier du dépôt
         run: |
           python3 mesure/extraire-explore.py essai/petit.osm FR /tmp/pe.json.gz
@@ -32,8 +32,11 @@ jobs:
             nom="${p%%:*}"; code="${p##*:}"; f="pbf/$(basename "$nom").osm.pbf"
             curl -fsSL --retry 3 -A "magot-osm (mesure ponctuelle)" -o "$f" "https://download.geofabrik.de/europe/${nom}-latest.osm.pbf"
             ls -la "$f"; md5sum "$f" | tee -a sortie-explore/extraits.txt
-            /usr/bin/time -v python3 mesure/extraire-explore.py "$f" "$code" "sortie-explore/${code}.json.gz" 2>&1 | grep -E "objets écrits|Elapsed|Maximum resident" | tee -a sortie-explore/extraits.txt
-            rm -f "$f"
+            # premier tri par l'outil osmium (rapide, garde les points des contours) ; le script ne lit ensuite qu'un petit fichier
+            time osmium tags-filter "$f" $(python3 mesure/extraire-explore.py --filtre) -o "pbf/tri.osm.pbf" --overwrite
+            rm -f "$f"; ls -la pbf/tri.osm.pbf
+            /usr/bin/time -v python3 mesure/extraire-explore.py pbf/tri.osm.pbf "$code" "sortie-explore/${code}.json.gz" 2>&1 | grep -E "objets écrits|Elapsed|Maximum resident" | tee -a sortie-explore/extraits.txt
+            rm -f pbf/tri.osm.pbf
           done
       - name: Mesure
         run: |
