@@ -5,7 +5,7 @@ on:
     inputs:
       pays:
         description: "Extraits Geofabrik (chemin sous europe/ : code pays), séparés par des espaces"
-        default: "france:FR belgium:BE"
+        default: "belgium:BE france:FR"
   push:
     branches: [main]
     paths: ["mesure/extraire-explore.py", "mesure/m0-explore.py", ".github/workflows/m0-explore.yml"]
@@ -28,12 +28,17 @@ jobs:
       - name: Extraction
         run: |
           mkdir -p sortie-explore pbf
-          for p in ${{ github.event.inputs.pays || 'france:FR belgium:BE' }}; do
+          telecharger() {   # Geofabrik d'abord ; s'il ne répond pas ou cale, les extraits de l'association OpenStreetMap France (mêmes données OSM)
+            curl -fL -sS --retry 2 --retry-connrefused --retry-delay 15 --connect-timeout 30 --speed-limit 300000 --speed-time 90 -A "magot-osm (mesure ponctuelle)" -o "$2" "https://download.geofabrik.de/europe/$1-latest.osm.pbf" && echo "source : download.geofabrik.de" && return 0
+            echo "Geofabrik indisponible : essai sur download.openstreetmap.fr"
+            curl -fL -sS --retry 2 --retry-connrefused --retry-delay 15 --connect-timeout 30 --speed-limit 300000 --speed-time 90 -A "magot-osm (mesure ponctuelle)" -o "$2" "https://download.openstreetmap.fr/extracts/europe/$1-latest.osm.pbf" && echo "source : download.openstreetmap.fr"
+          }
+          for p in ${{ github.event.inputs.pays || 'belgium:BE france:FR' }}; do
             nom="${p%%:*}"; code="${p##*:}"; f="pbf/$(basename "$nom").osm.pbf"
-            curl -fsSL --retry 3 -A "magot-osm (mesure ponctuelle)" -o "$f" "https://download.geofabrik.de/europe/${nom}-latest.osm.pbf"
+            telecharger "$nom" "$f" | tee -a sortie-explore/extraits.txt
             ls -la "$f"; md5sum "$f" | tee -a sortie-explore/extraits.txt
             # premier tri par l'outil osmium (rapide, garde les points des contours) ; le script ne lit ensuite qu'un petit fichier
-            time osmium tags-filter "$f" $(python3 mesure/extraire-explore.py --filtre) -o "pbf/tri.osm.pbf" --overwrite
+            time osmium tags-filter "$f" $(python3 mesure/extraire-explore.py --filtre) -o pbf/tri.osm.pbf --overwrite
             rm -f "$f"; ls -la pbf/tri.osm.pbf
             /usr/bin/time -v python3 mesure/extraire-explore.py pbf/tri.osm.pbf "$code" "sortie-explore/${code}.json.gz" 2>&1 | grep -E "objets écrits|Elapsed|Maximum resident" | tee -a sortie-explore/extraits.txt
             rm -f pbf/tri.osm.pbf

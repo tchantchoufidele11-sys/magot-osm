@@ -67,4 +67,9 @@ def main(src, pays, dst):
               open(dst, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{pays} : {len(lignes)} objets écrits, {sans} sans position ({src})")
 
-if __name__ == "__main__": main(*sys.argv[1:4])
+def filtre():   # expressions pour « osmium tags-filter » : les types gardés, formes fermées comprises
+    return " ".join("nwr/" + p + "tourism=" + ",".join(TYPES) for p in [""] + [x + ":" for x in FERMES])
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--filtre"]: print(filtre())
+    else: main(*sys.argv[1:4])
