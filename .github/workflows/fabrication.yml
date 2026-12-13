@@ -52,15 +52,18 @@ jobs:
             /usr/bin/time -v python3 fabrication/extraire.py pbf/tri.osm.pbf "$code" "brut/${code}.jsonl.gz" 2>&1 | grep -E "objets extraits|Elapsed|Maximum resident" | tee -a brut/extraits.txt
             rm -f pbf/tri.osm.pbf
           done
-      - name: Contours des pays (Natural Earth, domaine public)
-        run: curl -fsSL -o pays.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson && ls -la pays.geojson
+      - name: Contours des pays (geoBoundaries ; à défaut Natural Earth) et contrôle sur des lieux connus
+        run: |
+          curl -fsSL -o ne.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson
+          python3 fabrication/contours.py pays.geojson ne.geojson FRA:FR BEL:BE CHE:CH DEU:DE ITA:IT ESP:ES LUX:LU NLD:NL AUT:AT LIE:LI MCO:MC AND:AD GBR:GB | tee contours.txt
+          ls -la pays.geojson; python3 fabrication/controle-contours.py pays.geojson | tee -a contours.txt
       - name: Fabrication
         run: |
           V=$(date -u +%F)
           /usr/bin/time -v python3 fabrication/fabriquer.py base pays.geojson "$V" --pays "$(ls brut/[A-Z][A-Z].jsonl.gz | xargs -n1 basename | cut -c1-2 | paste -sd,)" brut/[A-Z][A-Z].jsonl.gz 2> temps.txt; grep -E "Elapsed|Maximum resident" temps.txt
           echo "$V" > version.txt; du -sh base; find base -name "c*.json" | wc -l
           mkdir -p pilote/echantillon; python3 fabrication/echantillon.py "base/osm/$V" pilote/echantillon | tee pilote/echantillon.txt
-          cp "base/osm/$V/rapport.txt" "base/osm/$V/manifeste.json" brut/extraits.txt pilote/; mkdir -p pilote/index; cp "base/osm/$V/heb/index.json" pilote/index/heb-index.json; cp "base/osm/$V/lieux/index.json" pilote/index/lieux-index.json
+          cp "base/osm/$V/rapport.txt" "base/osm/$V/manifeste.json" brut/extraits.txt contours.txt pilote/; mkdir -p pilote/index; cp "base/osm/$V/heb/index.json" pilote/index/heb-index.json; cp "base/osm/$V/lieux/index.json" pilote/index/lieux-index.json
           gzip -9 pilote/manifeste.json; (cd base && zip -qr ../base-osm-pilote.zip .); ls -la base-osm-pilote.zip
       - uses: actions/upload-artifact@v4
         with: { name: base-osm-pilote, path: base-osm-pilote.zip, retention-days: 30 }
