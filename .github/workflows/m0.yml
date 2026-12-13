@@ -9,7 +9,7 @@ on:
         default: "france:FR belgium:BE"
   push:
     branches: [main]
-    paths: ["mesure/**", ".github/workflows/m0.yml"]
+    paths: ["mesure/extraire.py", "mesure/m0.py", ".github/workflows/m0.yml"]
 permissions:
   contents: write
 concurrency: mesure-m0

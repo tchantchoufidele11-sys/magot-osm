@@ -4,6 +4,11 @@
  <node id="2" lat="50.1100" lon="1.8100" version="1" timestamp="2025-05-06T00:00:00Z"><tag k="disused:tourism" v="hotel"/><tag k="name" v="Hôtel Fermé"/></node>
  <node id="3" lat="50.1200" lon="1.8200" version="1" timestamp="2025-05-06T00:00:00Z"><tag k="tourism" v="museum"/><tag k="name" v="Musée"/></node>
  <node id="4" lat="50.1300" lon="1.8300" version="1" timestamp="2025-05-06T00:00:00Z"><tag k="tourism" v="camp_site"/><tag k="addr:country" v="be"/></node>
+ <node id="31" lat="50.1050" lon="1.8050" version="1" timestamp="2026-01-02T00:00:00Z"><tag k="amenity" v="restaurant"/><tag k="name" v="Le Bistrot"/><tag k="addr:street" v="Rue A"/></node>
+ <node id="32" lat="50.1060" lon="1.8060" version="1" timestamp="2025-01-02T00:00:00Z"><tag k="shop" v="hairdresser"/><tag k="name" v="Coiffure"/></node>
+ <node id="33" lat="50.1070" lon="1.8070" version="1" timestamp="2025-01-02T00:00:00Z"><tag k="disused:shop" v="books"/><tag k="name" v="Librairie fermée"/></node>
+ <node id="34" lat="50.1080" lon="1.8080" version="1" timestamp="2025-01-02T00:00:00Z"><tag k="amenity" v="bench"/></node>
+ <node id="35" lat="50.1090" lon="1.8090" version="1" timestamp="2025-01-02T00:00:00Z"><tag k="tourism" v="museum"/><tag k="name" v="Musée Deux"/><tag k="website" v="https://x"/></node>
  <node id="11" lat="50.2000" lon="1.6000" version="1" timestamp="2024-01-01T00:00:00Z"/>
  <node id="12" lat="50.2010" lon="1.6000" version="1" timestamp="2024-01-01T00:00:00Z"/>
  <node id="13" lat="50.2010" lon="1.6020" version="1" timestamp="2024-01-01T00:00:00Z"/>

@@ -1,0 +1,48 @@
+# MAGOT-OSM — mesure pour Explore : lieux OpenStreetMap utiles à un voyageur. Résultat dans la branche « mesure-m0-explore ». Aucun secret.
+name: Mesure M0 Explore
+on:
+  workflow_dispatch:
+    inputs:
+      pays:
+        description: "Extraits Geofabrik (chemin sous europe/ : code pays), séparés par des espaces"
+        default: "france:FR belgium:BE"
+  push:
+    branches: [main]
+    paths: ["mesure/extraire-explore.py", "mesure/m0-explore.py", ".github/workflows/m0-explore.yml"]
+permissions:
+  contents: write
+concurrency: mesure-m0-explore
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install osmium
+      - name: Essai de l'extraction sur le petit fichier du dépôt
+        run: |
+          python3 mesure/extraire-explore.py essai/petit.osm FR /tmp/pe.json.gz
+          python3 -c "import gzip,json; d=json.load(gzip.open('/tmp/pe.json.gz','rt')); assert [l[0] for l in d['lignes']]==['n3','n31','n32','n33','n35'], d['lignes']; assert d['lignes'][3][9]=='ferme:disused'; print('essai conforme')"
+      - name: Extraction
+        run: |
+          mkdir -p sortie-explore pbf
+          for p in ${{ github.event.inputs.pays || 'france:FR belgium:BE' }}; do
+            nom="${p%%:*}"; code="${p##*:}"; f="pbf/$(basename "$nom").osm.pbf"
+            curl -fsSL --retry 3 -A "magot-osm (mesure ponctuelle)" -o "$f" "https://download.geofabrik.de/europe/${nom}-latest.osm.pbf"
+            ls -la "$f"; md5sum "$f" | tee -a sortie-explore/extraits.txt
+            /usr/bin/time -v python3 mesure/extraire-explore.py "$f" "$code" "sortie-explore/${code}.json.gz" 2>&1 | grep -E "objets écrits|Elapsed|Maximum resident" | tee -a sortie-explore/extraits.txt
+            rm -f "$f"
+          done
+      - name: Mesure
+        run: |
+          python3 mesure/m0-explore.py sortie-explore/m0-explore.txt sortie-explore/cases-explore.csv sortie-explore/[A-Z][A-Z].json.gz
+          ls -la sortie-explore; date -u +%FT%TZ > sortie-explore/date.txt
+          # seuls les petits fichiers de lignes sont gardés dans le dépôt (limite de taille) : au-delà de 40 Mo, retirés
+          find sortie-explore -name "*.json.gz" -size +40M -print -delete
+      - name: Enregistrement dans la branche mesure-m0-explore
+        run: |
+          git config user.name "magot-osm"; git config user.email "magot-osm@users.noreply.github.com"
+          git checkout --orphan mesure-m0-explore; git rm -rq --cached .; git add -f sortie-explore
+          git commit -qm "Mesure M0 Explore du $(cat sortie-explore/date.txt)"; git push -f origin mesure-m0-explore
