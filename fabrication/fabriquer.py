@@ -8,7 +8,7 @@ from shapely.strtree import STRtree
 from shapely.prepared import prep
 
 ICI = os.path.dirname(os.path.abspath(__file__)); T = json.load(open(os.path.join(ICI, "tab-osm.json"), encoding="utf-8"))
-CLES, PREF, HEB, SUP = T["cles"], T["prefixes_fermeture"], set(T["heb"]), set(T["supermarche"]); TAB = {k: set(v) for k, v in T["tab"].items()}
+CLES, PREF, HEB, SUP = T["cles"], T["prefixes_fermeture"], set(T["heb"]), set(T["supermarche"]); TAB = {k: set(v) for k, v in T["tab"].items()}; OCC = T.get("indices_occupant", [])
 CHAMPS = ["id", "nom", "lat", "lng", "pays", "pays_possibles", "t", "num", "rue", "cp", "ville", "pays_declare", "tel", "site", "etat", "fin", "maj", "version", "unite"]
 FORMAT = "magot-lieux/1"; ATTRIBUTION = "© contributeurs OpenStreetMap"; LICENCE = "ODbL 1.0 — https://opendatacommons.org/licenses/odbl/1-0/"
 NUMERIQUE = re.compile(r"^[0-9][0-9 \-–/]*$")
@@ -39,9 +39,10 @@ def lire_objet(i, ver, maj, lat, lng, t, aujourdhui):
     fin = fin if fin_ok else ""; F = []; jc = jeu_de(cur); ja = jeu_de(anc) if anc else ""
     trace = lambda d, pr=None: ";".join(((pr[k] + ":") if pr else "") + k + "=" + d[k] for k in CLES if k in d)
     if jc: F.append((cur, etat, fin, jc, ("ancien", trace(anc, pref)) if ja else None))
+    occ = {k: t[k] for k in list(CLES) + OCC if t.get(k)}   # tout indice d'activité actuelle, y compris hors des catégories de l'app (office, craft…)
     if ja and ja != jc:   # ancienne activité d'un autre jeu que l'activité actuelle (ou seule) : fiche fermée, preuve de fermeture gardée
         k0 = next((k for k in CLES if k in anc and jeu_de({k: anc[k]})), next(iter(anc)))
-        F.append((anc, "ferme:" + pref[k0], "", ja, ("actuel", trace(cur)) if cur else None))
+        F.append((anc, "ferme:" + pref[k0], "", ja, ("actuel", ";".join(k + "=" + occ[k] for k in occ)) if occ else None))
     return F
 
 class Pays:
@@ -198,6 +199,11 @@ def main(argv):
         t0 = {k: v for k, v in t.items() if k.startswith("addr:")} if (autre and autre[0] == "actuel") else t
         J[jeu].append({"id": i, "nom": nom, "lat": lat, "lng": lng, "pays": p, "pp": pp, "t": tt, "t0": t0, "type": typ, "etat": etat, "fin": fin, "maj": maj, "ver": ver, "unite": ""})
         C[jeu + " : fiches écrites"] += 1
+    # anciennes activités fermées d'objets occupés par autre chose : liste complète, pour contrôle sur la fabrication réelle
+    AA = [(jeu, o["id"], o["nom"], o["t"].get("actuel", ""), o["etat"]) for jeu in J for o in J[jeu] if o["t"].get("actuel")]
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "anciennes-activites.txt"), "w", encoding="utf-8").write("jeu | id | nom (ancien nom OpenStreetMap) | occupant actuel | état\n" + "\n".join(" | ".join(x) for x in sorted(AA)) + "\n")
+    C["ancienne activité fermée d'un objet occupé par autre chose, gardée sous son ancien nom"] = len(AA)
     bu = unites(J["heb"])
     for k in sorted(C): P(f"  {k} : {C[k]}")
     P("  fermetures gardées :", dict(sorted(ferm.items()))); P("  dates de fin futures (gardées ouvertes) :", sum(1 for j in J.values() for o in j if o["fin"] and not o["etat"]))

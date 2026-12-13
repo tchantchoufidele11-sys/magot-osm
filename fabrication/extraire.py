@@ -8,7 +8,7 @@ T = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tab
 CLES, PREF = T["cles"], T["prefixes_fermeture"]
 VAL = {k: list(T["tab"][k]) for k in CLES}; VAL["shop"] = VAL["shop"] + T["supermarche"]; VAL["tourism"] = VAL["tourism"] + T["heb"]
 GARDE = ["name", "old_name", "disused", "abandoned", "end_date", "opening_hours", "memorial", "cuisine", "stars", "wikidata", "phone", "contact:phone", "website", "contact:website",
-         "addr:housenumber", "addr:street", "addr:place", "addr:postcode", "addr:city", "addr:country", "operator", "brand"] + CLES + [p + ":" + k for p in PREF for k in CLES]
+         "addr:housenumber", "addr:street", "addr:place", "addr:postcode", "addr:city", "addr:country", "operator", "brand"] + T.get("indices_occupant", []) + CLES + [p + ":" + k for p in PREF for k in CLES]
 
 def filtre(exact=False):
     # exact : « clé=v1,v2 » (valeurs exactes). Sinon une expression par valeur, « clé=valeur* », qui attrape aussi « restaurant;bar » ; le tri exact est refait ensuite.

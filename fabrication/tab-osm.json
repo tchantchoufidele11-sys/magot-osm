@@ -11,5 +11,7 @@
  },
  "supermarche": ["supermarket"],
  "heb": ["hotel", "motel", "hostel", "guest_house", "apartment", "chalet", "camp_site", "caravan_site", "alpine_hut", "wilderness_hut"],
- "prefixes_fermeture": ["disused", "abandoned", "was", "closed", "demolished", "removed", "razed"]
+ "prefixes_fermeture": ["disused", "abandoned", "was", "closed", "demolished", "removed", "razed"],
+ "indices_occupant": ["office", "craft", "healthcare", "club"],
+ "_indices_occupant": "Étiquettes OpenStreetMap qui prouvent qu'un objet a une activité actuelle hors des catégories de l'application (cabinet, artisan, soignant, association). Elles ne créent aucune fiche et ne classent rien : elles servent seulement à ne pas prêter le nom, le téléphone ou le site de l'occupant à une ancienne activité fermée."
 }
