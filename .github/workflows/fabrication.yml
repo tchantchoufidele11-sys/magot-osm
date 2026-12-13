@@ -7,11 +7,15 @@ on:
       pays:
         description: "Extraits (chemin sous europe/ : code), séparés par des espaces"
         default: "belgium:BE switzerland:CH france:FR"
+      reextraire:
+        description: "oui = retélécharger OpenStreetMap même si des extraits sont en réserve"
+        default: "non"
   push:
     branches: [main]
     paths: ["fabrication/**", ".github/workflows/fabrication.yml"]
 permissions:
   contents: write
+  actions: read
 concurrency: fabrication
 jobs:
   fabrication:
@@ -40,7 +44,14 @@ jobs:
           time overturemaps download --bbox=-6,41,11,52 -f geoparquet --type=division_area -o division_area.parquet; ls -la division_area.parquet
           python3 fabrication/contours.py division_area.parquet pays.geojson | tee contours.txt; ls -la pays.geojson; rm -f division_area.parquet
           python3 fabrication/controle-contours.py pays.geojson | tee -a contours.txt
+      - name: Extraits en réserve (repris si le programme d'extraction et la table n'ont pas changé)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          CLE="extraits-osm-$(cat fabrication/extraire.py fabrication/tab-osm.json | md5sum | cut -c1-10)-$(echo '${{ github.event.inputs.pays || 'belgium:BE switzerland:CH france:FR' }}' | md5sum | cut -c1-6)"; echo "CLE=$CLE" >> "$GITHUB_ENV"
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$CLE&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id' || true)
+          if [ -n "$ID" ] && [ "${{ github.event.inputs.reextraire }}" != "oui" ]; then mkdir -p brut && gh run download "$ID" -n "$CLE" -D brut && ls -la brut && echo "extraits repris de la fabrication $ID (aucun nouveau téléchargement)" >> brut/extraits.txt && echo "REPRIS=oui" >> "$GITHUB_ENV"; else echo "aucun extrait en réserve pour $CLE : extraction complète"; fi
       - name: Extraction
+        if: env.REPRIS != 'oui'
         run: |
           set -o pipefail
           mkdir -p brut pbf
@@ -60,6 +71,9 @@ jobs:
             /usr/bin/time -v python3 fabrication/extraire.py pbf/tri.osm.pbf "$code" "brut/${code}.jsonl.gz" 2>&1 | grep -E "objets extraits|Elapsed|Maximum resident" | tee -a brut/extraits.txt
             rm -f pbf/tri.osm.pbf
           done
+      - uses: actions/upload-artifact@v4
+        if: env.REPRIS != 'oui'
+        with: { name: "${{ env.CLE }}", path: brut, retention-days: 30, compression-level: 0 }
       - name: Fabrication
         run: |
           set -o pipefail

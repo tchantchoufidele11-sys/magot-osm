@@ -41,7 +41,7 @@ def lire_objet(i, ver, maj, lat, lng, t, aujourdhui):
     if jc: F.append((cur, etat, fin, jc, ("ancien", trace(anc, pref)) if ja else None))
     if ja and ja != jc:   # ancienne activité d'un autre jeu que l'activité actuelle (ou seule) : fiche fermée, preuve de fermeture gardée
         k0 = next((k for k in CLES if k in anc and jeu_de({k: anc[k]})), next(iter(anc)))
-        F.append((anc, "ferme:" + pref[k0], "", ja, ("actuel", trace(cur)) if jc else None))
+        F.append((anc, "ferme:" + pref[k0], "", ja, ("actuel", trace(cur)) if cur else None))
     return F
 
 class Pays:
@@ -177,7 +177,9 @@ def main(argv):
         C[jeu + " : objets extraits"] += 1
         if etat: ferm[jeu + " " + etat] += 1
         nom = str(t.get("name") or "").strip() or (str(t.get("old_name") or "").strip() if etat else "")
-        if autre and autre[0] == "actuel": nom = str(t.get("old_name") or "").strip() or nom   # ancienne activité d'un objet qui vit autrement : son ancien nom s'il est connu
+        # ancienne activité d'un objet qui a une activité actuelle, de la table ou non (une banque dans un ancien restaurant) : seul son ancien nom
+        # l'identifie. Elle ne prend jamais le nom de l'occupant actuel ; sans ancien nom elle est écartée comme non identifiable (audit GPT de r3).
+        if autre and autre[0] == "actuel": nom = str(t.get("old_name") or "").strip()
         if not nom:
             C[jeu + (" : fermeture sans nom (non identifiable), écartée" if etat else " : sans nom, écarté")] += 1; continue
         p, pp = pays.de(lat, lng)
