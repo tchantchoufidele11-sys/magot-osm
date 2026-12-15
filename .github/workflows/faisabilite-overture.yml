@@ -22,6 +22,7 @@ jobs:
           mkdir -p sortie-faisabilite
           python3 faisabilite/overture-direct.py sortie-faisabilite/mesure.json sortie-faisabilite/index-groupes.json 2>&1 | tee sortie-faisabilite/journal.txt
           gzip -9 -k sortie-faisabilite/index-groupes.json; ls -la sortie-faisabilite
+          python3 faisabilite/colonnes.py sortie-faisabilite/colonnes.json 2>&1 | tee sortie-faisabilite/journal-colonnes.txt
           date -u +%FT%TZ > sortie-faisabilite/date.txt
       - name: Enregistrement dans la branche mesure-faisabilite
         if: always()
