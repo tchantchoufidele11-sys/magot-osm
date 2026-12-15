@@ -203,7 +203,7 @@ def main(argv):
             C[jeu + " : pays non couvert par cette fabrication (bande frontalière d'un extrait), écarté"] += 1; continue
         typ = next((x for x in valeurs(act.get("tourism")) if x in HEB), "") if jeu == "heb" else ""
         tt = {k: act[k] for k in CLES if k in act}
-        for k in ("cuisine", "stars", "wikidata", "memorial", "opening_hours", "operator", "brand"):
+        for k in ("cuisine", "stars", "wikidata", "heritage", "memorial", "opening_hours", "operator", "brand"):
             if t.get(k) and not (autre and autre[0] == "actuel"): tt[k] = t[k]   # les précisions de l'objet décrivent son activité actuelle, pas l'ancienne
         if autre and autre[1]: tt[autre[0]] = autre[1]
         # l'ancienne activité fermée ne reçoit jamais les coordonnées commerciales de l'activité actuelle (téléphone, site, exploitant) : elles serviraient

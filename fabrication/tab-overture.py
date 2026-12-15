@@ -63,10 +63,13 @@ heb("chalet", "cottage cabin holiday_rental_home self_catering_accommodation lod
 heb("camp_site", "campground"); heb("caravan_site", "rv_park"); heb("alpine_hut", "mountain_hut"); heb("", "lodging resort holiday_park houseboat")
 T = {"format": "magot-tab-overture/1",
      "_source": "OV-1 (décisions de Loïc et de GPT du 15 déc. 2026 : Explore orienté tourisme ; courses = supermarchés et supérettes ; vêtements, électronique, quincaillerie, etc. exclus). Types équivalents : table Google du moteur gelé f3d0f0a1….",
-     "regle": "taxonomy.primary d'abord ; sinon par_basic ; sinon la fiche n'entre pas dans la base. Une fiche dont l'operating_status est permanently_closed est gardée comme preuve de fermeture.",
+     "regle": "exclus d'abord ; puis taxonomy.primary ; repli sur basic_category seulement si la catégorie précise est absente ou suit le motif de la famille (audit GPT d'OV-1 : le repli ne doit jamais réintroduire une catégorie exclue). Une fiche permanently_closed est gardée comme preuve de fermeture.",
      "primaire": dict(sorted(P.items())),
-     "par_basic": {"restaurant": "restaurant", "museum": "museum", "bar": "bar", "fast_food_restaurant": "fast_food_restaurant"},
+     "par_basic": {"restaurant": ["restaurant", "(^|_)restaurant$"], "museum": ["museum", "(^|_)museum$"], "bar": ["bar", "(^|_)(bar|pub)$"], "fast_food_restaurant": ["fast_food_restaurant", "^fast_food_restaurant$"]},
      "heb_primaire": dict(sorted(H.items())), "heb_par_basic": {"hotel": "hotel", "lodging": "", "private_lodging": "", "bed_and_breakfast": "guest_house", "resort": "", "campground": "camp_site", "rv_park": "caravan_site", "inn": "hotel"},
-     "a_creer_ov2": A_CREER, "hors_restaurant": ["restaurant_equipment_and_supply", "restaurant_wholesale", "restaurant_management"]}
+     "a_creer_ov2": A_CREER,
+     "exclus": ["restaurant_equipment_and_supply", "restaurant_wholesale", "restaurant_management", "apartment", "condominium", "apartment_agent", "housing_cooperative",
+                "mobile_home_park", "senior_living_facility", "retirement_home", "student_housing", "dormitory", "vacation_rental_agent", "hotel_supply_service", "real_estate_service"],
+     "_heb_par_basic": "repli hébergement seulement quand Overture ne donne aucune catégorie précise"}
 json.dump(T, open(sys.argv[1] if len(sys.argv) > 1 else "fabrication/tab-overture.json", "w"), ensure_ascii=False, indent=1)
 print(len(P), "catégories Explore/courses,", len(H), "catégories hébergement")

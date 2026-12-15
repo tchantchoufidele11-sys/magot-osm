@@ -72,8 +72,12 @@ jobs:
                           out += [l for l in json.load(open(f"{B}/{jeu}/{c['case']}.json"))["lignes"] if abs(l[2] - la) < 0.012 and abs(l[3] - lo) < 0.02]
                   if out: json.dump(sorted(out, key=lambda l: l[1]), open(f"/tmp/p/pilote/echantillon/{nom}-{jeu}.json", "w"), ensure_ascii=False, indent=0)
           PY
+          # branche de résultats écrite SANS toucher l'arbre de travail (audit GPT d'OV-1 : l'ancienne méthode effaçait fabrication/nettoyer-pages.py avant son usage)
           git config user.name magot-osm; git config user.email magot-osm@users.noreply.github.com
-          git checkout -q --orphan pilote-tmp; git rm -rqf . ; cp -r /tmp/p/pilote . ; git add pilote; git commit -qm "OV-1 $ZONE $V"; git push -qf origin pilote-tmp:pilote-ov1
+          export GIT_INDEX_FILE=/tmp/index-pilote; rm -f "$GIT_INDEX_FILE"
+          git --work-tree=/tmp/p add -A; ARBRE=$(git write-tree); unset GIT_INDEX_FILE
+          C=$(git commit-tree "$ARBRE" -m "OV-1 $ZONE $V"); git push -qf origin "$C:refs/heads/pilote-ov1"
+          test -f fabrication/nettoyer-pages.py && git status --short | (! grep -v '^??') && echo "arbre de travail intact"
       - name: Fichier à télécharger (zone d'essai seulement)
         if: env.ZONE != 'monde'
         uses: actions/upload-artifact@v4
@@ -85,11 +89,13 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "secrets Cloudflare absents : rien n'est publié"; exit 0; }
+          [ "$ZONE" = "monde" ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('base/ov/en-service.json')).get('couverture')=='monde' else 1)" \
+            || { echo "fabrication régionale : jamais publiée (elle remplacerait la couverture mondiale)"; exit 1; }
           N=$(find base -type f | wc -l); echo "fichiers : $N"; [ "$N" -lt 19500 ] || { echo "plus de 19 500 fichiers : publication refusée (limite gratuite 20 000)"; exit 1; }
           printf '/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n' > base/_headers
           npx --yes wrangler@3.114.0 pages deploy base --project-name "$PROJET" --branch main --commit-dirty=true
       - name: Suppression des anciens déploiements (garder le courant et le précédent)
-        if: env.PUBLIER == 'oui'
+        if: env.PUBLIER == 'oui' && env.ZONE == 'monde'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

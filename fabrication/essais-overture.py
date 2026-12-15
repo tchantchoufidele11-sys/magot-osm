@@ -30,7 +30,7 @@ def main(tmp):
     T = O.TAB
     # A. table
     verif("A1 chaque type Explore/courses est connu du moteur (aucune nouvelle famille)", all(g in R3B_G or g in LOCAL or g in COURANT or g.endswith("_restaurant") or g in T["a_creer_ov2"] for g in T["primaire"].values()) and
-          all(g in R3B_G for g in T["par_basic"].values()), [g for g in T["primaire"].values() if not (g in R3B_G or g in LOCAL or g in COURANT)])
+          all(g[0] in R3B_G for g in T["par_basic"].values()), [g for g in T["primaire"].values() if not (g in R3B_G or g in LOCAL or g in COURANT)])
     verif("A2 chaque type hébergement est un type du jeu heb OpenStreetMap", all(g in HEB_OSM for g in list(T["heb_primaire"].values()) + list(T["heb_par_basic"].values())))
     verif("A3 aucune catégorie à la fois Explore et hébergement", not (set(T["primaire"]) & set(T["heb_primaire"])))
     exclus = ["clothing_store", "shoe_store", "electronics_store", "hardware_store", "jewelry_store", "florist", "apartment", "condominium", "restaurant_equipment_and_supply",
@@ -45,6 +45,12 @@ def main(tmp):
     verif("A7 restaurant inconnu de la table, rattrapé par basic_category", O.classer("restaurant", "zanzibari_restaurant") == ("lieux", "restaurant"))
     verif("A9 visites guidées, stations de ski, domaines viticoles gardés comme candidats (le moteur exigera une confirmation) ; sous un type à créer en OV-2 (liste fermée)", O.classer("travel_service", "boat_tour") == ("lieux", "tour_agency")
           and O.classer("", "ski_resort") == ("lieux", "ski_resort") and O.classer("winery", "wine_tasting_room") == ("lieux", "winery") and O.classer("winery", "winery") == ("lieux", "winery") and O.classer("", "distillery") == ("lieux", "winery") and O.classer("travel_service", "wine_tour") == ("lieux", "tour_agency") and T["a_creer_ov2"] == ["tour_agency", "ski_resort", "winery"])
+    verif("A10 contre-test de GPT : le repli sur basic_category ne réintroduit aucune catégorie exclue (logements résidentiels, fournitures, agences)",
+          O.classer("lodging", "apartment") is None and O.classer("private_lodging", "condominium") is None and O.classer("hotel", "apartment") is None
+          and O.classer("restaurant", "restaurant_equipment_and_supply") is None and O.classer("restaurant", "food_delivery_service") is None
+          and O.classer("bar", "bar_supply_store") is None and O.classer("lodging", "vacation_rental_agent") is None and O.classer("hotel", "hotel_supply_service") is None
+          and O.classer("restaurant", "") == ("lieux", "restaurant") and O.classer("bar", "hookah_bar") == ("lieux", "bar") and O.classer("lodging", "") == ("heb", "")
+          and O.classer("hotel", "nouvelle_categorie_inconnue") is None)
     verif("A8 hébergement : B&B -> guest_house, camping -> camp_site, location de vacances -> chalet, « lodging » générique sans type deviné",
           O.classer("bed_and_breakfast", "bed_and_breakfast") == ("heb", "guest_house") and O.classer("campground", "campground") == ("heb", "camp_site")
           and O.classer("private_lodging", "holiday_rental_home") == ("heb", "chalet") and O.classer("lodging", "lodging") == ("heb", ""))
@@ -95,6 +101,20 @@ def main(tmp):
         O.fabriquer(os.path.join(tmp, "b3"), "2026-12-16.0", iter(src[:1000] + src[3600:]), P, 100_000, 2.0, precedent=pre, journal=lambda s: None); bloque = False
     except SystemExit as e: bloque = e.code == 3
     verif("E1 perte massive d'un pays : dépôt refusé", bloque)
+    def refuse(nom, srcs, couverture="monde", seuil=100_000):
+        try: O.fabriquer(os.path.join(tmp, nom), "2026-12-16.0", iter(srcs), P, seuil, 2.0, precedent=pre, journal=lambda s: None, couverture=couverture); return False
+        except SystemExit as e: return e.code == 3
+    sans_heb = [x for x in src if x["b"] != "hotel"]
+    verif("E2 contre-test de GPT : disparition complète du jeu Hébergement -> dépôt refusé", refuse("b4", sans_heb))
+    trou = [x for x in src if not (x["b"] == "restaurant" and x["x"] < 2.05 and x["y"] < 48.05)]   # une case de Paris vidée, le pays garde > 90 %
+    verif("E3 contre-test de GPT : une case géographique disparaît -> dépôt refusé", refuse("b5", trou))
+    verif("E4 mêmes données découpées autrement (seuil différent) : aucun écart, dépôt accepté", not refuse("b6", src, seuil=60_000))
+    verif("E5 fabrication régionale après une mondiale : dépôt refusé", refuse("b7", src, couverture="zone -6,41,11,52"))
+    verif("E6 nouvelle version identique : acceptée", not refuse("b8", src))
+    M = json.load(open(pre))
+    verif("L1 licences par fournisseur dans le manifeste et LICENCES.txt (CDLA, Apache 2.0 Foursquare, CC0 AllThePlaces, ODbL des contours)",
+          "Apache 2.0" in M["licences"]["Foursquare"] and "CC0" in M["licences"]["AllThePlaces"] and "ODbL" in M["licences"]["pays (contours)"] and M["couverture"] == "monde"
+          and "Foursquare" in open(os.path.join(tmp, "b1", "ov", "LICENCES.txt")).read())
     # F. lecture d'un fichier Parquet au schéma Overture (filtre de catégories et de zone)
     sch = pa.schema([("id", pa.string()), ("names", pa.struct([("primary", pa.string())])), ("basic_category", pa.string()), ("taxonomy", pa.struct([("primary", pa.string())])),
                      ("confidence", pa.float64()), ("operating_status", pa.string()), ("bbox", pa.struct([("xmin", pa.float32()), ("ymin", pa.float32())])),

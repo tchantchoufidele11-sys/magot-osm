@@ -6,21 +6,33 @@
 # Format des fiches : « magot-lieux/1 », mêmes 19 champs que la base OpenStreetMap (fabriquer.py), source « ov ».
 # Usage : python3 overture.py <sortie> <version|auto> [--bbox xmin,ymin,xmax,ymax] [--seuil OCTETS] [--pas DEGRES] [--precedent manifeste.json] [--accepter]
 #                                [--source DOSSIER_PARQUET_LOCAL] [--contours FICHIER_WKB|aucun]
-import hashlib, json, math, os, sys, time, collections, shutil
+import hashlib, json, math, os, re, sys, time, collections, shutil
 
 ICI = os.path.dirname(os.path.abspath(__file__)); TAB = json.load(open(os.path.join(ICI, "tab-overture.json"), encoding="utf-8"))
 CHAMPS = ["id", "nom", "lat", "lng", "pays", "pays_possibles", "t", "num", "rue", "cp", "ville", "pays_declare", "tel", "site", "etat", "fin", "maj", "version", "unite"]
 FORMAT = "magot-lieux/1"; BASE = "ov"
-ATTRIBUTION = "© Overture Maps Foundation et ses sources (voir « src » dans chaque fiche)"; LICENCE = "CDLA Permissive 2.0 — https://cdla.dev/permissive-2-0/"
+ATTRIBUTION = "© Overture Maps Foundation et ses sources (voir « src » dans chaque fiche)"; LICENCE = "par fournisseur d'origine : CDLA Permissive 2.0, Apache 2.0 (Foursquare), CC0 1.0 (AllThePlaces) — détail dans manifeste.json (« licences ») et LICENCES.txt"
 BUCKET = "overturemaps-us-west-2"
+EXCLUS = set(TAB["exclus"])
+# Licences par fournisseur d'origine (docs.overturemaps.org/attribution, relu le 15 déc. 2026) ; chaque fiche nomme ses fournisseurs dans t.src
+LICENCES = {"Meta": "CDLA Permissive 2.0 — Data from Meta.", "Microsoft": "CDLA Permissive 2.0 — Data from Microsoft.", "PinMeTo": "CDLA Permissive 2.0 — Data from PinMeTo.",
+            "Krick": "CDLA Permissive 2.0 — Data from Krick.", "RenderSEO": "CDLA Permissive 2.0 — Data from RenderSEO.", "DAC": "CDLA Permissive 2.0 — Data from DAC.",
+            "BrightQuery": "CDLA Permissive 2.0 — Data from BrightQuery.", "Birdeye": "CDLA Permissive 2.0 — Data from Birdeye.", "Uberall": "CDLA Permissive 2.0 — Data from Uberall.",
+            "OpenTravel Alliance": "CDLA Permissive 2.0 — Data from OpenTravel Alliance.",
+            "Foursquare": "Apache 2.0 — Copyright 2024 Foursquare Labs, Inc. All rights reserved. Données transformées au schéma Overture (NOTICE : https://docs.overturemaps.org/attribution/).",
+            "AllThePlaces": "CC0 1.0 — Data from AllThePlaces.", "Overture": "CDLA Permissive 2.0 — Overture Maps Foundation.",
+            "pays (contours)": "ODbL — © OpenStreetMap contributors, Overture Maps Foundation (thème divisions ; sert seulement au calcul du pays)"}
 
 def classer(basic, primaire):
-    """(jeu, type équivalent) ou None : la fiche n'entre pas dans la base. taxonomy.primary d'abord, puis basic_category."""
-    if primaire in TAB["hors_restaurant"]: return None
+    """(jeu, type équivalent) ou None : la fiche n'entre pas dans la base. Exclusions d'abord, puis taxonomy.primary, puis repli encadré sur basic_category."""
+    basic = basic or ""; primaire = primaire or ""
+    if primaire in EXCLUS or basic in EXCLUS: return None
     if primaire in TAB["heb_primaire"]: return ("heb", TAB["heb_primaire"][primaire])
     if primaire in TAB["primaire"]: return ("lieux", TAB["primaire"][primaire])
-    if basic in TAB["heb_par_basic"]: return ("heb", TAB["heb_par_basic"][basic])
-    if basic in TAB["par_basic"]: return ("lieux", TAB["par_basic"][basic])
+    if basic in TAB["par_basic"]:
+        g, motif = TAB["par_basic"][basic]
+        if not primaire or re.search(motif, primaire): return ("lieux", g)
+    if basic in TAB["heb_par_basic"] and not primaire: return ("heb", TAB["heb_par_basic"][basic])
     return None
 
 ETATS = {"permanently_closed": "ferme:overture", "temporarily_closed": "temporaire:overture"}
@@ -123,7 +135,7 @@ def charger_contours(fs, release, cache):
 def lire(fs, chemin, bbox, rapport):
     import pyarrow.dataset as ds
     d = ds.dataset(chemin, filesystem=fs, format="parquet")
-    prim = sorted(set(TAB["primaire"]) | set(TAB["heb_primaire"])); basics = sorted(set(TAB["par_basic"]) | set(TAB["heb_par_basic"]))
+    prim = sorted(set(TAB["primaire"]) | set(TAB["heb_primaire"])); basics = sorted(set(TAB["par_basic"]) | set(TAB["heb_par_basic"]))   # tri final par classer()
     filtre = ds.field("taxonomy", "primary").isin(prim) | ds.field("basic_category").isin(basics)
     if bbox:
         x0, y0, x1, y1 = bbox
@@ -135,7 +147,35 @@ def lire(fs, chemin, bbox, rapport):
         D = rb.to_pydict(); K = list(D)
         for i in range(rb.num_rows): yield {k: D[k][i] for k in K}
 
-def fabriquer(out, version, lignes_source, contours, seuil, pas, precedent=None, accepter=False, journal=print):
+def _bbox_nom(c, pas):
+    n, r, k = (int(x) for x in c[1:].split("_")); return bbox_case((n, r, k), pas)
+def controle(A, man):
+    """Écarts anormaux entre la version précédente A et la nouvelle (audit GPT d'OV-1) : jeu disparu, fabrication régionale à la place d'une mondiale,
+    perte de plus de 10 % sur un jeu ou un pays, case disparue ou vidée (une case recoupée ou regroupée n'est pas une perte)."""
+    al = []
+    if A.get("couverture", "monde") == "monde" and man.get("couverture") != "monde":
+        al.append(f"fabrication régionale ({man.get('couverture')}) à la place de la couverture mondiale")
+    pa_, pb_ = A.get("pas_base_degres", 2), man.get("pas_base_degres", 2)
+    for jeu, a in A["jeux"].items():
+        b = man["jeux"].get(jeu)
+        if not b: al.append(f"jeu « {jeu} » disparu ({a.get('fiches')} fiches)"); continue
+        if a.get("fiches", 0) >= 50 and b["fiches"] < 0.9 * a["fiches"]: al.append(f"{jeu} : {a['fiches']} → {b['fiches']} fiches (perte de plus de 10 %)")
+        for p_, n in (a.get("par_pays") or {}).items():
+            m = b["par_pays"].get(p_, 0)
+            if n >= 50 and m < 0.9 * n: al.append(f"{jeu}, pays {p_} : {n} → {m} fiches (perte de plus de 10 %)")
+        nb = {c: v[0] for c, v in (b.get("par_case") or {}).items()}; bb = {c: _bbox_nom(c, pb_) for c in nb}
+        for c, (n, _) in (a.get("par_case") or {}).items():
+            if n < 20: continue
+            if c in nb: m = nb[c]
+            else:
+                x0, y0, x1, y1 = _bbox_nom(c, pa_); e = 1e-9
+                fines = [k for k, q in bb.items() if q[0] >= x0 - e and q[2] <= x1 + e and q[1] >= y0 - e and q[3] <= y1 + e]
+                larges = [k for k, q in bb.items() if q[0] <= x0 + e and q[2] >= x1 - e and q[1] <= y0 + e and q[3] >= y1 - e]
+                m = sum(nb[k] for k in fines) if fines else (max(nb[k] for k in larges) if larges else 0)
+            if m < 0.5 * n: al.append(f"{jeu}, case {c} : {n} → {m} fiches (case disparue ou vidée de plus de 50 %)")
+    return al
+
+def fabriquer(out, version, lignes_source, contours, seuil, pas, precedent=None, accepter=False, journal=print, couverture="monde"):
     R = []
     def P(*a):
         s = " ".join(str(x) for x in a); R.append(s); journal(s)
@@ -161,7 +201,7 @@ def fabriquer(out, version, lignes_source, contours, seuil, pas, precedent=None,
     # 2. pays, découpage, fichiers
     man = {"format": "magot-manifeste/1", "base": BASE, "version": version, "attribution": ATTRIBUTION, "licence": LICENCE, "format_lignes": FORMAT, "champs": CHAMPS,
            "seuil_octets": seuil, "pas_base_degres": pas, "nom_des_cases": "d<niveau>_<rangée>_<colonne> ; niveau 1 = pas_base_degres, chaque niveau coupe en quatre",
-           "table": hashlib.md5(json.dumps(TAB, sort_keys=True).encode()).hexdigest(), "jeux": {}}
+           "table": hashlib.md5(json.dumps(TAB, sort_keys=True).encode()).hexdigest(), "couverture": couverture, "licences": LICENCES, "jeux": {}}
     fichiers = sorted(os.listdir(tmp)); idx = collections.defaultdict(list); par_pays = collections.defaultdict(collections.Counter)
     incertain = collections.Counter(); sans_pays = collections.Counter(); diff = collections.Counter(); ids = collections.defaultdict(list); tot = collections.Counter()
     t1 = time.time()
@@ -196,22 +236,16 @@ def fabriquer(out, version, lignes_source, contours, seuil, pas, precedent=None,
         P("   pays les plus fournis :", par_pays[jeu].most_common(12))
     P("== fichiers à publier :", sum(len(v) for v in idx.values()) + len(idx) + 3, "(limite de l'offre gratuite de Cloudflare Pages : 20 000 par site ; 25 Mio par fichier)")
     # 3. contrôle de mise à jour : par pays, par case (même règle que la base OpenStreetMap)
-    alertes = []
+    alertes = controle(json.load(open(precedent, encoding="utf-8")), man) if precedent else []
     if precedent:
-        A = json.load(open(precedent, encoding="utf-8"))
-        for jeu in man["jeux"]:
-            a, b = A["jeux"].get(jeu, {}), man["jeux"][jeu]
-            for p_, n in (a.get("par_pays") or {}).items():
-                m = b["par_pays"].get(p_, 0)
-                if n >= 50 and m < 0.9 * n: alertes.append(f"{jeu}, pays {p_} : {n} → {m} fiches (perte de plus de 10 %)")
-            for c, (n, _) in (a.get("par_case") or {}).items():
-                if c in b["par_case"] and n >= 20 and b["par_case"][c][0] < 0.5 * n: alertes.append(f"{jeu}, case {c} : {n} → {b['par_case'][c][0]} fiches (perte de plus de 50 %)")
-        P("== contrôle par rapport à la version", A.get("version"), ":", "aucun écart anormal" if not alertes else f"{len(alertes)} écart(s)")
+        P("== contrôle par rapport à la version précédente :", "aucun écart anormal" if not alertes else f"{len(alertes)} écart(s)")
         for a_ in alertes[:30]: P("   ALERTE", a_)
     json.dump(man, open(os.path.join(out, BASE, version, "manifeste.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(out, BASE, version, "rapport.txt"), "w", encoding="utf-8").write("\n".join(R) + "\n")
     if alertes and not accepter: print("DÉPÔT REFUSÉ : écarts anormaux (relancer avec --accepter après examen)"); sys.exit(3)
-    json.dump({"format": "magot-service/1", "base": BASE, "version": version}, open(os.path.join(out, BASE, "en-service.json"), "w", encoding="utf-8"))
+    json.dump({"format": "magot-service/1", "base": BASE, "version": version, "couverture": couverture}, open(os.path.join(out, BASE, "en-service.json"), "w", encoding="utf-8"))
+    open(os.path.join(out, BASE, "LICENCES.txt"), "w", encoding="utf-8").write("Base Magot « ov » — données Overture Maps Foundation, licences par fournisseur d'origine (voir « src » dans chaque fiche) :\n" +
+        "\n".join(f"- {k} : {v}" for k, v in LICENCES.items()) + "\n")
     return man
 
 def main(a):
@@ -235,6 +269,6 @@ def main(a):
         t0 = time.time(); codes, geoms = charger_contours(fs, release, opt.get("contours")); contours = PaysMonde(codes, geoms)
         print(f"contours de pays : {len(geoms)} ({len(set(codes))} pays) en {time.time()-t0:.0f} s", flush=True)
     fabriquer(out, release, lire(fs, chemin, bbox, None), contours, int(opt.get("seuil", 1_000_000)), float(opt.get("pas", 2)), opt.get("precedent"), opt.get("accepter", False),
-              journal=lambda s: print(s, flush=True))
+              journal=lambda s: print(s, flush=True), couverture="monde" if not bbox else "zone " + opt["bbox"])
 
 if __name__ == "__main__": main(sys.argv[1:])
