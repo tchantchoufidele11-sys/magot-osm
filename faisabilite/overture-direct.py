@@ -32,7 +32,7 @@ for x in F:
             rg = m.row_group(g)
             deb = min(((rg.column(i).dictionary_page_offset or 0) or rg.column(i).data_page_offset) for i in range(rg.num_columns))
             st = lambda c, k: getattr(rg.column(c).statistics, k) if c is not None and rg.column(c).statistics is not None and rg.column(c).statistics.has_min_max else None
-            idx.append([x.path.split("/")[-1], g, deb, rg.total_compressed_size, rg.num_rows, st(cx0, "min"), st(cy0, "min"), st(cx1, "max"), st(cy1, "max")])
+            idx.append([x.path.split("/")[-1], g, deb, sum(rg.column(i).total_compressed_size for i in range(rg.num_columns)), rg.num_rows, st(cx0, "min"), st(cy0, "min"), st(cx1, "max"), st(cy1, "max")])
     out["fichiers"].append([x.path.split("/")[-1], x.size])
 log("index lu en", round(time.time() - t0, 1), "s ; groupes :", len(idx), "; pieds de fichiers Mo :", round(pied / 1e6, 1))
 sansbbox = sum(1 for r in idx if None in r[5:]); out["index"] = {"groupes": len(idx), "groupes_sans_bbox": sansbbox, "pieds_mo": round(pied / 1e6, 1),
