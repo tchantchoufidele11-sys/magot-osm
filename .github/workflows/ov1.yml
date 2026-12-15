@@ -93,6 +93,8 @@ jobs:
             || { echo "fabrication régionale : jamais publiée (elle remplacerait la couverture mondiale)"; exit 1; }
           N=$(find base -type f | wc -l); echo "fichiers : $N"; [ "$N" -lt 19500 ] || { echo "plus de 19 500 fichiers : publication refusée (limite gratuite 20 000)"; exit 1; }
           printf '/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n' > base/_headers
+          # projet créé au premier envoi s'il n'existe pas encore (offre gratuite ; aucune autre action)
+          npx --yes wrangler@3.114.0 pages project list 2>/dev/null | grep -qw "$PROJET" || npx --yes wrangler@3.114.0 pages project create "$PROJET" --production-branch main
           npx --yes wrangler@3.114.0 pages deploy base --project-name "$PROJET" --branch main --commit-dirty=true
       - name: Suppression des anciens déploiements (garder le courant et le précédent)
         if: env.PUBLIER == 'oui' && env.ZONE == 'monde'
