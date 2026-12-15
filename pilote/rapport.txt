@@ -1,0 +1,14 @@
+== Overture 2026-11-18.0 : 19892052 fiches retenues en 488 s
+  catégorie hors table : 112752
+  heb : fiches écrites : 3110793
+  lieux : fiches écrites : 16781259
+  fermetures (preuve Overture « operating_status ») : {'heb ferme:overture': 41957, 'heb temporaire:overture': 60, 'lieux ferme:overture': 239737, 'lieux temporaire:overture': 592}
+== jeu « heb » : 3110793 fiches, 1990 fichiers, 922.0 Mo | par fichier : médiane 265 ko, 90e centile 1319 ko, maximum 1995 ko | au-dessus du seuil de 2000 ko : 0 (case d'une seule fiche, ou niveau maximal)
+   cases par niveau : {1: 1072, 2: 333, 3: 399, 4: 122, 5: 34, 6: 23, 7: 3, 8: 4}
+   sans pays calculé : 14058 | pays incertain (à moins de ~1 km d'un contour) : 19195 | pays déclaré par Overture différent du pays calculé : 1441
+   pays les plus fournis : [('US', 299562), ('IT', 254515), ('IN', 220797), ('FR', 185133), ('TH', 168587), ('DE', 164716), ('GB', 119476), ('ES', 115004), ('BR', 112037), ('ID', 87363), ('PH', 79961), ('TR', 67781)]
+== jeu « lieux » : 16781259 fiches, 8557 fichiers, 4966.0 Mo | par fichier : médiane 420 ko, 90e centile 1450 ko, maximum 1999 ko | au-dessus du seuil de 2000 ko : 0 (case d'une seule fiche, ou niveau maximal)
+   cases par niveau : {1: 1194, 2: 628, 3: 1388, 4: 1700, 5: 1442, 6: 1042, 7: 700, 8: 332, 9: 127, 10: 4}
+   sans pays calculé : 105418 | pays incertain (à moins de ~1 km d'un contour) : 70566 | pays déclaré par Overture différent du pays calculé : 14926
+   pays les plus fournis : [('US', 2681909), ('JP', 1088225), ('BR', 1038365), ('MX', 809265), ('TH', 708777), ('IT', 702855), ('GB', 620634), ('FR', 569793), ('DE', 562516), ('IN', 552411), ('ES', 548371), ('ID', 527388)]
+== fichiers à publier : 10552 (limite de l'offre gratuite de Cloudflare Pages : 20 000 par site ; 25 Mio par fichier)
