@@ -1,0 +1,24 @@
+# OSM-M1 (préparation) — mesure : partition du monde en extraits Geofabrik (lecture de l'index public, en-têtes HEAD seulement, rien n'est téléchargé).
+name: OSM monde — partition
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["faisabilite/osm-monde-partition.py", ".github/workflows/osm-monde-mesure.yml"]
+permissions:
+  contents: write
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 faisabilite/osm-monde-partition.py 4000 /tmp/partition.json
+      - run: python3 -c "import json;d=json.load(open('/tmp/partition.json'));print(json.dumps(sorted(d['extraits'],key=lambda x:-x['octets'])[:15],indent=0))"
+      - name: Résultat dans la branche mesure-faisabilite
+        run: |
+          git config user.name magot-osm; git config user.email magot-osm@users.noreply.github.com
+          mkdir -p /tmp/p/sortie-faisabilite && cp /tmp/partition.json /tmp/p/sortie-faisabilite/osm-monde-partition.json
+          export GIT_INDEX_FILE=/tmp/ix; git fetch -q origin mesure-faisabilite && git read-tree origin/mesure-faisabilite || rm -f $GIT_INDEX_FILE
+          git --work-tree=/tmp/p add sortie-faisabilite/osm-monde-partition.json; A=$(git write-tree); unset GIT_INDEX_FILE
+          P=$(git rev-parse -q --verify origin/mesure-faisabilite) && C=$(git commit-tree $A -p $P -m "OSM monde : partition") || C=$(git commit-tree $A -m "OSM monde : partition")
+          git push -q origin "$C:refs/heads/mesure-faisabilite"
