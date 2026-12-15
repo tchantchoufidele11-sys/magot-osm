@@ -24,6 +24,7 @@ jobs:
       - name: Mesure
         run: |
           mkdir -p sortie-faisabilite
+          python3 faisabilite/categories.py sortie-faisabilite/categories.json 2>&1 | tee sortie-faisabilite/journal-categories.txt
           python3 faisabilite/overture-direct.py sortie-faisabilite/mesure.json sortie-faisabilite/index-groupes.json 2>&1 | tee sortie-faisabilite/journal.txt
           gzip -9 -k sortie-faisabilite/index-groupes.json; ls -la sortie-faisabilite
           python3 faisabilite/echantillon.py sortie-faisabilite/index-groupes.json sortie-faisabilite/mesure.json sortie-faisabilite/echantillons 2>&1 | tee sortie-faisabilite/journal-echantillons.txt
