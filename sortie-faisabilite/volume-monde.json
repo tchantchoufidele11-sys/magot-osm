@@ -1,0 +1,311 @@
+{
+ "version": "2026-11-18.0",
+ "fiches": 29883907,
+ "octets_go": 7.69,
+ "familles": {
+  "restaurants": 8129977,
+  "culture": 3860864,
+  "heb": 3138532,
+  "nature": 1335844,
+  "bars": 1437672,
+  "cafes": 1707251,
+  "commerces": 9978177,
+  "loisirs": 295590
+ },
+ "etats": {
+  "(absent)": 22398206,
+  "open": 7046818,
+  "permanently_closed": 437734,
+  "temporarily_closed": 1149
+ },
+ "cases_05": 42627,
+ "case_max_mo": 73.9,
+ "pays_top": [
+  [
+   "US",
+   4802287
+  ],
+  [
+   "BR",
+   2014117
+  ],
+  [
+   "IN",
+   1566698
+  ],
+  [
+   "JP",
+   1450505
+  ],
+  [
+   "IT",
+   1411271
+  ],
+  [
+   "MX",
+   1288198
+  ],
+  [
+   "GB",
+   1138023
+  ],
+  [
+   "DE",
+   1134463
+  ],
+  [
+   "FR",
+   1109591
+  ],
+  [
+   "TH",
+   1100776
+  ],
+  [
+   "ES",
+   950077
+  ],
+  [
+   "ID",
+   885741
+  ],
+  [
+   "VN",
+   725332
+  ],
+  [
+   "TR",
+   721748
+  ],
+  [
+   "CA",
+   509169
+  ],
+  [
+   "PH",
+   505247
+  ],
+  [
+   "TW",
+   488364
+  ],
+  [
+   "AU",
+   446686
+  ],
+  [
+   "MY",
+   389553
+  ],
+  [
+   "RU",
+   363025
+  ],
+  [
+   "AR",
+   355436
+  ],
+  [
+   "PL",
+   352599
+  ],
+  [
+   "KR",
+   331998
+  ],
+  [
+   "NL",
+   306823
+  ],
+  [
+   "CO",
+   298529
+  ]
+ ],
+ "exemples": [
+  [
+   "d61f38d3-a73b-44d6-ae69-1120a1518aaf",
+   "מעדני מניה Maadaney Mania",
+   -80.760628,
+   -144.84375,
+   "AQ",
+   "restaurants",
+   "casual_eatery>delicatessen",
+   0.4,
+   "",
+   "",
+   "",
+   "",
+   "",
+   "http://mania-m.co.il/",
+   "",
+   "Overture+meta",
+   "2026-11-11"
+  ],
+  [
+   "9556a6b7-7b59-43be-afac-ebb12b14a41c",
+   "The Pyramid",
+   -44.432545,
+   -176.24025,
+   "NZ",
+   "culture",
+   "historic_site>historic_site",
+   0.49,
+   "",
+   "The Pyramid",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Overture+meta",
+   "2026-11-11"
+  ],
+  [
+   "1745459f-559a-474b-bb0d-1b45a1683ef9",
+   "Tuku Nature Reserve",
+   -44.066704,
+   -176.600006,
+   "NZ",
+   "culture",
+   "historic_site>historic_site",
+   0.76,
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Overture+meta",
+   "2026-11-11"
+  ],
+  [
+   "0bb18d8a-38c5-4952-ae20-8ecc49851fde",
+   "Flowerpot Lodge Pitt Island",
+   -44.241039,
+   -176.238327,
+   "NZ",
+   "heb",
+   "lodging>lodge",
+   0.74,
+   "",
+   "",
+   "",
+   "Chatham Islands",
+   "",
+   "",
+   "",
+   "Overture+meta",
+   "2026-11-11"
+  ],
+  [
+   "729310a8-b69a-4bf5-a8b2-f2389ad6eb43",
+   "JM Barker  Historic Reserve",
+   -43.800301,
+   -176.352814,
+   "",
+   "nature",
+   "national_park>national_park",
+   0.78,
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Overture+meta",
+   "2026-11-11"
+  ]
+ ],
+ "fichiers_selon_seuil": {
+  "300 ko": 79443,
+  "1000 ko": 51479,
+  "3000 ko": 44581,
+  "10000 ko": 42878
+ },
+ "grilles": {
+  "0.5° / 1 Mo": {
+   "cases": 42627,
+   "fichiers": 47155,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "0.5° / 5 Mo": {
+   "cases": 42627,
+   "fichiers": 43009,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "0.5° / 20 Mo": {
+   "cases": 42627,
+   "fichiers": 42651,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "1° / 1 Mo": {
+   "cases": 14631,
+   "fichiers": 20587,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "1° / 5 Mo": {
+   "cases": 14631,
+   "fichiers": 15306,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "1° / 20 Mo": {
+   "cases": 14631,
+   "fichiers": 14685,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "2° / 1 Mo": {
+   "cases": 4745,
+   "fichiers": 11609,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "2° / 5 Mo": {
+   "cases": 4745,
+   "fichiers": 5799,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "2° / 20 Mo": {
+   "cases": 4745,
+   "fichiers": 4871,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "4° / 1 Mo": {
+   "cases": 1552,
+   "fichiers": 8884,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "4° / 5 Mo": {
+   "cases": 1552,
+   "fichiers": 2843,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "4° / 20 Mo": {
+   "cases": 1552,
+   "fichiers": 1786,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "8° / 1 Mo": {
+   "cases": 540,
+   "fichiers": 8081,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "8° / 5 Mo": {
+   "cases": 540,
+   "fichiers": 1966,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  },
+  "8° / 20 Mo": {
+   "cases": 540,
+   "fichiers": 848,
+   "cases_au_dessus_de_25_Mio_par_fichier": 0
+  }
+ },
+ "fiches_par_pays_FR_BE_CH": {
+  "FR": 1109591,
+  "BE": 218119,
+  "CH": 159735
+ },
+ "duree_s": 665
+}

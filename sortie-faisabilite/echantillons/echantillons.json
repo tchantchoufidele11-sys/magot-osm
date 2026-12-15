@@ -1,0 +1,32 @@
+{
+ "saint-valery": {
+  "fichier": "part-00007-fa22485f-2128-52ce-bbc1-4c0106410c3c-c000.zstd.parquet",
+  "groupe": 418,
+  "debut": 586921119,
+  "octets": 1515821,
+  "lignes": 11500,
+  "bbox": [
+   1.3333,
+   49.8915,
+   1.7893,
+   50.5935
+  ],
+  "taille_fichier": 721944932,
+  "pied_octets": 3159833
+ },
+ "paris": {
+  "fichier": "part-00007-fa22485f-2128-52ce-bbc1-4c0106410c3c-c000.zstd.parquet",
+  "groupe": 363,
+  "debut": 513592286,
+  "octets": 1299588,
+  "lignes": 11213,
+  "bbox": [
+   2.3496,
+   48.8494,
+   2.3715,
+   48.8622
+  ],
+  "taille_fichier": 721944932,
+  "pied_octets": 3159833
+ }
+}

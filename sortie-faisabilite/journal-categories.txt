@@ -1,0 +1,1 @@
+2026-11-18.0 90295748 basic 289 taxonomie 2135 paires 2150 {'None': 60045164, 'open': 28660871, 'permanently_closed': 1585060, 'temporarily_closed': 4653}

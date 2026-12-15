@@ -1,0 +1,317 @@
+{
+ "zones": {
+  "saint-valery": {
+   "bbox": [
+    1.4919,
+    50.0955,
+    1.7733,
+    50.2757
+   ],
+   "groupes": 1,
+   "octets_mo": 1.52,
+   "lignes_des_groupes": 11500,
+   "s3": {
+    "s": 0.46,
+    "octets_mo": 1.52,
+    "groupes_lus": 1,
+    "erreur": ""
+   },
+   "azure": {
+    "s": 0.55,
+    "octets_mo": 1.52,
+    "groupes_lus": 1,
+    "erreur": ""
+   },
+   "lignes_dans_zone": null,
+   "erreur_pyarrow": "No match for FieldRef.Name(categories) in id: string\ngeometry: binary\nconfidence: double\nwebsites: list<element: string>\nemails: list<element: string>\nsocials: "
+  },
+  "paris": {
+   "bbox": [
+    2.2153,
+    48.7665,
+    2.4891,
+    48.9467
+   ],
+   "groupes": 47,
+   "octets_mo": 60.32,
+   "lignes_des_groupes": 518735,
+   "s3": {
+    "s": 19.56,
+    "octets_mo": 50.34,
+    "groupes_lus": 40,
+    "erreur": ""
+   },
+   "azure": {
+    "s": 20.67,
+    "octets_mo": 50.34,
+    "groupes_lus": 40,
+    "erreur": ""
+   },
+   "lignes_dans_zone": null,
+   "erreur_pyarrow": "No match for FieldRef.Name(categories) in id: string\ngeometry: binary\nconfidence: double\nwebsites: list<element: string>\nemails: list<element: string>\nsocials: "
+  },
+  "bruxelles": {
+   "bbox": [
+    4.2098,
+    50.7566,
+    4.4952,
+    50.9368
+   ],
+   "groupes": 12,
+   "octets_mo": 17.85,
+   "lignes_des_groupes": 147596,
+   "s3": {
+    "s": 5.96,
+    "octets_mo": 17.85,
+    "groupes_lus": 12,
+    "erreur": ""
+   },
+   "azure": {
+    "s": 6.04,
+    "octets_mo": 17.85,
+    "groupes_lus": 12,
+    "erreur": ""
+   },
+   "lignes_dans_zone": null,
+   "erreur_pyarrow": "No match for FieldRef.Name(categories) in id: string\ngeometry: binary\nconfidence: double\nwebsites: list<element: string>\nemails: list<element: string>\nsocials: "
+  },
+  "geneve": {
+   "bbox": [
+    6.013,
+    46.1143,
+    6.2734,
+    46.2945
+   ],
+   "groupes": 7,
+   "octets_mo": 10.21,
+   "lignes_des_groupes": 85504,
+   "s3": {
+    "s": 3.46,
+    "octets_mo": 10.21,
+    "groupes_lus": 7,
+    "erreur": ""
+   },
+   "azure": {
+    "s": 3.5,
+    "octets_mo": 10.21,
+    "groupes_lus": 7,
+    "erreur": ""
+   },
+   "lignes_dans_zone": null,
+   "erreur_pyarrow": "No match for FieldRef.Name(categories) in id: string\ngeometry: binary\nconfidence: double\nwebsites: list<element: string>\nemails: list<element: string>\nsocials: "
+  },
+  "lyon-64": {
+   "bbox": [
+    4.0092,
+    45.1874,
+    5.6622,
+    46.3406
+   ],
+   "groupes": 29,
+   "octets_mo": 40.37,
+   "lignes_des_groupes": 320712,
+   "s3": {
+    "s": 13.98,
+    "octets_mo": 40.37,
+    "groupes_lus": 29,
+    "erreur": ""
+   },
+   "azure": {
+    "s": 13.91,
+    "octets_mo": 40.37,
+    "groupes_lus": 29,
+    "erreur": ""
+   },
+   "lignes_dans_zone": null,
+   "erreur_pyarrow": "No match for FieldRef.Name(categories) in id: string\ngeometry: binary\nconfidence: double\nwebsites: list<element: string>\nemails: list<element: string>\nsocials: "
+  },
+  "new-york": {
+   "bbox": [
+    -74.1249,
+    40.6227,
+    -73.8871,
+    40.8029
+   ],
+   "groupes": 45,
+   "octets_mo": 67.51,
+   "lignes_des_groupes": 506360,
+   "s3": {
+    "s": 20.04,
+    "octets_mo": 60.47,
+    "groupes_lus": 40,
+    "erreur": ""
+   },
+   "azure": {
+    "s": 18.26,
+    "octets_mo": 60.47,
+    "groupes_lus": 40,
+    "erreur": ""
+   },
+   "lignes_dans_zone": null,
+   "erreur_pyarrow": "No match for FieldRef.Name(categories) in id: string\ngeometry: binary\nconfidence: double\nwebsites: list<element: string>\nemails: list<element: string>\nsocials: "
+  },
+  "tokyo": {
+   "bbox": [
+    139.5394,
+    35.5861,
+    139.7612,
+    35.7663
+   ],
+   "groupes": 18,
+   "octets_mo": 49.88,
+   "lignes_des_groupes": 374247,
+   "s3": {
+    "s": 10.1,
+    "octets_mo": 49.88,
+    "groupes_lus": 18,
+    "erreur": ""
+   },
+   "azure": {
+    "s": 9.19,
+    "octets_mo": 49.88,
+    "groupes_lus": 18,
+    "erreur": ""
+   },
+   "lignes_dans_zone": null,
+   "erreur_pyarrow": "No match for FieldRef.Name(categories) in id: string\ngeometry: binary\nconfidence: double\nwebsites: list<element: string>\nemails: list<element: string>\nsocials: "
+  },
+  "dakar": {
+   "bbox": [
+    -17.5608,
+    14.6266,
+    -17.3746,
+    14.8068
+   ],
+   "groupes": 2,
+   "octets_mo": 3.29,
+   "lignes_des_groupes": 25377,
+   "s3": {
+    "s": 1.11,
+    "octets_mo": 3.29,
+    "groupes_lus": 2,
+    "erreur": ""
+   },
+   "azure": {
+    "s": 0.95,
+    "octets_mo": 3.29,
+    "groupes_lus": 2,
+    "erreur": ""
+   },
+   "lignes_dans_zone": null,
+   "erreur_pyarrow": "No match for FieldRef.Name(categories) in id: string\ngeometry: binary\nconfidence: double\nwebsites: list<element: string>\nemails: list<element: string>\nsocials: "
+  },
+  "village-cantal": {
+   "bbox": [
+    2.4051,
+    44.8498,
+    2.9149,
+    45.2102
+   ],
+   "groupes": 3,
+   "octets_mo": 3.4,
+   "lignes_des_groupes": 25712,
+   "s3": {
+    "s": 1.39,
+    "octets_mo": 3.4,
+    "groupes_lus": 3,
+    "erreur": ""
+   },
+   "azure": {
+    "s": 1.26,
+    "octets_mo": 3.4,
+    "groupes_lus": 3,
+    "erreur": ""
+   },
+   "lignes_dans_zone": null,
+   "erreur_pyarrow": "No match for FieldRef.Name(categories) in id: string\ngeometry: binary\nconfidence: double\nwebsites: list<element: string>\nemails: list<element: string>\nsocials: "
+  }
+ },
+ "cors": {
+  "s3": {
+   "Access-Control-Allow-Origin": "*",
+   "Access-Control-Allow-Methods": "GET, HEAD",
+   "Access-Control-Expose-Headers": "ETag, Content-Length, Content-Range, Accept-Ranges",
+   "Access-Control-Max-Age": "3000"
+  },
+  "azure": "aucun en-tête CORS"
+ },
+ "fichiers": [
+  [
+   "part-00000-047b6c4a-e1ce-54ab-895f-b2ed88289785-c000.zstd.parquet",
+   743049502
+  ],
+  [
+   "part-00001-43e455e5-5fd3-50ee-8b56-2de40da4223e-c000.zstd.parquet",
+   823024945
+  ],
+  [
+   "part-00002-5783d80c-d44a-5845-9057-3a39013540b0-c000.zstd.parquet",
+   836166912
+  ],
+  [
+   "part-00003-819c3e38-54b8-53cb-b676-a831881a66e9-c000.zstd.parquet",
+   833178434
+  ],
+  [
+   "part-00004-cd979973-cf92-5383-bf70-42e3e01e8386-c000.zstd.parquet",
+   750222470
+  ],
+  [
+   "part-00005-e25dbd2b-28db-5594-82f8-cca5c9f74641-c000.zstd.parquet",
+   738094350
+  ],
+  [
+   "part-00006-3cb3a8eb-4879-578b-acd8-c6daeb22f062-c000.zstd.parquet",
+   771529616
+  ],
+  [
+   "part-00007-fa22485f-2128-52ce-bbc1-4c0106410c3c-c000.zstd.parquet",
+   721944932
+  ],
+  [
+   "part-00008-3972a0db-2f93-5266-8a35-71ba7252d5e3-c000.zstd.parquet",
+   725737001
+  ],
+  [
+   "part-00009-aeaae0a1-8377-5edc-acf8-99bee1862774-c000.zstd.parquet",
+   712602894
+  ],
+  [
+   "part-00010-0439ea08-9f2d-5b61-ae2f-e0f8412fb14d-c000.zstd.parquet",
+   720996856
+  ],
+  [
+   "part-00011-a367499a-1f46-52c6-bdd1-3e821151632b-c000.zstd.parquet",
+   715502862
+  ],
+  [
+   "part-00012-70fa83f2-eb35-577f-aac3-b8fa98a46297-c000.zstd.parquet",
+   732082173
+  ],
+  [
+   "part-00013-cd15f818-fe8e-59f7-97e0-52b5e8f6d887-c000.zstd.parquet",
+   729011761
+  ],
+  [
+   "part-00014-7dfad6f5-bf36-5e3f-b949-220c653f97d4-c000.zstd.parquet",
+   747530276
+  ],
+  [
+   "part-00015-39b8878f-42bd-52b0-9ed0-a63bccd882b7-c000.zstd.parquet",
+   744958748
+  ]
+ ],
+ "version": "2026-11-18.0",
+ "index": {
+  "groupes": 6912,
+  "groupes_sans_bbox": 0,
+  "pieds_mo": 42.8,
+  "octets_groupe": {
+   "mediane": 1547869,
+   "max": 5238715
+  },
+  "lignes_groupe_mediane": 11591,
+  "taille_index_json_ko": 876.6,
+  "taille_index_gzip_ko": 182.2
+ }
+}
