@@ -1,0 +1,32 @@
+# MAGOT-INTERNATIONAL-2 — mesure de faisabilité : Overture Maps lu directement chez ses hébergeurs publics (S3, Azure), par zone. Aucun secret, aucun branchement.
+name: Faisabilite Overture direct
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["faisabilite/**", ".github/workflows/faisabilite-overture.yml"]
+permissions:
+  contents: write
+concurrency: faisabilite-overture
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyarrow
+      - name: Mesure
+        run: |
+          mkdir -p sortie-faisabilite
+          python3 faisabilite/overture-direct.py sortie-faisabilite/mesure.json sortie-faisabilite/index-groupes.json 2>&1 | tee sortie-faisabilite/journal.txt
+          gzip -9 -k sortie-faisabilite/index-groupes.json; ls -la sortie-faisabilite
+          date -u +%FT%TZ > sortie-faisabilite/date.txt
+      - name: Enregistrement dans la branche mesure-faisabilite
+        if: always()
+        run: |
+          git config user.name "magot-osm"; git config user.email "magot-osm@users.noreply.github.com"
+          rm -f sortie-faisabilite/index-groupes.json
+          git checkout --orphan mesure-faisabilite; git rm -rq --cached .; git add -f sortie-faisabilite
+          git commit -qm "Faisabilité Overture direct du $(cat sortie-faisabilite/date.txt 2>/dev/null || date -u +%F)"; git push -f origin mesure-faisabilite
