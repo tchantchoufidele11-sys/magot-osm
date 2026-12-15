@@ -104,7 +104,9 @@ def charger_contours(fs, release, cache):
     if cache and os.path.exists(cache):
         D = json.load(open(cache)); return D["codes"], [wkb.loads(bytes.fromhex(h)) for h in D["wkb"]]
     d = ds.dataset(f"{BUCKET}/release/{release}/theme=divisions/type=division_area/", filesystem=fs, format="parquet")
+    t0 = time.time(); print("contours : lecture de", len(d.files), "fichiers", flush=True)
     t = d.to_table(columns=["country", "subtype", "geometry"], filter=ds.field("subtype") == "country")
+    print(f"contours : {t.num_rows} contours lus en {time.time()-t0:.0f} s", flush=True)
     codes, geoms = [], []
     for c, g in zip(t.column("country").to_pylist(), t.column("geometry").to_pylist()):
         if not c or g is None: continue
@@ -220,6 +222,8 @@ def main(a):
         if release not in rel: print("version absente d'Overture :", release, "— disponibles :", rel); sys.exit(2)
         chemin = f"{BUCKET}/release/{release}/theme=places/type=place/"
     bbox = [float(x) for x in opt["bbox"].split(",")] if opt.get("bbox") else None
+    if opt.get("seulement") == "contours":
+        codes, geoms = charger_contours(fs, release, opt.get("contours")); print("contours en cache :", len(geoms), "(", len(set(codes)), "pays )"); return
     contours = None
     if opt.get("contours") != "aucun":
         t0 = time.time(); codes, geoms = charger_contours(fs, release, opt.get("contours")); contours = PaysMonde(codes, geoms)

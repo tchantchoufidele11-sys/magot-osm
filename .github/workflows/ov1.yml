@@ -43,6 +43,9 @@ jobs:
         run: |
           curl -sf "https://$PROJET.pages.dev/ov/en-service.json" -o /tmp/service.json && V0=$(python3 -c "import json;print(json.load(open('/tmp/service.json'))['version'])") \
             && curl -sf "https://$PROJET.pages.dev/ov/$V0/manifeste.json" -o /tmp/precedent.json && echo "PRECEDENT=--precedent /tmp/precedent.json" >> "$GITHUB_ENV" && echo "base précédente : $V0" || echo "aucune base publiée"
+      - name: Contours des pays (Overture divisions), mis en cache
+        timeout-minutes: 60
+        run: python3 fabrication/overture.py base "$VERSION" --contours /tmp/contours.json --seulement contours
       - name: Fabrication
         run: |
           set -o pipefail; df -h / | tail -1
