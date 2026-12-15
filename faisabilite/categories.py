@@ -5,14 +5,13 @@ import json, sys, pyarrow.fs as pafs, pyarrow.dataset as ds, pyarrow.compute as 
 fs = pafs.S3FileSystem(anonymous=True, region="us-west-2"); B = "overturemaps-us-west-2"
 R = sorted(x.path.split("/")[-1] for x in fs.get_file_info(pafs.FileSelector(B + "/release/")) if x.type == pafs.FileType.Directory)[-1]
 d = ds.dataset(f"{B}/release/{R}/theme=places/type=place/", filesystem=fs, format="parquet")
-T = d.to_table(columns=["basic_category", "taxonomy", "operating_status"])
-bc = pc.value_counts(T.column("basic_category")).to_pylist()
-tp = pc.value_counts(pc.struct_field(T.column("taxonomy"), "primary")).to_pylist()
-paires = pc.value_counts(pc.binary_join_element_wise(pc.fill_null(T.column("basic_category"), "-"), pc.fill_null(pc.struct_field(T.column("taxonomy"), "primary"), "-"), ">")).to_pylist()
-st = pc.value_counts(T.column("operating_status")).to_pylist()
-out = {"version": R, "lieux": T.num_rows, "operating_status": {str(x["values"]): x["counts"] for x in st},
-       "basic_category": sorted(([x["values"], x["counts"]] for x in bc), key=lambda x: -x[1]),
-       "taxonomy_primary": sorted(([x["values"], x["counts"]] for x in tp), key=lambda x: -x[1]),
-       "paires": sorted(([x["values"], x["counts"]] for x in paires), key=lambda x: -x[1])}
+import collections
+cb, ct, cp, cs = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter(); n = 0
+sc = d.scanner(columns={"b": ds.field("basic_category"), "t": ds.field("taxonomy", "primary"), "s": ds.field("operating_status")}, batch_size=200000)
+for rb in sc.to_batches():   # par paquets : mémoire bornée
+    b, t, s_ = rb.column(0).to_pylist(), rb.column(1).to_pylist(), rb.column(2).to_pylist(); n += len(b)
+    cb.update(b); ct.update(t); cs.update(s_); cp.update(f"{x or '-'}>{y or '-'}" for x, y in zip(b, t))
+out = {"version": R, "lieux": n, "operating_status": {str(k): v for k, v in cs.items()},
+       "basic_category": cb.most_common(), "taxonomy_primary": ct.most_common(), "paires": cp.most_common()}
 json.dump(out, open(sys.argv[1], "w"), ensure_ascii=False)
-print(R, T.num_rows, "basic", len(out["basic_category"]), "taxonomie", len(out["taxonomy_primary"]), "paires", len(out["paires"]), out["operating_status"])
+print(R, n, "basic", len(out["basic_category"]), "taxonomie", len(out["taxonomy_primary"]), "paires", len(out["paires"]), out["operating_status"])
