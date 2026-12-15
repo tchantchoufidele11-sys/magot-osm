@@ -14,7 +14,7 @@ for nom, lat, lng in (("saint-valery", 50.1856, 1.6326), ("paris", 48.8566, 2.35
     G.sort(key=lambda r: (r[7] - r[5]) * (r[8] - r[6])); g = G[0]
     url = S3 + f"release/{R}/theme=places/type=place/{g[0]}"; n = taille(url)
     fin = plage(url, n - 8, n - 1); lp = int.from_bytes(fin[:4], "little"); pied = plage(url, n - 8 - lp, n - 1)
-    corps = plage(url, g[2], g[2] + g[3] - 1)
+    corps = plage(url, g[2], min(n - 1, g[2] + g[3] + 262144 - 1))   # marge : index de pages et intervalles entre colonnes
     open(f"{sys.argv[3]}/{nom}-pied.bin", "wb").write(pied); open(f"{sys.argv[3]}/{nom}-groupe.bin", "wb").write(corps)
     out[nom] = {"fichier": g[0], "groupe": g[1], "debut": g[2], "octets": g[3], "lignes": g[4], "bbox": g[5:], "taille_fichier": n, "pied_octets": len(pied)}
     print(nom, out[nom], flush=True)
