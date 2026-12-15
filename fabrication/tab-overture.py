@@ -47,8 +47,8 @@ put("farmers_market", "farmers_market honey_farm_shop pick_your_own_farm agritou
 #     Tant que le moteur ne les connaît pas, ces fiches sont dans la base mais n'apparaissent nulle part.
 put("tour_agency", "tour_operator sightseeing_tour_agency boat_tour bus_tour food_tour historical_tour wine_tour architectural_tour walking_tour whale_watching_tour aerial_tour bike_tour art_tour hot_air_balloons_tour atv_rental_tour scooter_tour beer_tour")
 put("ski_resort", "ski_resort ski_resort_area")
-put("winery", "wine_tasting_room")   # décision du 15 déc. : domaines viticoles seulement avec visite ou dégustation. Overture ne le dit que pour « wine_tasting_room » ;
-#                                    « winery » et « distillery » (sans preuve de visite) restent exclus. Les visites de caves sont dans tour_agency (wine_tour).
+put("winery", "winery distillery wine_tasting_room")   # décision du 15 déc. (r2) : candidats seulement. Le moteur (OV-2) ne les montre que si une source fiable
+#                                                        confirme une visite ou une dégustation (salle de dégustation Overture, OSM, DATAtourisme…).
 A_CREER = ["tour_agency", "ski_resort", "winery"]
 # --- courses (supermarchés et supérettes)
 put("grocery_store", "grocery_store organic_grocery_store superstore warehouse_club_store international_grocery_store asian_grocery_store")

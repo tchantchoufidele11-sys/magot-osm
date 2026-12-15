@@ -67,6 +67,7 @@
   "design_museum": "museum",
   "dessert_shop": "dessert_shop",
   "diner": "diner",
+  "distillery": "winery",
   "dive_bar": "bar",
   "donut_shop": "pastry_shop",
   "drive_in_theater": "movie_theater",
@@ -190,6 +191,7 @@
   "wine_bar": "wine_bar",
   "wine_tasting_room": "winery",
   "wine_tour": "tour_agency",
+  "winery": "winery",
   "zoo": "zoo"
  },
  "par_basic": {
