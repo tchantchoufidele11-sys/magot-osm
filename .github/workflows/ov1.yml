@@ -50,7 +50,7 @@ jobs:
         run: |
           set -o pipefail; df -h / | tail -1
           Z=""; [ "$ZONE" != "monde" ] && Z="--bbox $ZONE"
-          python3 fabrication/overture.py base "$VERSION" $Z --seuil 1000000 --pas 2 --contours /tmp/contours.json $PRECEDENT | tee journal.txt
+          python3 fabrication/overture.py base "$VERSION" $Z --seuil 2000000 --pas 4 --contours /tmp/contours.json $PRECEDENT | tee journal.txt
           df -h / | tail -1; du -sh base; find base -type f | wc -l
       - name: Résultat dans la branche pilote-ov1 (rapport, manifeste, index ; aucune fiche complète sauf un échantillon)
         run: |
