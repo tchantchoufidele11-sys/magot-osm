@@ -58,6 +58,20 @@ jobs:
           cp journal.txt "base/ov/$V/rapport.txt" /tmp/p/pilote/; python3 -c "import json;m=json.load(open('base/ov/$V/manifeste.json'));[j.pop('par_case',None) for j in m['jeux'].values()];json.dump(m,open('/tmp/p/pilote/manifeste.json','w'),ensure_ascii=False,indent=1)"
           for j in lieux heb; do cp "base/ov/$V/$j/index.json" "/tmp/p/pilote/index-$j.json"; done
           echo "$ZONE $V $(date -u +%FT%TZ)" > /tmp/p/pilote/zone.txt
+          # échantillon : les fiches autour de cinq lieux d'essai (contrôle à la main), jamais la base entière
+          python3 - "$V" <<'PY'
+          import json, sys, os
+          V = sys.argv[1]; B = f"base/ov/{V}"; os.makedirs("/tmp/p/pilote/echantillon", exist_ok=True)
+          P = {"saint-valery": (50.186, 1.630), "paris-cite": (48.853, 2.349), "geneve": (46.204, 6.143), "bruxelles": (50.846, 4.352), "lyon": (45.760, 4.835), "zermatt": (46.020, 7.749), "new-york": (40.758, -73.985), "tokyo": (35.681, 139.767)}
+          for nom, (la, lo) in P.items():
+              for jeu in ("lieux", "heb"):
+                  I = json.load(open(f"{B}/{jeu}/index.json")); out = []
+                  for c in I["cases"]:
+                      b = c["bbox"]
+                      if b[0] <= lo + 0.02 and b[2] >= lo - 0.02 and b[1] <= la + 0.012 and b[3] >= la - 0.012:
+                          out += [l for l in json.load(open(f"{B}/{jeu}/{c['case']}.json"))["lignes"] if abs(l[2] - la) < 0.012 and abs(l[3] - lo) < 0.02]
+                  if out: json.dump(sorted(out, key=lambda l: l[1]), open(f"/tmp/p/pilote/echantillon/{nom}-{jeu}.json", "w"), ensure_ascii=False, indent=0)
+          PY
           git config user.name magot-osm; git config user.email magot-osm@users.noreply.github.com
           git checkout -q --orphan pilote-tmp; git rm -rqf . ; cp -r /tmp/p/pilote . ; git add pilote; git commit -qm "OV-1 $ZONE $V"; git push -qf origin pilote-tmp:pilote-ov1
       - name: Fichier à télécharger (zone d'essai seulement)
