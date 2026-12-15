@@ -1,0 +1,32 @@
+# Copie, pour les bancs, des cases de la base publiée autour d'un point (lecture seule du site Pages ; aucune écriture sur le site).
+name: Copier des cases de la base
+on:
+  workflow_dispatch:
+    inputs:
+      lat: { default: "50.846" }
+      lng: { default: "4.352" }
+      km: { default: "30" }
+      nom: { default: "bruxelles" }
+permissions:
+  contents: write
+jobs:
+  copie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          U=https://magot-base.pages.dev/ov; V=$(curl -sf $U/en-service.json | python3 -c "import json,sys;print(json.load(sys.stdin)['version'])"); mkdir -p /tmp/p/ov/$V
+          curl -sf $U/en-service.json -o /tmp/p/ov/en-service.json
+          for j in lieux heb; do mkdir -p /tmp/p/ov/$V/$j; curl -sf $U/$V/$j/index.json -o /tmp/p/ov/$V/$j/index.json
+            python3 -c "
+          import json,math,sys,glob
+          I=json.load(open(glob.glob('/tmp/p/ov/*/$j/index.json')[0])); la=float('${{ github.event.inputs.lat }}'); lo=float('${{ github.event.inputs.lng }}'); km=float('${{ github.event.inputs.km }}')
+          dla=km/111.0; dlo=km/(111.0*math.cos(math.radians(la)))
+          for c in I['cases']:
+            b=c['bbox']
+            if b[0]<=lo+dlo and b[2]>=lo-dlo and b[1]<=la+dla and b[3]>=la-dla: print(c['case'])" > /tmp/cases-$j.txt
+            for c in $(cat /tmp/cases-$j.txt); do curl -sf $U/$V/$j/$c.json -o /tmp/p/ov/$V/$j/$c.json; done; echo "$j : $(wc -l < /tmp/cases-$j.txt) cases"; done
+          du -sh /tmp/p
+          git config user.name magot-osm; git config user.email magot-osm@users.noreply.github.com
+          export GIT_INDEX_FILE=/tmp/ix; rm -f $GIT_INDEX_FILE; git --work-tree=/tmp/p add -A; A=$(git write-tree); unset GIT_INDEX_FILE
+          C=$(git commit-tree $A -m "cases ${{ github.event.inputs.nom }}"); git push -qf origin "$C:refs/heads/cases-${{ github.event.inputs.nom }}"
