@@ -1,0 +1,81 @@
+# OV-1 — fabrication de la base Magot à partir d'Overture Maps (lieux d'Explore, courses, hébergements), monde entier ou zone d'essai.
+# Publication sur Cloudflare Pages (offre gratuite) seulement si « publier = oui » ET si les secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID existent
+# (rangés par Loïc ; jamais lus ni affichés ici). Sinon : résultat dans la branche « pilote-ov1 » (rapport, manifeste, index) et en fichier à télécharger.
+# La mise à jour mensuelle automatique sera activée seulement après accord de Loïc (ligne « schedule » à décommenter).
+name: Fabrication Overture OV-1
+on:
+  workflow_dispatch:
+    inputs:
+      zone:
+        description: "monde, ou une zone xmin,ymin,xmax,ymax (essai)"
+        default: "-6,41,11,52"
+      version:
+        description: "version d'Overture (auto = la plus récente)"
+        default: "auto"
+      publier:
+        description: "oui = publier sur Cloudflare Pages (projet magot-base). Seulement après validation."
+        default: "non"
+  # schedule:
+  #   - cron: "17 3 22 * *"   # le 22 de chaque mois (Overture publie vers le milieu du mois)
+  push:
+    branches: [main]
+    paths: ["fabrication/overture.py", "fabrication/tab-overture.json", "fabrication/essais-overture.py", ".github/workflows/ov1.yml"]
+permissions:
+  contents: write
+concurrency: ov1
+jobs:
+  ov1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      ZONE: ${{ github.event.inputs.zone || '-6,41,11,52' }}
+      VERSION: ${{ github.event.inputs.version || 'auto' }}
+      PUBLIER: ${{ github.event.inputs.publier || 'non' }}
+      PROJET: magot-base
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pyarrow shapely numpy
+      - name: Banc de la fabrication (données fabriquées à la main)
+        run: python3 fabrication/essais-overture.py /tmp/essais-ov
+      - name: Base précédente (contrôle des pertes), si un site est déjà publié
+        run: |
+          curl -sf "https://$PROJET.pages.dev/ov/en-service.json" -o /tmp/service.json && V0=$(python3 -c "import json;print(json.load(open('/tmp/service.json'))['version'])") \
+            && curl -sf "https://$PROJET.pages.dev/ov/$V0/manifeste.json" -o /tmp/precedent.json && echo "PRECEDENT=--precedent /tmp/precedent.json" >> "$GITHUB_ENV" && echo "base précédente : $V0" || echo "aucune base publiée"
+      - name: Fabrication
+        run: |
+          set -o pipefail; df -h / | tail -1
+          Z=""; [ "$ZONE" != "monde" ] && Z="--bbox $ZONE"
+          python3 fabrication/overture.py base "$VERSION" $Z --seuil 1000000 --pas 2 --contours /tmp/contours.json $PRECEDENT | tee journal.txt
+          df -h / | tail -1; du -sh base; find base -type f | wc -l
+      - name: Résultat dans la branche pilote-ov1 (rapport, manifeste, index ; aucune fiche complète sauf un échantillon)
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('base/ov/en-service.json'))['version'])"); mkdir -p /tmp/p/pilote
+          cp journal.txt "base/ov/$V/rapport.txt" /tmp/p/pilote/; python3 -c "import json;m=json.load(open('base/ov/$V/manifeste.json'));[j.pop('par_case',None) for j in m['jeux'].values()];json.dump(m,open('/tmp/p/pilote/manifeste.json','w'),ensure_ascii=False,indent=1)"
+          for j in lieux heb; do cp "base/ov/$V/$j/index.json" "/tmp/p/pilote/index-$j.json"; done
+          echo "$ZONE $V $(date -u +%FT%TZ)" > /tmp/p/pilote/zone.txt
+          git config user.name magot-osm; git config user.email magot-osm@users.noreply.github.com
+          git checkout -q --orphan pilote-tmp; git rm -rqf . ; cp -r /tmp/p/pilote . ; git add pilote; git commit -qm "OV-1 $ZONE $V"; git push -qf origin pilote-tmp:pilote-ov1
+      - name: Fichier à télécharger (zone d'essai seulement)
+        if: env.ZONE != 'monde'
+        uses: actions/upload-artifact@v4
+        with: { name: base-ov1, path: base, retention-days: 7 }
+      - name: Publication sur Cloudflare Pages (offre gratuite, envoi direct)
+        if: env.PUBLIER == 'oui'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "secrets Cloudflare absents : rien n'est publié"; exit 0; }
+          N=$(find base -type f | wc -l); echo "fichiers : $N"; [ "$N" -lt 19500 ] || { echo "plus de 19 500 fichiers : publication refusée (limite gratuite 20 000)"; exit 1; }
+          printf '/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n' > base/_headers
+          npx --yes wrangler@3.114.0 pages deploy base --project-name "$PROJET" --branch main --commit-dirty=true
+      - name: Suppression des anciens déploiements (garder le courant et le précédent)
+        if: env.PUBLIER == 'oui'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || exit 0
+          python3 fabrication/nettoyer-pages.py "$PROJET" 2
