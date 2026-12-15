@@ -73,28 +73,32 @@ class PaysMonde:
     """Même règle que Pays (fabriquer.py) : pays du contour qui contient le point ; pays possibles à moins de ~1 km ; un seul pays à ~1 km -> ce pays ;
     aucun : un seul pays à ~5 km -> ce pays. Monde entier."""
     def __init__(self, codes, geoms, marge=0.01):
+        import shapely
         from shapely.strtree import STRtree
         self.codes = codes; self.geoms = geoms; self.marge = marge; self.arbre = STRtree(geoms)
+        for g in geoms: shapely.prepare(g)   # contours préparés : test vectorisé ~1 000 fois plus rapide que la requête de l'arbre point par point
     def de_tous(self, lats, lngs):
         import numpy as np, shapely
-        n = len(lats); pts = shapely.points(np.array(lngs, dtype=float), np.array(lats, dtype=float))
-        dans = [set() for _ in range(n)]; proches = [set() for _ in range(n)]
-        a, b = self.arbre.query(pts, predicate="intersects")
-        for i, k in zip(a.tolist(), b.tolist()): dans[i].add(self.codes[k])
-        a, b = self.arbre.query(pts, predicate="dwithin", distance=self.marge)
-        for i, k in zip(a.tolist(), b.tolist()): proches[i].add(self.codes[k])
-        out = [None] * n; rien = []
+        n = len(lats); X = np.array(lngs, dtype=float); Y = np.array(lats, dtype=float); pts = shapely.points(X, Y)
+        dans = [set() for _ in range(n)]; proches = [set() for _ in range(n)]; loin = [set() for _ in range(n)]
+        if n == 0: return []
+        m = 5 * self.marge
+        for k in self.arbre.query(shapely.box(X.min() - m, Y.min() - m, X.max() + m, Y.max() + m)).tolist():   # contours qui touchent la zone des points
+            g = self.geoms[k]; c = self.codes[k]
+            pl = np.nonzero(shapely.dwithin(g, pts, m))[0]
+            if not len(pl): continue
+            for i in pl.tolist(): loin[i].add(c)
+            pp = pl[shapely.dwithin(g, pts[pl], self.marge)]
+            for i in pp.tolist(): proches[i].add(c)
+            if len(pp):
+                for i in pp[shapely.intersects(g, pts[pp])].tolist(): dans[i].add(c)
+        out = []
         for i in range(n):
             pays = sorted(dans[i])[0] if dans[i] else ""; poss = sorted(proches[i])
-            if not pays and len(poss) == 1: out[i] = (poss[0], "")
-            elif not pays and not poss: rien.append(i)
-            else: out[i] = (pays, "" if (len(poss) <= 1 and pays) else ",".join(poss))
-        if rien:
-            loin = [set() for _ in rien]
-            a, b = self.arbre.query(pts[rien], predicate="dwithin", distance=5 * self.marge)
-            for j, k in zip(a.tolist(), b.tolist()): loin[j].add(self.codes[k])
-            for j, i in enumerate(rien):
-                L = sorted(loin[j]); out[i] = (L[0], "") if len(L) == 1 else ("", ",".join(L))
+            if not pays and len(poss) == 1: out.append((poss[0], ""))
+            elif not pays and not poss:
+                L = sorted(loin[i]); out.append((L[0], "") if len(L) == 1 else ("", ",".join(L)))
+            else: out.append((pays, "" if (len(poss) <= 1 and pays) else ",".join(poss)))
         return out
 
 def charger_contours(fs, release, cache):
@@ -160,7 +164,9 @@ def fabriquer(out, version, lignes_source, contours, seuil, pas, precedent=None,
            "table": hashlib.md5(json.dumps(TAB, sort_keys=True).encode()).hexdigest(), "jeux": {}}
     fichiers = sorted(os.listdir(tmp)); idx = collections.defaultdict(list); par_pays = collections.defaultdict(collections.Counter)
     incertain = collections.Counter(); sans_pays = collections.Counter(); diff = collections.Counter(); ids = collections.defaultdict(list); tot = collections.Counter()
-    for nf in fichiers:
+    t1 = time.time()
+    for q_, nf in enumerate(fichiers):
+        if q_ % 200 == 0: journal(f"  … case {q_}/{len(fichiers)}, {time.time()-t1:.0f} s")
         jeu = nf.split("_")[0]
         L = [json.loads(x) for x in open(os.path.join(tmp, nf), encoding="utf-8")]
         if contours is not None:
