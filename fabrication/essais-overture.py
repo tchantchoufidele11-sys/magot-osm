@@ -29,12 +29,12 @@ def main(tmp):
     shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
     T = O.TAB
     # A. table
-    verif("A1 chaque type Explore/courses est connu du moteur (aucune nouvelle famille)", all(g in R3B_G or g in LOCAL or g in COURANT or g.endswith("_restaurant") for g in T["primaire"].values()) and
+    verif("A1 chaque type Explore/courses est connu du moteur (aucune nouvelle famille)", all(g in R3B_G or g in LOCAL or g in COURANT or g.endswith("_restaurant") or g in T["a_creer_ov2"] for g in T["primaire"].values()) and
           all(g in R3B_G for g in T["par_basic"].values()), [g for g in T["primaire"].values() if not (g in R3B_G or g in LOCAL or g in COURANT)])
     verif("A2 chaque type hébergement est un type du jeu heb OpenStreetMap", all(g in HEB_OSM for g in list(T["heb_primaire"].values()) + list(T["heb_par_basic"].values())))
     verif("A3 aucune catégorie à la fois Explore et hébergement", not (set(T["primaire"]) & set(T["heb_primaire"])))
     exclus = ["clothing_store", "shoe_store", "electronics_store", "hardware_store", "jewelry_store", "florist", "apartment", "condominium", "restaurant_equipment_and_supply",
-              "christian_place_of_worship", "spa", "beauty_salon", "liquor_store", "butcher_shop", "vacation_rental_agent", "tour_operator", "winery"]
+              "christian_place_of_worship", "spa", "beauty_salon", "liquor_store", "butcher_shop", "vacation_rental_agent", "travel_agent", "cannabis_tour", "roman_catholic_place_of_worship"]
     verif("A4 exclusions décidées (vêtements, électronique, quincaillerie, bijoux, logements résidentiels, institut « spa », cultes ordinaires…)",
           all(O.classer("", e) is None and e not in T["primaire"] for e in exclus) and O.classer("fashion_and_apparel_store", "clothing_store") is None
           and O.classer("restaurant", "restaurant_equipment_and_supply") is None and O.classer("christian_place_of_worship", "christian_place_of_worship") is None,
@@ -43,6 +43,8 @@ def main(tmp):
     verif("A6 souvenirs, marchés, musées, plages, parcs d'attractions gardés", O.classer("specialty_store", "souvenir_store") == ("lieux", "souvenir_store") and O.classer("market", "night_market") == ("lieux", "market")
           and O.classer("museum", "textile_museum") == ("lieux", "museum") and O.classer("beach", "beach") == ("lieux", "beach") and O.classer("amusement_park", "amusement_park") == ("lieux", "amusement_park"))
     verif("A7 restaurant inconnu de la table, rattrapé par basic_category", O.classer("restaurant", "zanzibari_restaurant") == ("lieux", "restaurant"))
+    verif("A9 visites guidées, stations de ski, domaines viticoles gardés sous un type à créer en OV-2 (liste fermée)", O.classer("travel_service", "boat_tour") == ("lieux", "tour_agency")
+          and O.classer("", "ski_resort") == ("lieux", "ski_resort") and O.classer("winery", "winery") == ("lieux", "winery") and T["a_creer_ov2"] == ["tour_agency", "ski_resort", "winery"])
     verif("A8 hébergement : B&B -> guest_house, camping -> camp_site, location de vacances -> chalet, « lodging » générique sans type deviné",
           O.classer("bed_and_breakfast", "bed_and_breakfast") == ("heb", "guest_house") and O.classer("campground", "campground") == ("heb", "camp_site")
           and O.classer("private_lodging", "holiday_rental_home") == ("heb", "chalet") and O.classer("lodging", "lodging") == ("heb", ""))

@@ -21,16 +21,26 @@ def jeu_de(act):
     lieu = (not heb) and (any(x in TAB[k] for k in CLES for x in valeurs(act.get(k))) or any(x in SUP for x in valeurs(act.get("shop"))))
     return "heb" if heb else ("lieux" if lieu else "")
 
+EXCL = {k: set(v) for k, v in T.get("exclus_fabrication", {}).items()}
+def epurer(d, t):
+    """Retire les valeurs que Loïc a exclues de la base (15 déc. 2026) et les lieux de culte non touristiques. Ne classe rien : enlève seulement."""
+    out = {}
+    touristique = t.get("tourism") == "attraction" or bool(t.get("historic")) or bool(t.get("heritage"))
+    for k, v in d.items():
+        L = [x for x in valeurs(v) if x not in EXCL.get(k, ()) and not (k == "amenity" and x == "place_of_worship" and not touristique)]
+        if L: out[k] = ";".join(L)
+    return out
+
 def lire_objet(i, ver, maj, lat, lng, t, aujourdhui):
     """Fiches d'un objet : liste de (étiquettes d'activité, état, date de fin, jeu, autre activité). La fermeture est lue AVANT tout filtre de catégorie ou de nom.
     Les activités ACTUELLES (« amenity=restaurant ») et les ANCIENNES activités fermées (« disused:tourism=hotel ») sont lues séparément (audit GPT d'INT-1) :
     une ancienne activité ne ferme jamais l'activité actuelle. Un ancien hôtel devenu restaurant donne un restaurant ouvert (jeu « lieux ») ET un hébergement
     fermé (jeu « heb »), chacun portant la trace de l'autre. Seule une marque portant sur l'objet entier (disused=yes, horaires « closed », date de fin passée)
     ferme l'activité actuelle."""
-    cur = {k: t[k] for k in CLES if t.get(k)}; anc = {}; pref = {}
+    cur = epurer({k: t[k] for k in CLES if t.get(k)}, t); anc = {}; pref = {}
     for p in PREF:   # forme fermée : « disused:tourism=hotel »
         for k in CLES:
-            v = t.get(p + ":" + k)
+            v = epurer({k: t.get(p + ":" + k)}, t).get(k) if t.get(p + ":" + k) else None
             if v and k not in anc: anc[k] = v; pref[k] = p
     etat = ""
     if t.get("disused") == "yes" or t.get("abandoned") == "yes": etat = "ferme:marque"

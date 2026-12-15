@@ -43,6 +43,12 @@ put("spa", "hot_springs public_bath_house")
 put("souvenir_store", "souvenir_store duty_free_store"); put("gift_shop", "gift_shop atelier"); put("antique_store", "antique_store"); put("book_store", "bookstore used_bookstore")
 put("market", "market public_market night_market flea_market holiday_market bazaar cheese_shop olive_oil_store")
 put("farmers_market", "farmers_market honey_farm_shop pick_your_own_farm agritourism")
+# --- tourisme sans famille dans le moteur gelé (décision de Loïc du 15 déc. 2026 : « il faut créer leurs catégories ») : types Google, familles à créer en OV-2.
+#     Tant que le moteur ne les connaît pas, ces fiches sont dans la base mais n'apparaissent nulle part.
+put("tour_agency", "tour_operator sightseeing_tour_agency boat_tour bus_tour food_tour historical_tour wine_tour architectural_tour walking_tour whale_watching_tour aerial_tour bike_tour art_tour hot_air_balloons_tour atv_rental_tour scooter_tour beer_tour")
+put("ski_resort", "ski_resort ski_resort_area")
+put("winery", "winery distillery")   # domaines viticoles et distilleries à visiter : à confirmer par Loïc
+A_CREER = ["tour_agency", "ski_resort", "winery"]
 # --- courses (supermarchés et supérettes)
 put("grocery_store", "grocery_store organic_grocery_store superstore warehouse_club_store international_grocery_store asian_grocery_store")
 put("convenience_store", "convenience_store")
@@ -60,6 +66,6 @@ T = {"format": "magot-tab-overture/1",
      "primaire": dict(sorted(P.items())),
      "par_basic": {"restaurant": "restaurant", "museum": "museum", "bar": "bar", "fast_food_restaurant": "fast_food_restaurant"},
      "heb_primaire": dict(sorted(H.items())), "heb_par_basic": {"hotel": "hotel", "lodging": "", "private_lodging": "", "bed_and_breakfast": "guest_house", "resort": "", "campground": "camp_site", "rv_park": "caravan_site", "inn": "hotel"},
-     "hors_restaurant": ["restaurant_equipment_and_supply", "restaurant_wholesale", "restaurant_management"]}
+     "a_creer_ov2": A_CREER, "hors_restaurant": ["restaurant_equipment_and_supply", "restaurant_wholesale", "restaurant_management"]}
 json.dump(T, open(sys.argv[1] if len(sys.argv) > 1 else "fabrication/tab-overture.json", "w"), ensure_ascii=False, indent=1)
 print(len(P), "catégories Explore/courses,", len(H), "catégories hébergement")

@@ -7,7 +7,7 @@ import gzip, json, os, sys, osmium
 T = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tab-osm.json"), encoding="utf-8"))
 CLES, PREF = T["cles"], T["prefixes_fermeture"]
 VAL = {k: list(T["tab"][k]) for k in CLES}; VAL["shop"] = VAL["shop"] + T["supermarche"]; VAL["tourism"] = VAL["tourism"] + T["heb"]
-GARDE = ["name", "old_name", "disused", "abandoned", "end_date", "opening_hours", "memorial", "cuisine", "stars", "wikidata", "phone", "contact:phone", "website", "contact:website",
+GARDE = ["name", "old_name", "disused", "abandoned", "end_date", "opening_hours", "memorial", "cuisine", "stars", "wikidata", "heritage", "phone", "contact:phone", "website", "contact:website",
          "addr:housenumber", "addr:street", "addr:place", "addr:postcode", "addr:city", "addr:country", "operator", "brand"] + T.get("indices_occupant", []) + CLES + [p + ":" + k for p in PREF for k in CLES]
 
 def filtre(exact=False):

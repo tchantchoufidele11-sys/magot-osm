@@ -41,6 +41,16 @@ A += nd(318, 49.32, 0.2, {"craft": "plumber", "disused:tourism": "hotel", "name"
 for k, (cle, val) in enumerate([("office", "no"), ("craft", "no"), ("healthcare", "none"), ("club", "NO")]):   # valeurs négatives : aucune occupation
     A += nd(360 + k, 49.33 + k * 0.01, 0.2, {cle: val, "disused:amenity": "restaurant", "name": "Ancien Resto %d" % k, "phone": "017777777%d" % k})
 A += nd(370, 49.38, 0.25, {"shop": "vacant", "disused:shop": "bakery", "name": "Boulangerie Fermée", "phone": "0166666666"})   # local vide : pas un occupant (cas le plus fréquent dans les données réelles)
+# OV-1 (décisions de Loïc du 15 déc. 2026) : lieux de culte touristiques seulement ; mêmes exclusions de commerces que la base Overture
+A += nd(380, 49.40, 0.25, {"amenity": "place_of_worship", "name": "Cathédrale Notre-Dame", "tourism": "attraction", "wikidata": "Q2981"})
+A += nd(381, 49.41, 0.25, {"amenity": "place_of_worship", "name": "Église Saint-Martin", "heritage": "2", "wikidata": "Q22966661"})
+A += nd(382, 49.42, 0.25, {"amenity": "place_of_worship", "name": "Salle paroissiale", "wikidata": "Q1"})
+A += nd(383, 49.43, 0.25, {"amenity": "place_of_worship", "name": "Chapelle de quartier"})
+A += nd(384, 49.44, 0.25, {"shop": "clothes", "name": "Boutique Mode"})
+A += nd(385, 49.45, 0.25, {"shop": "butcher;cheese", "name": "Boucherie Fromagerie"})
+A += nd(386, 49.46, 0.25, {"shop": "wine", "name": "Caviste"})
+A += nd(387, 49.47, 0.25, {"disused:amenity": "place_of_worship", "name": "Ancienne chapelle"})
+A += nd(388, 49.48, 0.25, {"shop": "souvenir", "name": "Souvenirs du Port"})
 # --- audit GPT d'INT-1 : unités numérotées
 for k in range(6): A += nd(310 + k, 49.3 + k * 0.00009, 0.3, {"tourism": "hotel", "name": str(k + 1), "brand": "Ibis", "addr:housenumber": str(k + 1), "addr:street": "Rue de la Gare"})   # même marque seulement
 for k in range(6): A += nd(320 + k, 49.35 + (k % 3) * 0.0005, 0.4 + (k // 3) * 0.0043, {"tourism": "apartment", "name": str(100 + k), "operator": "Domaine Écarté"})   # même exploitant, deux groupes de trois à 313 m l'un de l'autre (dans l'ancien rectangle, hors des 300 m réels)
@@ -92,6 +102,8 @@ t("F-27", "ancien nom obligatoire aussi quand l'activité actuelle est dans la t
 t("F-28", "contre-tests de GPT : l'occupant actuel est hors des catégories de l'app (office, craft). Cabinet d'avocat dans un ancien restaurant, sans ancien nom : aucune fiche (pas de « Cabinet Durand, restaurant fermé » avec le téléphone de l'avocat). Plombier dans un ancien hôtel : sans ancien nom, aucune fiche ; avec ancien nom, hôtel fermé « Hôtel de la Poste », trace de l'occupant, adresse gardée, sans le site du plombier", "n308" not in L and "n308" not in H and "n318" not in H and "n318" not in L and etat(H, "n309") == "ferme:disused" and H["n309"]["nom"] == "Hôtel de la Poste" and H["n309"]["site"] == "" and H["n309"]["rue"] == "Rue Haute" and H["n309"]["t"].get("actuel") == "craft=plumber" and "n309" not in L, [L.get("n308"), H.get("n309"), H.get("n318")])
 t("F-30", "contre-test de GPT : office=no, craft=no, healthcare=none, club=NO ne sont pas des preuves d'occupation : le restaurant fermé garde sa fiche de fermeture, son nom et son téléphone, sans trace d'occupant", all(etat(L, f"n{360+k}") == "ferme:disused" and L[f"n{360+k}"]["nom"] == f"Ancien Resto {k}" and L[f"n{360+k}"]["tel"] == f"017777777{k}" and "actuel" not in L[f"n{360+k}"]["t"] for k in range(4)), [L.get(f"n{360+k}") for k in range(4)])
 t("F-31", "trouvé sur la fabrication réelle : « shop=vacant » (local vide) n'est pas un occupant : la boulangerie fermée garde sa fiche de fermeture sous son nom, avec son téléphone, sans trace d'occupant", etat(L, "n370") == "ferme:disused" and L["n370"]["nom"] == "Boulangerie Fermée" and L["n370"]["tel"] == "0166666666" and "actuel" not in L["n370"]["t"] and L["n370"]["t"].get("shop") == "bakery", L.get("n370"))
+t("F-32", "OV-1 : lieux de culte touristiques seulement (attraction ou monument protégé) ; Wikidata seul ne suffit pas ; ancien lieu de culte ordinaire non fabriqué", "n380" in L and "n381" in L and "n382" not in L and "n383" not in L and "n387" not in L, [x for x in ("n380", "n381", "n382", "n383", "n387") if x in L])
+t("F-33", "OV-1 : vêtements et caviste exclus comme dans la base Overture ; « boucherie;fromagerie » garde la fromagerie seule ; souvenirs gardés", "n384" not in L and "n386" not in L and L.get("n385", {}).get("t", {}).get("shop") == "cheese" and "n388" in L, [L.get(x, {}).get("t") for x in ("n384", "n385", "n386", "n388")])
 AAT = open(f"{d1}/anciennes-activites.txt", encoding="utf-8").read().splitlines()
 t("F-29", "contrôle : la fabrication écrit la liste complète des anciennes activités gardées dans un objet occupé (une ligne par fiche, avec l'occupant) : exactement les fiches n300 (hébergement), n301, n306 (lieux) et n309 (hébergement)", sorted(x.split(" | ")[0] + " " + x.split(" | ")[1] for x in AAT[1:]) == ["heb n300", "heb n309", "lieux n301", "lieux n306"], AAT)
 U = lambda a, b: [H[f"n{k}"]["unite"] for k in range(a, b)]

@@ -1,17 +1,132 @@
 {
  "_source": "Table TAB (étiquette OpenStreetMap → type) et liste HEB copiées de l'application gelée f3d0f0a1cf5e6b50381ce3e20deccf93 (fonction osmTags, liste des commerces validée par Loïc le 6 déc. 2026). La fabrication ne garde que ce que l'application sait classer ; elle ne classe rien elle-même.",
- "cles": ["amenity", "shop", "tourism", "historic", "leisure", "natural"],
+ "cles": [
+  "amenity",
+  "shop",
+  "tourism",
+  "historic",
+  "leisure",
+  "natural"
+ ],
  "tab": {
-  "amenity": ["restaurant", "fast_food", "food_court", "cafe", "ice_cream", "bar", "pub", "biergarten", "place_of_worship", "theatre"],
-  "shop": ["bakery", "pastry", "confectionery", "chocolate", "ice_cream", "tea", "coffee", "gift", "souvenir", "art", "craft", "antiques", "books", "farm", "deli", "cheese", "wine", "seafood", "butcher", "greengrocer", "clothes", "shoes", "jewelry", "interior_decoration", "newsagent", "convenience"],
-  "tourism": ["museum", "gallery", "viewpoint"],
-  "historic": ["castle", "fort", "monument", "memorial", "ruins", "city_gate", "tower", "archaeological_site", "manor", "church", "wayside_cross"],
-  "leisure": ["park", "garden", "nature_reserve", "marina", "beach_resort"],
-  "natural": ["beach"]
+  "amenity": [
+   "restaurant",
+   "fast_food",
+   "food_court",
+   "cafe",
+   "ice_cream",
+   "bar",
+   "pub",
+   "biergarten",
+   "place_of_worship",
+   "theatre"
+  ],
+  "shop": [
+   "bakery",
+   "pastry",
+   "confectionery",
+   "chocolate",
+   "ice_cream",
+   "tea",
+   "coffee",
+   "gift",
+   "souvenir",
+   "art",
+   "craft",
+   "antiques",
+   "books",
+   "farm",
+   "deli",
+   "cheese",
+   "wine",
+   "seafood",
+   "butcher",
+   "greengrocer",
+   "clothes",
+   "shoes",
+   "jewelry",
+   "interior_decoration",
+   "newsagent",
+   "convenience"
+  ],
+  "tourism": [
+   "museum",
+   "gallery",
+   "viewpoint"
+  ],
+  "historic": [
+   "castle",
+   "fort",
+   "monument",
+   "memorial",
+   "ruins",
+   "city_gate",
+   "tower",
+   "archaeological_site",
+   "manor",
+   "church",
+   "wayside_cross"
+  ],
+  "leisure": [
+   "park",
+   "garden",
+   "nature_reserve",
+   "marina",
+   "beach_resort"
+  ],
+  "natural": [
+   "beach"
+  ]
  },
- "supermarche": ["supermarket"],
- "heb": ["hotel", "motel", "hostel", "guest_house", "apartment", "chalet", "camp_site", "caravan_site", "alpine_hut", "wilderness_hut"],
- "prefixes_fermeture": ["disused", "abandoned", "was", "closed", "demolished", "removed", "razed"],
- "indices_occupant": ["office", "craft", "healthcare", "club"],
- "_indices_occupant": "Étiquettes OpenStreetMap qui prouvent qu'un objet a une activité actuelle hors des catégories de l'application (cabinet, artisan, soignant, association). Elles ne créent aucune fiche et ne classent rien : elles servent seulement à ne pas prêter le nom, le téléphone ou le site de l'occupant à une ancienne activité fermée."
+ "supermarche": [
+  "supermarket"
+ ],
+ "heb": [
+  "hotel",
+  "motel",
+  "hostel",
+  "guest_house",
+  "apartment",
+  "chalet",
+  "camp_site",
+  "caravan_site",
+  "alpine_hut",
+  "wilderness_hut"
+ ],
+ "prefixes_fermeture": [
+  "disused",
+  "abandoned",
+  "was",
+  "closed",
+  "demolished",
+  "removed",
+  "razed"
+ ],
+ "indices_occupant": [
+  "office",
+  "craft",
+  "healthcare",
+  "club"
+ ],
+ "_indices_occupant": "Étiquettes OpenStreetMap qui prouvent qu'un objet a une activité actuelle hors des catégories de l'application (cabinet, artisan, soignant, association). Elles ne créent aucune fiche et ne classent rien : elles servent seulement à ne pas prêter le nom, le téléphone ou le site de l'occupant à une ancienne activité fermée.",
+ "exclus_fabrication": {
+  "shop": [
+   "clothes",
+   "shoes",
+   "jewelry",
+   "interior_decoration",
+   "newsagent",
+   "butcher",
+   "greengrocer",
+   "seafood",
+   "wine"
+  ]
+ },
+ "_exclus_fabrication": "Décision de Loïc du 15 déc. 2026 (OV-1, « on applique la même règle partout ») : mêmes exclusions que la base Overture. La table « tab » reste la copie de l'app gelée ; ces valeurs ne sont simplement plus fabriquées.",
+ "culte_touristique": [
+  "tourism=attraction",
+  "historic=*",
+  "heritage=*"
+ ],
+ "_culte_touristique": "Décision de Loïc du 15 déc. 2026 : seuls les lieux de culte touristiques (ex. Notre-Dame de Paris) sont gardés. amenity=place_of_worship n'est fabriqué que si l'objet porte une de ces étiquettes (heritage = monument protégé)."
 }
