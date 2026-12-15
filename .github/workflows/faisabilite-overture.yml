@@ -2,6 +2,10 @@
 name: Faisabilite Overture direct
 on:
   workflow_dispatch:
+    inputs:
+      colonnes:
+        description: "non vide = refaire aussi la mesure des colonnes (90 s de lecture mondiale)"
+        default: ""
   push:
     branches: [main]
     paths: ["faisabilite/**", ".github/workflows/faisabilite-overture.yml"]
@@ -22,7 +26,8 @@ jobs:
           mkdir -p sortie-faisabilite
           python3 faisabilite/overture-direct.py sortie-faisabilite/mesure.json sortie-faisabilite/index-groupes.json 2>&1 | tee sortie-faisabilite/journal.txt
           gzip -9 -k sortie-faisabilite/index-groupes.json; ls -la sortie-faisabilite
-          python3 faisabilite/colonnes.py sortie-faisabilite/colonnes.json 2>&1 | tee sortie-faisabilite/journal-colonnes.txt
+          python3 faisabilite/echantillon.py sortie-faisabilite/index-groupes.json sortie-faisabilite/mesure.json sortie-faisabilite/echantillons 2>&1 | tee sortie-faisabilite/journal-echantillons.txt
+          test -n "${{ github.event.inputs.colonnes }}" && python3 faisabilite/colonnes.py sortie-faisabilite/colonnes.json 2>&1 | tee sortie-faisabilite/journal-colonnes.txt || true
           date -u +%FT%TZ > sortie-faisabilite/date.txt
       - name: Enregistrement dans la branche mesure-faisabilite
         if: always()
