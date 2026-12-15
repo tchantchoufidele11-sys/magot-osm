@@ -43,8 +43,8 @@ def main(tmp):
     verif("A6 souvenirs, marchés, musées, plages, parcs d'attractions gardés", O.classer("specialty_store", "souvenir_store") == ("lieux", "souvenir_store") and O.classer("market", "night_market") == ("lieux", "market")
           and O.classer("museum", "textile_museum") == ("lieux", "museum") and O.classer("beach", "beach") == ("lieux", "beach") and O.classer("amusement_park", "amusement_park") == ("lieux", "amusement_park"))
     verif("A7 restaurant inconnu de la table, rattrapé par basic_category", O.classer("restaurant", "zanzibari_restaurant") == ("lieux", "restaurant"))
-    verif("A9 visites guidées, stations de ski, domaines viticoles gardés sous un type à créer en OV-2 (liste fermée)", O.classer("travel_service", "boat_tour") == ("lieux", "tour_agency")
-          and O.classer("", "ski_resort") == ("lieux", "ski_resort") and O.classer("winery", "winery") == ("lieux", "winery") and T["a_creer_ov2"] == ["tour_agency", "ski_resort", "winery"])
+    verif("A9 visites guidées, stations de ski, dégustations gardées ; domaines viticoles sans preuve de visite exclus ; sous un type à créer en OV-2 (liste fermée)", O.classer("travel_service", "boat_tour") == ("lieux", "tour_agency")
+          and O.classer("", "ski_resort") == ("lieux", "ski_resort") and O.classer("winery", "wine_tasting_room") == ("lieux", "winery") and O.classer("winery", "winery") is None and O.classer("", "distillery") is None and O.classer("travel_service", "wine_tour") == ("lieux", "tour_agency") and T["a_creer_ov2"] == ["tour_agency", "ski_resort", "winery"])
     verif("A8 hébergement : B&B -> guest_house, camping -> camp_site, location de vacances -> chalet, « lodging » générique sans type deviné",
           O.classer("bed_and_breakfast", "bed_and_breakfast") == ("heb", "guest_house") and O.classer("campground", "campground") == ("heb", "camp_site")
           and O.classer("private_lodging", "holiday_rental_home") == ("heb", "chalet") and O.classer("lodging", "lodging") == ("heb", ""))
