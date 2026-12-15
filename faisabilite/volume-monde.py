@@ -34,6 +34,15 @@ for rb in sc.to_batches():
         fam[lig[5]] += 1; etat[lig[8] or "(absent)"] += 1; pays[lig[4]] += 1; n += 1; octets += b
         if len(ex) < 5: ex.append(lig)
     if n and n % 2000000 < rb.num_rows: print(f"{n} fiches, {octets/1e9:.2f} Go, {time.time()-t0:.0f} s", flush=True)
+def grille(pas, seuil, plafond=25 * 1048576):
+    """fichiers si la base est découpée en cases de « pas » degrés, chaque case coupée en quatre tant qu'elle dépasse « seuil » (estimation à partir des cases de 0,5°)"""
+    G = collections.Counter(); f = int(pas * 2)
+    for (r, c), b in case.items(): G[(r // f, c // f)] += b
+    tot = 0; trop = 0
+    for b in G.values():
+        m = max(1, math.ceil(b / seuil)); tot += m
+        if b / m > plafond: trop += 1
+    return {"cases": len(G), "fichiers": tot, "cases_au_dessus_de_25_Mio_par_fichier": trop}
 def fichiers(seuil):   # découpage en quatre jusqu'au seuil : approximé par case de 0,5° -> plafond(octets/seuil) arrondi à la puissance de 4 supérieure
     tot = 0
     for k, b in case.items():
@@ -44,6 +53,8 @@ def fichiers(seuil):   # découpage en quatre jusqu'au seuil : approximé par ca
 out = {"version": R, "fiches": n, "octets_go": round(octets / 1e9, 2), "familles": dict(fam), "etats": dict(etat), "cases_05": len(case),
        "case_max_mo": round(max(case.values()) / 1e6, 1), "pays_top": pays.most_common(25), "exemples": ex,
        "fichiers_selon_seuil": {f"{s//1000} ko": fichiers(s) for s in (300_000, 1_000_000, 3_000_000, 10_000_000)},
+       "grilles": {f"{p}° / {sl//1000000} Mo": grille(p, sl) for p in (0.5, 1, 2, 4, 8) for sl in (1_000_000, 5_000_000, 20_000_000)},
        "fiches_par_pays_FR_BE_CH": {p: pays[p] for p in ("FR", "BE", "CH")}, "duree_s": round(time.time() - t0)}
 print(json.dumps({k: v for k, v in out.items() if k not in ("exemples",)}, ensure_ascii=False), flush=True)
 json.dump(out, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
+json.dump({f"{r},{c}": [b, casen[(r, c)]] for (r, c), b in case.items()}, open(sys.argv[1].replace(".json", "-cases.json"), "w"))

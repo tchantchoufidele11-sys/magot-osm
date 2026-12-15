@@ -24,7 +24,7 @@ jobs:
       - name: Mesure
         run: |
           mkdir -p sortie-faisabilite
-          git fetch -q origin mesure-faisabilite && git checkout origin/mesure-faisabilite -- sortie-faisabilite || true   # résultats précédents gardés
+          git fetch -q origin mesure-faisabilite && { git checkout origin/mesure-faisabilite -- sortie-faisabilite && git reset -q; } || true   # résultats précédents gardés
           python3 faisabilite/volume-monde.py sortie-faisabilite/volume-monde.json 2>&1 | tee sortie-faisabilite/journal-volume.txt
           test -n "${{ github.event.inputs.colonnes }}" && python3 faisabilite/overture-direct.py sortie-faisabilite/mesure.json sortie-faisabilite/index-groupes.json 2>&1 | tee sortie-faisabilite/journal.txt || true
           ls -la sortie-faisabilite
