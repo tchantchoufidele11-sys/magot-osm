@@ -1,0 +1,22 @@
+# OV-1 — vérification de la base publiée (lecture seule) : version en service, index, une case, en-tête CORS, compression, temps de réponse.
+name: Vérifier la base publiée
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/verifier-pages.yml"]
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U=https://magot-base.pages.dev/ov
+          curl -sf "$U/en-service.json" | tee /tmp/s.json; echo
+          V=$(python3 -c "import json;print(json.load(open('/tmp/s.json'))['version'])")
+          for j in lieux heb; do curl -sf "$U/$V/$j/index.json" -o /tmp/i-$j.json; python3 -c "import json;I=json.load(open('/tmp/i-$j.json'));print('$j', len(I['cases']), 'cases', sum(c['n'] for c in I['cases']), 'fiches')"; done
+          C=$(python3 -c "import json;I=json.load(open('/tmp/i-heb.json'));print([c['case'] for c in I['cases'] if c['bbox'][0]<=1.63<=c['bbox'][2] and c['bbox'][1]<=50.18<=c['bbox'][3]][0])"); echo "case Saint-Valery (heb) : $C"
+          curl -s -o /tmp/c.json -D /tmp/h.txt -H "Origin: https://example.org" -H "Accept-Encoding: br, gzip" -w "HTTP %{http_code} | %{size_download} octets transférés | %{time_total} s\n" "$U/$V/heb/$C.json"
+          grep -iE "^(access-control-allow-origin|content-encoding|cache-control|content-type)" /tmp/h.txt
+          curl -s --compressed "$U/$V/heb/$C.json" | python3 -c "import json,sys;o=json.load(sys.stdin);L=o['lignes'];print(len(L),'fiches ;', [l[1] for l in L if abs(l[2]-50.186)<0.01 and abs(l[3]-1.63)<0.02][:8])"
+          curl -sf "$U/LICENCES.txt" | head -3
+          curl -s -o /dev/null -w "racine du site : HTTP %{http_code}\n" https://magot-base.pages.dev/
