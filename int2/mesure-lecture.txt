@@ -1,0 +1,452 @@
+== A. Résumé, 17 lieux ==
+heb 1 km — première page : fichiers médiane 1, maximum 2 ; compressé médiane 21 ko, maximum 60 ko ; calcul médiane 2.1 ms, maximum 12.0 ms | liste complète : fiches maximum 269, appels maximum 1 ; Worker sans mémoire : lectures maximum 2 (pire appel 2 fichiers), 60 ko ; téléphone sans plafond : lectures maximum 2, 60 ko
+heb 5 km — première page : fichiers médiane 1, maximum 3 ; compressé médiane 25 ko, maximum 60 ko ; calcul médiane 1.0 ms, maximum 4.4 ms | liste complète : fiches maximum 1828, appels maximum 5 ; Worker sans mémoire : lectures maximum 16 (pire appel 4 fichiers), 478 ko ; téléphone sans plafond : lectures maximum 4, 106 ko
+heb 10 km — première page : fichiers médiane 2, maximum 4 ; compressé médiane 26 ko, maximum 75 ko ; calcul médiane 1.4 ms, maximum 6.7 ms | liste complète : fiches maximum 2284, appels maximum 6 ; Worker sans mémoire : lectures maximum 21 (pire appel 5 fichiers), 598 ko ; téléphone sans plafond : lectures maximum 5, 120 ko
+heb 25 km — première page : fichiers médiane 4, maximum 6 ; compressé médiane 40 ko, maximum 105 ko ; calcul médiane 1.9 ms, maximum 8.1 ms | liste complète : fiches maximum 2793, appels maximum 7 ; Worker sans mémoire : lectures maximum 33 (pire appel 10 fichiers), 799 ko ; téléphone sans plafond : lectures maximum 10, 171 ko
+heb 50 km — première page : fichiers médiane 4, maximum 8 ; compressé médiane 51 ko, maximum 105 ko ; calcul médiane 2.2 ms, maximum 7.7 ms | liste complète : fiches maximum 3936, appels maximum 10 ; Worker sans mémoire : lectures maximum 61 (pire appel 12 fichiers), 1025 ko ; téléphone sans plafond : lectures maximum 17, 222 ko
+lieux 1 km — première page : fichiers médiane 1, maximum 5 ; compressé médiane 73 ko, maximum 251 ko ; calcul médiane 9.9 ms, maximum 35.9 ms | liste complète : fiches maximum 2983, appels maximum 8 ; Worker sans mémoire : lectures maximum 45 (pire appel 8 fichiers), 2247 ko ; téléphone sans plafond : lectures maximum 8, 381 ko
+lieux 5 km — première page : fichiers médiane 2, maximum 5 ; compressé médiane 77 ko, maximum 251 ko ; calcul médiane 3.7 ms, maximum 11.8 ms | liste complète : fiches maximum 25792, appels maximum 65 ; Worker sans mémoire : lectures maximum 960 (pire appel 25 fichiers), 32732 ko ; téléphone sans plafond : lectures maximum 43, 1347 ko
+lieux 10 km — première page : fichiers médiane 2, maximum 5 ; compressé médiane 77 ko, maximum 251 ko ; calcul médiane 3.4 ms, maximum 14.6 ms | liste complète : fiches maximum 36810, appels maximum 93 ; Worker sans mémoire : lectures maximum 1463 (pire appel 25 fichiers), 46573 ko ; téléphone sans plafond : lectures maximum 63, 1871 ko
+lieux 25 km — première page : fichiers médiane 2, maximum 6 ; compressé médiane 86 ko, maximum 251 ko ; calcul médiane 4.6 ms, maximum 15.4 ms | liste complète : fiches maximum 50304, appels maximum 126 ; Worker sans mémoire : lectures maximum 2001 (pire appel 25 fichiers), 64810 ko ; téléphone sans plafond : lectures maximum 82, 2543 ko
+lieux 50 km — première page : fichiers médiane 2, maximum 6 ; compressé médiane 86 ko, maximum 251 ko ; calcul médiane 4.0 ms, maximum 13.2 ms | liste complète : fiches maximum 57459, appels maximum 144 ; Worker sans mémoire : lectures maximum 2253 (pire appel 25 fichiers), 73649 ko ; téléphone sans plafond : lectures maximum 98, 2921 ko
+
+== B. Téléphone, mémoire bornée, LISTE COMPLÈTE sans filtre (pire cas), 6 lieux : maximum par rayon ==
+heb 10 km — 16 cases : 5 lectures (0 relectures), 0.1 Mo lus, pic 0.5 Mo | 32 cases : 5 lectures (0 relectures), 0.1 Mo lus, pic 0.5 Mo | 64 cases : 5 lectures (0 relectures), 0.1 Mo lus, pic 0.5 Mo | 128 cases : 5 lectures (0 relectures), 0.1 Mo lus, pic 0.5 Mo | 64 cases, plafond 8 Mo : 5 lectures (0 relectures), 0.1 Mo lus, pic 0.5 Mo | sans plafond : 5 lectures (0 relectures), 0.1 Mo lus, pic 0.5 Mo
+heb 50 km — 16 cases : 17 lectures (0 relectures), 0.2 Mo lus, pic 0.8 Mo | 32 cases : 17 lectures (0 relectures), 0.2 Mo lus, pic 0.8 Mo | 64 cases : 17 lectures (0 relectures), 0.2 Mo lus, pic 0.8 Mo | 128 cases : 17 lectures (0 relectures), 0.2 Mo lus, pic 0.8 Mo | 64 cases, plafond 8 Mo : 17 lectures (0 relectures), 0.2 Mo lus, pic 0.8 Mo | sans plafond : 17 lectures (0 relectures), 0.2 Mo lus, pic 0.8 Mo
+heb 100 km — 16 cases : 80 lectures (54 relectures), 1.0 Mo lus, pic 0.9 Mo | 32 cases : 34 lectures (0 relectures), 0.3 Mo lus, pic 1.2 Mo | 64 cases : 34 lectures (0 relectures), 0.3 Mo lus, pic 1.2 Mo | 128 cases : 34 lectures (0 relectures), 0.3 Mo lus, pic 1.2 Mo | 64 cases, plafond 8 Mo : 34 lectures (0 relectures), 0.3 Mo lus, pic 1.2 Mo | sans plafond : 34 lectures (0 relectures), 0.3 Mo lus, pic 1.2 Mo
+heb 150 km — 16 cases : 404 lectures (355 relectures), 5.4 Mo lus, pic 1.1 Mo | 32 cases : 53 lectures (0 relectures), 0.6 Mo lus, pic 1.8 Mo | 64 cases : 53 lectures (0 relectures), 0.6 Mo lus, pic 2.3 Mo | 128 cases : 53 lectures (0 relectures), 0.6 Mo lus, pic 2.3 Mo | 64 cases, plafond 8 Mo : 53 lectures (0 relectures), 0.6 Mo lus, pic 2.3 Mo | sans plafond : 53 lectures (0 relectures), 0.6 Mo lus, pic 2.3 Mo
+lieux 10 km — 16 cases : 951 lectures (888 relectures), 26.2 Mo lus, pic 2.8 Mo | 32 cases : 63 lectures (0 relectures), 1.8 Mo lus, pic 4.6 Mo | 64 cases : 63 lectures (0 relectures), 1.8 Mo lus, pic 7.4 Mo | 128 cases : 63 lectures (0 relectures), 1.8 Mo lus, pic 7.4 Mo | 64 cases, plafond 8 Mo : 63 lectures (0 relectures), 1.8 Mo lus, pic 7.4 Mo | sans plafond : 63 lectures (0 relectures), 1.8 Mo lus, pic 7.4 Mo
+lieux 50 km — 16 cases : 1194 lectures (1096 relectures), 33.6 Mo lus, pic 2.8 Mo | 32 cases : 98 lectures (0 relectures), 2.9 Mo lus, pic 4.6 Mo | 64 cases : 98 lectures (0 relectures), 2.9 Mo lus, pic 7.7 Mo | 128 cases : 98 lectures (0 relectures), 2.9 Mo lus, pic 11.5 Mo | 64 cases, plafond 8 Mo : 98 lectures (0 relectures), 2.9 Mo lus, pic 7.7 Mo | sans plafond : 98 lectures (0 relectures), 2.9 Mo lus, pic 11.5 Mo
+lieux 100 km — 16 cases : 2751 lectures (2637 relectures), 75.8 Mo lus, pic 2.8 Mo | 32 cases : 120 lectures (3 relectures), 3.4 Mo lus, pic 4.6 Mo | 64 cases : 120 lectures (0 relectures), 3.4 Mo lus, pic 7.7 Mo | 128 cases : 120 lectures (0 relectures), 3.4 Mo lus, pic 13.5 Mo | 64 cases, plafond 8 Mo : 120 lectures (0 relectures), 3.4 Mo lus, pic 7.7 Mo | sans plafond : 120 lectures (0 relectures), 3.4 Mo lus, pic 13.5 Mo
+lieux 150 km — 16 cases : 3503 lectures (3370 relectures), 97.1 Mo lus, pic 2.8 Mo | 32 cases : 563 lectures (469 relectures), 16.4 Mo lus, pic 4.6 Mo | 64 cases : 149 lectures (0 relectures), 4.0 Mo lus, pic 7.7 Mo | 128 cases : 149 lectures (0 relectures), 4.0 Mo lus, pic 14.3 Mo | 64 cases, plafond 8 Mo : 149 lectures (0 relectures), 4.0 Mo lus, pic 7.7 Mo | sans plafond : 149 lectures (0 relectures), 4.0 Mo lus, pic 15.9 Mo
+
+== C. Catégories, jusqu'à 400 fiches, 6 lieux : maximum par catégorie et rayon ==
+restaurant (courant) 10 km — fiches 41 à 400 ; appels maximum 1 ; Worker : 5 lectures (pire appel 5), 251 ko ; téléphone 32 cases : 5 lectures (0 relectures), 251 ko, 15 ms ; liste complète : 12139 fiches, 63 lectures, 1871 ko
+restaurant (courant) 50 km — fiches 284 à 492 ; appels maximum 2 ; Worker : 18 lectures (pire appel 10), 544 ko ; téléphone 32 cases : 10 lectures (0 relectures), 311 ko, 14 ms ; liste complète : 17133 fiches, 98 lectures, 2921 ko
+restaurant (courant) 100 km — fiches 400 à 791 ; appels maximum 2 ; Worker : 20 lectures (pire appel 12), 544 ko ; téléphone 32 cases : 12 lectures (0 relectures), 311 ko, 13 ms ; liste complète : 18507 fiches, 120 lectures, 3446 ko
+restaurant (courant) 150 km — fiches 400 à 791 ; appels maximum 2 ; Worker : 20 lectures (pire appel 12), 544 ko ; téléphone 32 cases : 12 lectures (0 relectures), 311 ko, 13 ms ; liste complète : 21377 fiches, 149 lectures, 4071 ko
+musée 10 km — fiches 3 à 184 ; appels maximum 8 ; Worker : 173 lectures (pire appel 31), 5388 ko ; téléphone 32 cases : 63 lectures (0 relectures), 1871 ko, 95 ms ; liste complète : 184 fiches, 63 lectures, 1871 ko
+musée 50 km — fiches 37 à 423 ; appels maximum 11 ; Worker : 251 lectures (pire appel 31), 7999 ko ; téléphone 32 cases : 98 lectures (0 relectures), 2921 ko, 150 ms ; liste complète : 423 fiches, 98 lectures, 2921 ko
+musée 100 km — fiches 186 à 470 ; appels maximum 12 ; Worker : 272 lectures (pire appel 33), 8546 ko ; téléphone 32 cases : 107 lectures (1 relectures), 3140 ko, 171 ms ; liste complète : 855 fiches, 120 lectures, 3446 ko
+musée 150 km — fiches 404 à 470 ; appels maximum 12 ; Worker : 272 lectures (pire appel 36), 8546 ko ; téléphone 32 cases : 107 lectures (1 relectures), 3140 ko, 159 ms ; liste complète : 1206 fiches, 149 lectures, 4071 ko
+cinéma 10 km — fiches 0 à 1 ; appels maximum 8 ; Worker : 173 lectures (pire appel 31), 5388 ko ; téléphone 32 cases : 63 lectures (0 relectures), 1871 ko, 100 ms ; liste complète : 1 fiches, 63 lectures, 1871 ko
+cinéma 50 km — fiches 0 à 1 ; appels maximum 11 ; Worker : 251 lectures (pire appel 31), 7999 ko ; téléphone 32 cases : 98 lectures (0 relectures), 2921 ko, 148 ms ; liste complète : 1 fiches, 98 lectures, 2921 ko
+cinéma 100 km — fiches 0 à 1 ; appels maximum 14 ; Worker : 347 lectures (pire appel 37), 9983 ko ; téléphone 32 cases : 127 lectures (13 relectures), 3446 ko, 195 ms ; liste complète : 1 fiches, 120 lectures, 3446 ko
+cinéma 150 km — fiches 0 à 1 ; appels maximum 17 ; Worker : 429 lectures (pire appel 42), 12335 ko ; téléphone 32 cases : 198 lectures (82 relectures), 5381 ko, 243 ms ; liste complète : 1 fiches, 149 lectures, 4071 ko
+point de vue 10 km — fiches 2 à 34 ; appels maximum 8 ; Worker : 173 lectures (pire appel 31), 5388 ko ; téléphone 32 cases : 63 lectures (0 relectures), 1871 ko, 100 ms ; liste complète : 34 fiches, 63 lectures, 1871 ko
+point de vue 50 km — fiches 15 à 407 ; appels maximum 11 ; Worker : 251 lectures (pire appel 31), 7999 ko ; téléphone 32 cases : 98 lectures (0 relectures), 2921 ko, 148 ms ; liste complète : 407 fiches, 98 lectures, 2921 ko
+point de vue 100 km — fiches 80 à 460 ; appels maximum 14 ; Worker : 347 lectures (pire appel 37), 9983 ko ; téléphone 32 cases : 127 lectures (13 relectures), 3446 ko, 179 ms ; liste complète : 770 fiches, 120 lectures, 3446 ko
+point de vue 150 km — fiches 169 à 471 ; appels maximum 17 ; Worker : 429 lectures (pire appel 42), 12335 ko ; téléphone 32 cases : 171 lectures (77 relectures), 4976 ko, 246 ms ; liste complète : 1246 fiches, 149 lectures, 4071 ko
+zoo (rare) 10 km — fiches 0 à 0 ; appels maximum 8 ; Worker : 173 lectures (pire appel 31), 5388 ko ; téléphone 32 cases : 63 lectures (0 relectures), 1871 ko, 97 ms ; liste complète : 0 fiches, 63 lectures, 1871 ko
+zoo (rare) 50 km — fiches 0 à 0 ; appels maximum 11 ; Worker : 251 lectures (pire appel 31), 7999 ko ; téléphone 32 cases : 98 lectures (0 relectures), 2921 ko, 147 ms ; liste complète : 0 fiches, 98 lectures, 2921 ko
+zoo (rare) 100 km — fiches 0 à 3 ; appels maximum 14 ; Worker : 347 lectures (pire appel 37), 9983 ko ; téléphone 32 cases : 127 lectures (13 relectures), 3446 ko, 175 ms ; liste complète : 3 fiches, 120 lectures, 3446 ko
+zoo (rare) 150 km — fiches 1 à 5 ; appels maximum 17 ; Worker : 429 lectures (pire appel 42), 12335 ko ; téléphone 32 cases : 198 lectures (82 relectures), 5381 ko, 248 ms ; liste complète : 5 fiches, 149 lectures, 4071 ko
+théâtre 10 km — fiches 0 à 383 ; appels maximum 8 ; Worker : 173 lectures (pire appel 31), 5388 ko ; téléphone 32 cases : 63 lectures (0 relectures), 1871 ko, 99 ms ; liste complète : 383 fiches, 63 lectures, 1871 ko
+théâtre 50 km — fiches 9 à 423 ; appels maximum 8 ; Worker : 181 lectures (pire appel 31), 5643 ko ; téléphone 32 cases : 71 lectures (0 relectures), 2125 ko, 107 ms ; liste complète : 632 fiches, 98 lectures, 2921 ko
+théâtre 100 km — fiches 41 à 423 ; appels maximum 12 ; Worker : 310 lectures (pire appel 37), 9015 ko ; téléphone 32 cases : 107 lectures (1 relectures), 2923 ko, 149 ms ; liste complète : 689 fiches, 120 lectures, 3446 ko
+théâtre 150 km — fiches 152 à 423 ; appels maximum 12 ; Worker : 330 lectures (pire appel 42), 9969 ko ; téléphone 32 cases : 171 lectures (77 relectures), 4976 ko, 235 ms ; liste complète : 811 fiches, 149 lectures, 4071 ko
+
+== Poids de la base ==
+base « heb » : 376 fichiers, 12.1 Mo bruts, 3.4 Mo compressés, plus gros fichier compressé 60 ko ; index 61 ko bruts, 21 ko compressés
+base « lieux » : 870 fichiers, 84.6 Mo bruts, 21.7 Mo compressés, plus gros fichier compressé 73 ko ; index 145 ko bruts, 49 ko compressés
+couverture : 3 contour(s), 2006 points, 33 ko bruts, 12 ko compressés, pays BE, CH, FR
+
+D | lieu | rayon | hébergement : état, couverture, fiches en première page | Explore : état, couverture, fiches en première page
+D | Kehl (Allemagne, face à Strasbourg) | 1 km | ok, hors, 6 | ok, hors, 123
+D | Kehl (Allemagne, face à Strasbourg) | 10 km | ok, hors, 161 | ok, hors, 400
+D | Kehl (Allemagne, face à Strasbourg) | 50 km | ok, hors, 400 | ok, hors, 400
+D | Francfort (Allemagne) | 1 km | non_couvert, hors, 0 | non_couvert, hors, 0
+D | Francfort (Allemagne) | 10 km | non_couvert, hors, 0 | non_couvert, hors, 0
+D | Francfort (Allemagne) | 50 km | non_couvert, hors, 0 | non_couvert, hors, 0
+D | Vintimille (Italie) | 1 km | non_couvert, hors, 0 | non_couvert, hors, 0
+D | Vintimille (Italie) | 10 km | ok, hors, 31 | ok, hors, 202
+D | Vintimille (Italie) | 50 km | ok, hors, 400 | ok, hors, 400
+D | Manche, au large | 1 km | non_couvert, hors, 0 | non_couvert, hors, 0
+D | Manche, au large | 10 km | non_couvert, hors, 0 | non_couvert, hors, 0
+D | Manche, au large | 50 km | non_couvert, hors, 0 | non_couvert, hors, 0
+D | Douvres (Royaume-Uni) | 1 km | non_couvert, hors, 0 | non_couvert, hors, 0
+D | Douvres (Royaume-Uni) | 10 km | non_couvert, hors, 0 | non_couvert, hors, 0
+D | Douvres (Royaume-Uni) | 50 km | ok, hors, 152 | ok, hors, 400
+D | Saint-Valery-sur-Somme | 1 km | ok, entiere, 16 | ok, entiere, 58
+D | Saint-Valery-sur-Somme | 10 km | ok, entiere, 89 | ok, entiere, 236
+D | Saint-Valery-sur-Somme | 50 km | ok, partielle, 400 | ok, partielle, 400
+D | Guéret (Creuse) | 1 km | ok, entiere, 1 | ok, entiere, 58
+D | Guéret (Creuse) | 10 km | ok, entiere, 12 | ok, entiere, 135
+D | Guéret (Creuse) | 50 km | ok, entiere, 300 | ok, entiere, 400
+D | Lille | 1 km | ok, entiere, 21 | ok, entiere, 400
+D | Lille | 10 km | ok, entiere, 139 | ok, entiere, 400
+D | Lille | 50 km | ok, entiere, 400 | ok, entiere, 400
+D | Genève | 1 km | ok, entiere, 68 | ok, entiere, 400
+D | Genève | 10 km | ok, entiere, 208 | ok, entiere, 400
+D | Genève | 50 km | ok, entiere, 400 | ok, entiere, 400
+D | Bâle | 1 km | ok, entiere, 36 | ok, entiere, 400
+D | Bâle | 10 km | ok, partielle, 129 | ok, partielle, 400
+D | Bâle | 50 km | ok, partielle, 400 | ok, partielle, 400
+
+A | jeu | lieu | rayon | couverture | PREMIÈRE PAGE (un appel) : fiches, fichiers, ko compressés, ms | LISTE COMPLÈTE : fiches, appels | Worker sans mémoire : lectures (pire appel), ko compressés, ms | téléphone, mémoire sans plafond : lectures, ko compressés, ms
+A | heb | Saint-Valery-sur-Somme | 1 km | entiere | ok 16 fiches, 1 fichiers, 15 ko, 12.0 ms | 16 fiches, 1 appels | 1 lectures (1), 15 ko, 3 ms | 1 lectures, 15 ko, 3 ms
+A | heb | Saint-Valery-sur-Somme | 5 km | entiere | ok 42 fiches, 1 fichiers, 15 ko, 2.0 ms | 42 fiches, 1 appels | 1 lectures (1), 15 ko, 1 ms | 1 lectures, 15 ko, 1 ms
+A | heb | Saint-Valery-sur-Somme | 10 km | entiere | ok 89 fiches, 2 fichiers, 19 ko, 1.4 ms | 89 fiches, 1 appels | 2 lectures (2), 19 ko, 1 ms | 2 lectures, 19 ko, 1 ms
+A | heb | Saint-Valery-sur-Somme | 25 km | entiere | ok 239 fiches, 4 fichiers, 27 ko, 2.6 ms | 239 fiches, 1 appels | 4 lectures (4), 27 ko, 1 ms | 4 lectures, 27 ko, 2 ms
+A | heb | Saint-Valery-sur-Somme | 50 km | partielle | ok 400 fiches, 7 fichiers, 48 ko, 4.7 ms | 487 fiches, 2 appels | 16 lectures (9), 110 ko, 7 ms | 9 lectures, 62 ko, 4 ms
+A | heb | Abbeville | 1 km | entiere | ok 3 fiches, 1 fichiers, 15 ko, 0.8 ms | 3 fiches, 1 appels | 1 lectures (1), 15 ko, 1 ms | 1 lectures, 15 ko, 1 ms
+A | heb | Abbeville | 5 km | entiere | ok 7 fiches, 1 fichiers, 15 ko, 0.6 ms | 7 fiches, 1 appels | 1 lectures (1), 15 ko, 1 ms | 1 lectures, 15 ko, 1 ms
+A | heb | Abbeville | 10 km | entiere | ok 17 fiches, 1 fichiers, 15 ko, 0.8 ms | 17 fiches, 1 appels | 1 lectures (1), 15 ko, 1 ms | 1 lectures, 15 ko, 1 ms
+A | heb | Abbeville | 25 km | entiere | ok 142 fiches, 5 fichiers, 30 ko, 1.4 ms | 142 fiches, 1 appels | 5 lectures (5), 30 ko, 2 ms | 5 lectures, 30 ko, 1 ms
+A | heb | Abbeville | 50 km | partielle | ok 400 fiches, 6 fichiers, 35 ko, 1.5 ms | 519 fiches, 2 appels | 16 lectures (10), 101 ko, 5 ms | 10 lectures, 66 ko, 3 ms
+A | heb | Amiens | 1 km | entiere | ok 18 fiches, 1 fichiers, 4 ko, 0.4 ms | 18 fiches, 1 appels | 1 lectures (1), 4 ko, 0 ms | 1 lectures, 4 ko, 1 ms
+A | heb | Amiens | 5 km | entiere | ok 32 fiches, 1 fichiers, 4 ko, 0.6 ms | 32 fiches, 1 appels | 1 lectures (1), 4 ko, 1 ms | 1 lectures, 4 ko, 1 ms
+A | heb | Amiens | 10 km | entiere | ok 43 fiches, 1 fichiers, 4 ko, 0.6 ms | 43 fiches, 1 appels | 1 lectures (1), 4 ko, 1 ms | 1 lectures, 4 ko, 1 ms
+A | heb | Amiens | 25 km | entiere | ok 75 fiches, 6 fichiers, 36 ko, 1.9 ms | 75 fiches, 1 appels | 6 lectures (6), 36 ko, 2 ms | 6 lectures, 36 ko, 2 ms
+A | heb | Amiens | 50 km | entiere | ok 212 fiches, 8 fichiers, 53 ko, 5.6 ms | 222 fiches, 2 appels | 17 lectures (9), 111 ko, 4 ms | 9 lectures, 57 ko, 3 ms
+A | heb | Paris (Châtelet) | 1 km | entiere | ok 144 fiches, 1 fichiers, 60 ko, 9.2 ms | 144 fiches, 1 appels | 1 lectures (1), 60 ko, 3 ms | 1 lectures, 60 ko, 3 ms
+A | heb | Paris (Châtelet) | 5 km | entiere | ok 400 fiches, 1 fichiers, 60 ko, 4.4 ms | 1828 fiches, 5 appels | 16 lectures (4), 478 ko, 29 ms | 4 lectures, 106 ko, 10 ms
+A | heb | Paris (Châtelet) | 10 km | entiere | ok 400 fiches, 1 fichiers, 60 ko, 3.1 ms | 2284 fiches, 6 appels | 21 lectures (5), 598 ko, 33 ms | 5 lectures, 120 ko, 11 ms
+A | heb | Paris (Châtelet) | 25 km | entiere | ok 400 fiches, 1 fichiers, 60 ko, 3.6 ms | 2793 fiches, 7 appels | 33 lectures (10), 799 ko, 58 ms | 10 lectures, 171 ko, 12 ms
+A | heb | Paris (Châtelet) | 50 km | entiere | ok 400 fiches, 1 fichiers, 60 ko, 2.7 ms | 3936 fiches, 10 appels | 61 lectures (12), 1025 ko, 50 ms | 17 lectures, 201 ko, 16 ms
+A | heb | Lyon | 1 km | entiere | ok 42 fiches, 1 fichiers, 22 ko, 3.1 ms | 42 fiches, 1 appels | 1 lectures (1), 22 ko, 1 ms | 1 lectures, 22 ko, 1 ms
+A | heb | Lyon | 5 km | entiere | ok 195 fiches, 1 fichiers, 22 ko, 1.0 ms | 195 fiches, 1 appels | 1 lectures (1), 22 ko, 1 ms | 1 lectures, 22 ko, 1 ms
+A | heb | Lyon | 10 km | entiere | ok 260 fiches, 1 fichiers, 22 ko, 1.0 ms | 260 fiches, 1 appels | 1 lectures (1), 22 ko, 1 ms | 1 lectures, 22 ko, 1 ms
+A | heb | Lyon | 25 km | entiere | ok 400 fiches, 2 fichiers, 30 ko, 1.9 ms | 405 fiches, 2 appels | 4 lectures (2), 60 ko, 2 ms | 2 lectures, 30 ko, 2 ms
+A | heb | Lyon | 50 km | entiere | ok 400 fiches, 2 fichiers, 30 ko, 1.3 ms | 771 fiches, 2 appels | 11 lectures (9), 129 ko, 10 ms | 9 lectures, 99 ko, 6 ms
+A | heb | Marseille | 1 km | entiere | ok 59 fiches, 1 fichiers, 14 ko, 1.9 ms | 59 fiches, 1 appels | 1 lectures (1), 14 ko, 1 ms | 1 lectures, 14 ko, 1 ms
+A | heb | Marseille | 5 km | entiere | ok 145 fiches, 1 fichiers, 14 ko, 0.7 ms | 145 fiches, 1 appels | 1 lectures (1), 14 ko, 1 ms | 1 lectures, 14 ko, 1 ms
+A | heb | Marseille | 10 km | entiere | ok 176 fiches, 1 fichiers, 14 ko, 0.6 ms | 176 fiches, 1 appels | 1 lectures (1), 14 ko, 1 ms | 1 lectures, 14 ko, 1 ms
+A | heb | Marseille | 25 km | entiere | ok 340 fiches, 4 fichiers, 61 ko, 6.0 ms | 340 fiches, 1 appels | 4 lectures (4), 61 ko, 2 ms | 4 lectures, 61 ko, 2 ms
+A | heb | Marseille | 50 km | partielle | ok 400 fiches, 4 fichiers, 61 ko, 2.2 ms | 747 fiches, 2 appels | 10 lectures (6), 143 ko, 7 ms | 6 lectures, 83 ko, 6 ms
+A | heb | Chamonix | 1 km | entiere | ok 40 fiches, 1 fichiers, 33 ko, 4.6 ms | 40 fiches, 1 appels | 1 lectures (1), 33 ko, 1 ms | 1 lectures, 33 ko, 1 ms
+A | heb | Chamonix | 5 km | entiere | ok 79 fiches, 1 fichiers, 33 ko, 1.3 ms | 79 fiches, 1 appels | 1 lectures (1), 33 ko, 1 ms | 1 lectures, 33 ko, 1 ms
+A | heb | Chamonix | 10 km | partielle | ok 141 fiches, 2 fichiers, 75 ko, 6.7 ms | 141 fiches, 1 appels | 2 lectures (2), 75 ko, 3 ms | 2 lectures, 75 ko, 3 ms
+A | heb | Chamonix | 25 km | partielle | ok 400 fiches, 4 fichiers, 105 ko, 6.6 ms | 454 fiches, 2 appels | 8 lectures (4), 210 ko, 7 ms | 4 lectures, 105 ko, 4 ms
+A | heb | Chamonix | 50 km | partielle | ok 400 fiches, 4 fichiers, 105 ko, 7.7 ms | 2053 fiches, 6 appels | 41 lectures (10), 981 ko, 48 ms | 10 lectures, 222 ko, 12 ms
+A | heb | Guéret (Creuse) | 1 km | entiere | ok 1 fiches, 1 fichiers, 6 ko, 0.9 ms | 1 fiches, 1 appels | 1 lectures (1), 6 ko, 0 ms | 1 lectures, 6 ko, 0 ms
+A | heb | Guéret (Creuse) | 5 km | entiere | ok 7 fiches, 1 fichiers, 6 ko, 0.4 ms | 7 fiches, 1 appels | 1 lectures (1), 6 ko, 0 ms | 1 lectures, 6 ko, 0 ms
+A | heb | Guéret (Creuse) | 10 km | entiere | ok 12 fiches, 2 fichiers, 10 ko, 0.8 ms | 12 fiches, 1 appels | 2 lectures (2), 10 ko, 0 ms | 2 lectures, 10 ko, 0 ms
+A | heb | Guéret (Creuse) | 25 km | entiere | ok 59 fiches, 4 fichiers, 22 ko, 1.6 ms | 59 fiches, 1 appels | 4 lectures (4), 22 ko, 1 ms | 4 lectures, 22 ko, 3 ms
+A | heb | Guéret (Creuse) | 50 km | entiere | ok 300 fiches, 8 fichiers, 48 ko, 3.6 ms | 378 fiches, 2 appels | 18 lectures (10), 106 ko, 4 ms | 10 lectures, 58 ko, 2 ms
+A | heb | Biarritz | 1 km | entiere | ok 45 fiches, 1 fichiers, 17 ko, 2.1 ms | 45 fiches, 1 appels | 1 lectures (1), 17 ko, 1 ms | 1 lectures, 17 ko, 1 ms
+A | heb | Biarritz | 5 km | entiere | ok 87 fiches, 3 fichiers, 31 ko, 2.4 ms | 87 fiches, 1 appels | 3 lectures (3), 31 ko, 1 ms | 3 lectures, 31 ko, 1 ms
+A | heb | Biarritz | 10 km | entiere | ok 175 fiches, 4 fichiers, 51 ko, 3.5 ms | 175 fiches, 1 appels | 4 lectures (4), 51 ko, 2 ms | 4 lectures, 51 ko, 2 ms
+A | heb | Biarritz | 25 km | partielle | ok 400 fiches, 4 fichiers, 51 ko, 1.8 ms | 535 fiches, 2 appels | 8 lectures (4), 101 ko, 6 ms | 4 lectures, 51 ko, 2 ms
+A | heb | Biarritz | 50 km | partielle | ok 400 fiches, 4 fichiers, 51 ko, 1.9 ms | 853 fiches, 3 appels | 16 lectures (6), 191 ko, 8 ms | 6 lectures, 70 ko, 3 ms
+A | heb | Lille | 1 km | entiere | ok 21 fiches, 1 fichiers, 17 ko, 2.3 ms | 21 fiches, 1 appels | 1 lectures (1), 17 ko, 1 ms | 1 lectures, 17 ko, 1 ms
+A | heb | Lille | 5 km | entiere | ok 92 fiches, 2 fichiers, 29 ko, 2.0 ms | 92 fiches, 1 appels | 2 lectures (2), 29 ko, 1 ms | 2 lectures, 29 ko, 1 ms
+A | heb | Lille | 10 km | entiere | ok 139 fiches, 2 fichiers, 29 ko, 3.1 ms | 139 fiches, 1 appels | 2 lectures (2), 29 ko, 1 ms | 2 lectures, 29 ko, 1 ms
+A | heb | Lille | 25 km | entiere | ok 292 fiches, 4 fichiers, 40 ko, 1.8 ms | 292 fiches, 1 appels | 4 lectures (4), 40 ko, 1 ms | 4 lectures, 40 ko, 1 ms
+A | heb | Lille | 50 km | entiere | ok 400 fiches, 4 fichiers, 40 ko, 1.4 ms | 843 fiches, 3 appels | 24 lectures (10), 252 ko, 12 ms | 10 lectures, 106 ko, 4 ms
+A | heb | Bruxelles | 1 km | entiere | ok 95 fiches, 1 fichiers, 25 ko, 5.8 ms | 95 fiches, 1 appels | 1 lectures (1), 25 ko, 1 ms | 1 lectures, 25 ko, 1 ms
+A | heb | Bruxelles | 5 km | entiere | ok 279 fiches, 1 fichiers, 25 ko, 1.1 ms | 279 fiches, 1 appels | 1 lectures (1), 25 ko, 1 ms | 1 lectures, 25 ko, 1 ms
+A | heb | Bruxelles | 10 km | entiere | ok 338 fiches, 1 fichiers, 25 ko, 1.1 ms | 338 fiches, 1 appels | 1 lectures (1), 25 ko, 1 ms | 1 lectures, 25 ko, 1 ms
+A | heb | Bruxelles | 25 km | entiere | ok 400 fiches, 2 fichiers, 37 ko, 2.5 ms | 548 fiches, 2 appels | 7 lectures (5), 111 ko, 6 ms | 5 lectures, 74 ko, 3 ms
+A | heb | Bruxelles | 50 km | partielle | ok 400 fiches, 2 fichiers, 37 ko, 1.5 ms | 1286 fiches, 4 appels | 29 lectures (11), 366 ko, 19 ms | 11 lectures, 136 ko, 6 ms
+A | heb | Bruges | 1 km | entiere | ok 103 fiches, 1 fichiers, 21 ko, 1.0 ms | 103 fiches, 1 appels | 1 lectures (1), 21 ko, 1 ms | 1 lectures, 21 ko, 1 ms
+A | heb | Bruges | 5 km | entiere | ok 150 fiches, 1 fichiers, 21 ko, 0.9 ms | 150 fiches, 1 appels | 1 lectures (1), 21 ko, 1 ms | 1 lectures, 21 ko, 1 ms
+A | heb | Bruges | 10 km | entiere | ok 207 fiches, 1 fichiers, 21 ko, 0.9 ms | 207 fiches, 1 appels | 1 lectures (1), 21 ko, 1 ms | 1 lectures, 21 ko, 1 ms
+A | heb | Bruges | 25 km | partielle | ok 400 fiches, 2 fichiers, 34 ko, 1.5 ms | 539 fiches, 2 appels | 6 lectures (4), 93 ko, 3 ms | 4 lectures, 60 ko, 5 ms
+A | heb | Bruges | 50 km | partielle | ok 400 fiches, 2 fichiers, 34 ko, 1.5 ms | 1098 fiches, 3 appels | 13 lectures (6), 183 ko, 6 ms | 6 lectures, 85 ko, 4 ms
+A | heb | Bastogne | 1 km | entiere | ok 4 fiches, 2 fichiers, 27 ko, 3.4 ms | 4 fiches, 1 appels | 2 lectures (2), 27 ko, 1 ms | 2 lectures, 27 ko, 1 ms
+A | heb | Bastogne | 5 km | entiere | ok 8 fiches, 2 fichiers, 27 ko, 1.0 ms | 8 fiches, 1 appels | 2 lectures (2), 27 ko, 1 ms | 2 lectures, 27 ko, 1 ms
+A | heb | Bastogne | 10 km | partielle | ok 28 fiches, 2 fichiers, 27 ko, 1.0 ms | 28 fiches, 1 appels | 2 lectures (2), 27 ko, 1 ms | 2 lectures, 27 ko, 1 ms
+A | heb | Bastogne | 25 km | partielle | ok 222 fiches, 6 fichiers, 64 ko, 8.1 ms | 222 fiches, 1 appels | 6 lectures (6), 64 ko, 2 ms | 6 lectures, 64 ko, 2 ms
+A | heb | Bastogne | 50 km | partielle | ok 400 fiches, 6 fichiers, 64 ko, 2.2 ms | 858 fiches, 3 appels | 18 lectures (6), 191 ko, 6 ms | 6 lectures, 64 ko, 3 ms
+A | heb | Genève | 1 km | entiere | ok 68 fiches, 1 fichiers, 26 ko, 1.0 ms | 68 fiches, 1 appels | 1 lectures (1), 26 ko, 1 ms | 1 lectures, 26 ko, 1 ms
+A | heb | Genève | 5 km | entiere | ok 145 fiches, 1 fichiers, 26 ko, 1.0 ms | 145 fiches, 1 appels | 1 lectures (1), 26 ko, 1 ms | 1 lectures, 26 ko, 1 ms
+A | heb | Genève | 10 km | entiere | ok 208 fiches, 1 fichiers, 26 ko, 3.8 ms | 208 fiches, 1 appels | 1 lectures (1), 26 ko, 1 ms | 1 lectures, 26 ko, 1 ms
+A | heb | Genève | 25 km | entiere | ok 400 fiches, 3 fichiers, 61 ko, 3.0 ms | 408 fiches, 2 appels | 6 lectures (3), 122 ko, 4 ms | 3 lectures, 61 ko, 2 ms
+A | heb | Genève | 50 km | entiere | ok 400 fiches, 3 fichiers, 61 ko, 2.3 ms | 1717 fiches, 5 appels | 38 lectures (9), 817 ko, 34 ms | 10 lectures, 204 ko, 9 ms
+A | heb | Bâle | 1 km | entiere | ok 36 fiches, 1 fichiers, 11 ko, 1.6 ms | 36 fiches, 1 appels | 1 lectures (1), 11 ko, 1 ms | 1 lectures, 11 ko, 1 ms
+A | heb | Bâle | 5 km | partielle | ok 91 fiches, 1 fichiers, 11 ko, 0.5 ms | 91 fiches, 1 appels | 1 lectures (1), 11 ko, 1 ms | 1 lectures, 11 ko, 2 ms
+A | heb | Bâle | 10 km | partielle | ok 129 fiches, 4 fichiers, 50 ko, 4.8 ms | 129 fiches, 1 appels | 4 lectures (4), 50 ko, 2 ms | 4 lectures, 50 ko, 1 ms
+A | heb | Bâle | 25 km | partielle | ok 248 fiches, 4 fichiers, 50 ko, 1.5 ms | 248 fiches, 1 appels | 4 lectures (4), 50 ko, 2 ms | 4 lectures, 50 ko, 2 ms
+A | heb | Bâle | 50 km | partielle | ok 400 fiches, 6 fichiers, 76 ko, 4.9 ms | 743 fiches, 2 appels | 16 lectures (10), 225 ko, 13 ms | 10 lectures, 148 ko, 8 ms
+A | heb | Zermatt | 1 km | entiere | ok 269 fiches, 1 fichiers, 34 ko, 1.5 ms | 269 fiches, 1 appels | 1 lectures (1), 34 ko, 1 ms | 1 lectures, 34 ko, 1 ms
+A | heb | Zermatt | 5 km | entiere | ok 297 fiches, 2 fichiers, 35 ko, 1.5 ms | 297 fiches, 1 appels | 2 lectures (2), 35 ko, 1 ms | 2 lectures, 35 ko, 2 ms
+A | heb | Zermatt | 10 km | partielle | ok 323 fiches, 2 fichiers, 35 ko, 1.6 ms | 323 fiches, 1 appels | 2 lectures (2), 35 ko, 2 ms | 2 lectures, 35 ko, 2 ms
+A | heb | Zermatt | 25 km | partielle | ok 400 fiches, 2 fichiers, 35 ko, 1.6 ms | 558 fiches, 2 appels | 7 lectures (5), 110 ko, 5 ms | 5 lectures, 74 ko, 3 ms
+A | heb | Zermatt | 50 km | partielle | ok 400 fiches, 2 fichiers, 35 ko, 1.7 ms | 1270 fiches, 4 appels | 17 lectures (5), 258 ko, 13 ms | 5 lectures, 74 ko, 4 ms
+A | heb | Zurich | 1 km | entiere | ok 64 fiches, 1 fichiers, 29 ko, 4.0 ms | 64 fiches, 1 appels | 1 lectures (1), 29 ko, 1 ms | 1 lectures, 29 ko, 1 ms
+A | heb | Zurich | 5 km | entiere | ok 181 fiches, 2 fichiers, 50 ko, 1.7 ms | 181 fiches, 1 appels | 2 lectures (2), 50 ko, 2 ms | 2 lectures, 50 ko, 2 ms
+A | heb | Zurich | 10 km | entiere | ok 259 fiches, 2 fichiers, 50 ko, 1.8 ms | 259 fiches, 1 appels | 2 lectures (2), 50 ko, 5 ms | 2 lectures, 50 ko, 2 ms
+A | heb | Zurich | 25 km | partielle | ok 400 fiches, 4 fichiers, 66 ko, 3.1 ms | 489 fiches, 2 appels | 8 lectures (4), 132 ko, 5 ms | 4 lectures, 66 ko, 3 ms
+A | heb | Zurich | 50 km | partielle | ok 400 fiches, 4 fichiers, 66 ko, 2.5 ms | 1386 fiches, 4 appels | 29 lectures (10), 470 ko, 27 ms | 10 lectures, 157 ko, 10 ms
+A | lieux | Saint-Valery-sur-Somme | 1 km | entiere | ok 58 fiches, 1 fichiers, 41 ko, 7.0 ms | 58 fiches, 1 appels | 1 lectures (1), 41 ko, 2 ms | 1 lectures, 41 ko, 2 ms
+A | lieux | Saint-Valery-sur-Somme | 5 km | entiere | ok 144 fiches, 1 fichiers, 41 ko, 1.9 ms | 144 fiches, 1 appels | 1 lectures (1), 41 ko, 2 ms | 1 lectures, 41 ko, 2 ms
+A | lieux | Saint-Valery-sur-Somme | 10 km | entiere | ok 236 fiches, 2 fichiers, 52 ko, 3.3 ms | 236 fiches, 1 appels | 2 lectures (2), 52 ko, 2 ms | 2 lectures, 52 ko, 2 ms
+A | lieux | Saint-Valery-sur-Somme | 25 km | entiere | ok 400 fiches, 2 fichiers, 52 ko, 2.6 ms | 1003 fiches, 3 appels | 10 lectures (4), 252 ko, 17 ms | 4 lectures, 100 ko, 6 ms
+A | lieux | Saint-Valery-sur-Somme | 50 km | partielle | ok 400 fiches, 2 fichiers, 52 ko, 2.7 ms | 2239 fiches, 6 appels | 37 lectures (9), 1052 ko, 62 ms | 10 lectures, 311 ko, 19 ms
+A | lieux | Abbeville | 1 km | entiere | ok 88 fiches, 1 fichiers, 41 ko, 2.0 ms | 88 fiches, 1 appels | 1 lectures (1), 41 ko, 2 ms | 1 lectures, 41 ko, 2 ms
+A | lieux | Abbeville | 5 km | entiere | ok 132 fiches, 1 fichiers, 41 ko, 1.9 ms | 132 fiches, 1 appels | 1 lectures (1), 41 ko, 2 ms | 1 lectures, 41 ko, 2 ms
+A | lieux | Abbeville | 10 km | entiere | ok 198 fiches, 1 fichiers, 41 ko, 1.9 ms | 198 fiches, 1 appels | 1 lectures (1), 41 ko, 2 ms | 1 lectures, 41 ko, 2 ms
+A | lieux | Abbeville | 25 km | entiere | ok 400 fiches, 4 fichiers, 128 ko, 8.1 ms | 750 fiches, 2 appels | 9 lectures (5), 267 ko, 11 ms | 5 lectures, 139 ko, 6 ms
+A | lieux | Abbeville | 50 km | partielle | ok 400 fiches, 4 fichiers, 128 ko, 9.2 ms | 2994 fiches, 8 appels | 54 lectures (12), 1574 ko, 69 ms | 12 lectures, 336 ko, 21 ms
+A | lieux | Amiens | 1 km | entiere | ok 400 fiches, 1 fichiers, 53 ko, 4.7 ms | 444 fiches, 2 appels | 2 lectures (1), 105 ko, 5 ms | 1 lectures, 53 ko, 3 ms
+A | lieux | Amiens | 5 km | entiere | ok 400 fiches, 1 fichiers, 53 ko, 2.5 ms | 769 fiches, 2 appels | 2 lectures (1), 105 ko, 5 ms | 1 lectures, 53 ko, 3 ms
+A | lieux | Amiens | 10 km | entiere | ok 400 fiches, 1 fichiers, 53 ko, 2.5 ms | 862 fiches, 3 appels | 3 lectures (1), 158 ko, 10 ms | 1 lectures, 53 ko, 4 ms
+A | lieux | Amiens | 25 km | entiere | ok 400 fiches, 1 fichiers, 53 ko, 2.5 ms | 1160 fiches, 3 appels | 8 lectures (6), 266 ko, 11 ms | 6 lectures, 161 ko, 8 ms
+A | lieux | Amiens | 50 km | entiere | ok 400 fiches, 1 fichiers, 53 ko, 2.6 ms | 2534 fiches, 7 appels | 45 lectures (12), 1259 ko, 67 ms | 12 lectures, 345 ko, 21 ms
+A | lieux | Paris (Châtelet) | 1 km | entiere | ok 400 fiches, 5 fichiers, 251 ko, 35.9 ms | 2983 fiches, 8 appels | 45 lectures (8), 2247 ko, 105 ms | 8 lectures, 381 ko, 28 ms
+A | lieux | Paris (Châtelet) | 5 km | entiere | ok 400 fiches, 5 fichiers, 251 ko, 11.8 ms | 25792 fiches, 65 appels | 960 lectures (25), 32732 ko, 1515 ms | 43 lectures, 1347 ko, 340 ms
+A | lieux | Paris (Châtelet) | 10 km | entiere | ok 400 fiches, 5 fichiers, 251 ko, 14.6 ms | 36810 fiches, 93 appels | 1463 lectures (25), 46573 ko, 2031 ms | 63 lectures, 1871 ko, 483 ms
+A | lieux | Paris (Châtelet) | 25 km | entiere | ok 400 fiches, 5 fichiers, 251 ko, 13.7 ms | 50304 fiches, 126 appels | 2001 lectures (25), 64810 ko, 2782 ms | 82 lectures, 2543 ko, 662 ms
+A | lieux | Paris (Châtelet) | 50 km | entiere | ok 400 fiches, 5 fichiers, 251 ko, 13.2 ms | 57459 fiches, 144 appels | 2253 lectures (25), 73649 ko, 3261 ms | 98 lectures, 2921 ko, 792 ms
+A | lieux | Lyon | 1 km | entiere | ok 400 fiches, 2 fichiers, 89 ko, 12.9 ms | 1550 fiches, 4 appels | 16 lectures (5), 578 ko, 35 ms | 5 lectures, 186 ko, 10 ms
+A | lieux | Lyon | 5 km | entiere | ok 400 fiches, 2 fichiers, 89 ko, 4.1 ms | 5866 fiches, 15 appels | 84 lectures (8), 2933 ko, 141 ms | 11 lectures, 370 ko, 36 ms
+A | lieux | Lyon | 10 km | entiere | ok 400 fiches, 2 fichiers, 89 ko, 4.1 ms | 7171 fiches, 18 appels | 110 lectures (9), 3654 ko, 157 ms | 15 lectures, 440 ko, 47 ms
+A | lieux | Lyon | 25 km | entiere | ok 400 fiches, 2 fichiers, 89 ko, 4.2 ms | 9137 fiches, 23 appels | 156 lectures (11), 4770 ko, 205 ms | 21 lectures, 529 ko, 60 ms
+A | lieux | Lyon | 50 km | entiere | ok 400 fiches, 2 fichiers, 89 ko, 4.1 ms | 13661 fiches, 35 appels | 281 lectures (12), 9414 ko, 411 ms | 30 lectures, 931 ko, 106 ms
+A | lieux | Marseille | 1 km | entiere | ok 400 fiches, 2 fichiers, 119 ko, 16.8 ms | 985 fiches, 3 appels | 6 lectures (2), 357 ko, 14 ms | 2 lectures, 119 ko, 10 ms
+A | lieux | Marseille | 5 km | entiere | ok 400 fiches, 2 fichiers, 119 ko, 5.6 ms | 3139 fiches, 8 appels | 27 lectures (6), 1018 ko, 49 ms | 6 lectures, 159 ko, 16 ms
+A | lieux | Marseille | 10 km | entiere | ok 400 fiches, 2 fichiers, 119 ko, 5.7 ms | 4163 fiches, 11 appels | 49 lectures (8), 1381 ko, 70 ms | 12 lectures, 240 ko, 24 ms
+A | lieux | Marseille | 25 km | entiere | ok 400 fiches, 2 fichiers, 119 ko, 6.5 ms | 6006 fiches, 16 appels | 87 lectures (10), 2282 ko, 133 ms | 17 lectures, 432 ko, 38 ms
+A | lieux | Marseille | 50 km | partielle | ok 400 fiches, 2 fichiers, 119 ko, 5.5 ms | 10435 fiches, 27 appels | 174 lectures (10), 5144 ko, 221 ms | 21 lectures, 533 ko, 59 ms
+A | lieux | Chamonix | 1 km | entiere | ok 166 fiches, 1 fichiers, 69 ko, 9.3 ms | 166 fiches, 1 appels | 1 lectures (1), 69 ko, 5 ms | 1 lectures, 69 ko, 3 ms
+A | lieux | Chamonix | 5 km | entiere | ok 232 fiches, 1 fichiers, 69 ko, 2.8 ms | 232 fiches, 1 appels | 1 lectures (1), 69 ko, 3 ms | 1 lectures, 69 ko, 3 ms
+A | lieux | Chamonix | 10 km | partielle | ok 340 fiches, 2 fichiers, 82 ko, 4.3 ms | 340 fiches, 1 appels | 2 lectures (2), 82 ko, 3 ms | 2 lectures, 82 ko, 3 ms
+A | lieux | Chamonix | 25 km | partielle | ok 400 fiches, 4 fichiers, 116 ko, 7.8 ms | 1186 fiches, 3 appels | 14 lectures (5), 405 ko, 21 ms | 5 lectures, 145 ko, 7 ms
+A | lieux | Chamonix | 50 km | partielle | ok 400 fiches, 4 fichiers, 116 ko, 5.1 ms | 4782 fiches, 12 appels | 112 lectures (17), 3144 ko, 160 ms | 20 lectures, 539 ko, 40 ms
+A | lieux | Guéret (Creuse) | 1 km | entiere | ok 58 fiches, 1 fichiers, 21 ko, 3.1 ms | 58 fiches, 1 appels | 1 lectures (1), 21 ko, 1 ms | 1 lectures, 21 ko, 1 ms
+A | lieux | Guéret (Creuse) | 5 km | entiere | ok 107 fiches, 1 fichiers, 21 ko, 1.2 ms | 107 fiches, 1 appels | 1 lectures (1), 21 ko, 1 ms | 1 lectures, 21 ko, 1 ms
+A | lieux | Guéret (Creuse) | 10 km | entiere | ok 135 fiches, 2 fichiers, 35 ko, 2.9 ms | 135 fiches, 1 appels | 2 lectures (2), 35 ko, 2 ms | 2 lectures, 35 ko, 2 ms
+A | lieux | Guéret (Creuse) | 25 km | entiere | ok 369 fiches, 4 fichiers, 68 ko, 5.5 ms | 369 fiches, 1 appels | 4 lectures (4), 68 ko, 3 ms | 4 lectures, 68 ko, 3 ms
+A | lieux | Guéret (Creuse) | 50 km | entiere | ok 400 fiches, 4 fichiers, 68 ko, 6.2 ms | 1769 fiches, 5 appels | 36 lectures (9), 902 ko, 53 ms | 10 lectures, 254 ko, 13 ms
+A | lieux | Biarritz | 1 km | entiere | ok 266 fiches, 1 fichiers, 72 ko, 9.9 ms | 266 fiches, 1 appels | 1 lectures (1), 72 ko, 3 ms | 1 lectures, 72 ko, 5 ms
+A | lieux | Biarritz | 5 km | entiere | ok 400 fiches, 2 fichiers, 77 ko, 3.8 ms | 669 fiches, 2 appels | 5 lectures (3), 221 ko, 15 ms | 3 lectures, 143 ko, 6 ms
+A | lieux | Biarritz | 10 km | entiere | ok 400 fiches, 2 fichiers, 77 ko, 3.3 ms | 1522 fiches, 4 appels | 14 lectures (4), 631 ko, 31 ms | 4 lectures, 185 ko, 10 ms
+A | lieux | Biarritz | 25 km | partielle | ok 400 fiches, 2 fichiers, 77 ko, 6.2 ms | 3201 fiches, 9 appels | 36 lectures (5), 1605 ko, 68 ms | 5 lectures, 210 ko, 18 ms
+A | lieux | Biarritz | 50 km | partielle | ok 400 fiches, 2 fichiers, 77 ko, 3.6 ms | 4609 fiches, 12 appels | 60 lectures (8), 2360 ko, 114 ms | 9 lectures, 299 ko, 30 ms
+A | lieux | Lille | 1 km | entiere | ok 400 fiches, 3 fichiers, 156 ko, 21.4 ms | 938 fiches, 3 appels | 9 lectures (3), 468 ko, 17 ms | 3 lectures, 156 ko, 8 ms
+A | lieux | Lille | 5 km | entiere | ok 400 fiches, 3 fichiers, 156 ko, 9.5 ms | 3000 fiches, 8 appels | 28 lectures (6), 1395 ko, 66 ms | 6 lectures, 264 ko, 21 ms
+A | lieux | Lille | 10 km | entiere | ok 400 fiches, 3 fichiers, 156 ko, 6.9 ms | 4090 fiches, 11 appels | 50 lectures (8), 2090 ko, 87 ms | 8 lectures, 271 ko, 25 ms
+A | lieux | Lille | 25 km | entiere | ok 400 fiches, 3 fichiers, 156 ko, 8.2 ms | 7782 fiches, 20 appels | 129 lectures (10), 5034 ko, 233 ms | 16 lectures, 590 ko, 57 ms
+A | lieux | Lille | 50 km | entiere | ok 400 fiches, 3 fichiers, 156 ko, 10.0 ms | 16215 fiches, 41 appels | 420 lectures (18), 15239 ko, 658 ms | 31 lectures, 1035 ko, 172 ms
+A | lieux | Bruxelles | 1 km | entiere | ok 400 fiches, 1 fichiers, 51 ko, 7.9 ms | 1584 fiches, 4 appels | 13 lectures (5), 526 ko, 33 ms | 5 lectures, 177 ko, 12 ms
+A | lieux | Bruxelles | 5 km | entiere | ok 400 fiches, 1 fichiers, 51 ko, 2.7 ms | 6539 fiches, 17 appels | 107 lectures (9), 3363 ko, 163 ms | 14 lectures, 373 ko, 42 ms
+A | lieux | Bruxelles | 10 km | entiere | ok 400 fiches, 1 fichiers, 51 ko, 2.7 ms | 8308 fiches, 21 appels | 142 lectures (10), 4170 ko, 182 ms | 17 lectures, 445 ko, 56 ms
+A | lieux | Bruxelles | 25 km | entiere | ok 400 fiches, 1 fichiers, 51 ko, 2.7 ms | 13586 fiches, 34 appels | 288 lectures (13), 9134 ko, 409 ms | 29 lectures, 866 ko, 102 ms
+A | lieux | Bruxelles | 50 km | partielle | ok 400 fiches, 1 fichiers, 51 ko, 2.7 ms | 29747 fiches, 75 appels | 1042 lectures (25), 35166 ko, 1504 ms | 61 lectures, 1747 ko, 332 ms
+A | lieux | Bruges | 1 km | entiere | ok 400 fiches, 1 fichiers, 73 ko, 3.2 ms | 652 fiches, 2 appels | 2 lectures (1), 146 ko, 12 ms | 1 lectures, 73 ko, 11 ms
+A | lieux | Bruges | 5 km | entiere | ok 400 fiches, 1 fichiers, 73 ko, 3.3 ms | 1049 fiches, 3 appels | 6 lectures (4), 285 ko, 15 ms | 4 lectures, 139 ko, 7 ms
+A | lieux | Bruges | 10 km | entiere | ok 400 fiches, 1 fichiers, 73 ko, 3.2 ms | 1373 fiches, 4 appels | 10 lectures (4), 424 ko, 19 ms | 4 lectures, 139 ko, 8 ms
+A | lieux | Bruges | 25 km | partielle | ok 400 fiches, 1 fichiers, 73 ko, 3.4 ms | 3685 fiches, 10 appels | 53 lectures (10), 1892 ko, 77 ms | 10 lectures, 343 ko, 25 ms
+A | lieux | Bruges | 50 km | partielle | ok 400 fiches, 1 fichiers, 73 ko, 3.5 ms | 11535 fiches, 29 appels | 290 lectures (16), 9140 ko, 372 ms | 24 lectures, 634 ko, 100 ms
+A | lieux | Bastogne | 1 km | entiere | ok 63 fiches, 2 fichiers, 89 ko, 11.5 ms | 63 fiches, 1 appels | 2 lectures (2), 89 ko, 3 ms | 2 lectures, 89 ko, 3 ms
+A | lieux | Bastogne | 5 km | entiere | ok 95 fiches, 2 fichiers, 89 ko, 4.7 ms | 95 fiches, 1 appels | 2 lectures (2), 89 ko, 3 ms | 2 lectures, 89 ko, 3 ms
+A | lieux | Bastogne | 10 km | partielle | ok 133 fiches, 2 fichiers, 89 ko, 3.4 ms | 133 fiches, 1 appels | 2 lectures (2), 89 ko, 3 ms | 2 lectures, 89 ko, 3 ms
+A | lieux | Bastogne | 25 km | partielle | ok 400 fiches, 6 fichiers, 187 ko, 15.4 ms | 454 fiches, 2 appels | 12 lectures (6), 374 ko, 16 ms | 6 lectures, 187 ko, 8 ms
+A | lieux | Bastogne | 50 km | partielle | ok 400 fiches, 6 fichiers, 187 ko, 7.5 ms | 2508 fiches, 7 appels | 42 lectures (6), 1310 ko, 55 ms | 6 lectures, 187 ko, 15 ms
+A | lieux | Genève | 1 km | entiere | ok 400 fiches, 4 fichiers, 77 ko, 13.3 ms | 1166 fiches, 3 appels | 13 lectures (5), 241 ko, 12 ms | 5 lectures, 87 ko, 6 ms
+A | lieux | Genève | 5 km | entiere | ok 400 fiches, 4 fichiers, 77 ko, 3.7 ms | 2602 fiches, 7 appels | 42 lectures (9), 699 ko, 38 ms | 11 lectures, 168 ko, 14 ms
+A | lieux | Genève | 10 km | entiere | ok 400 fiches, 4 fichiers, 77 ko, 3.6 ms | 3555 fiches, 9 appels | 58 lectures (9), 1023 ko, 47 ms | 16 lectures, 275 ko, 20 ms
+A | lieux | Genève | 25 km | entiere | ok 400 fiches, 4 fichiers, 77 ko, 3.6 ms | 4970 fiches, 13 appels | 87 lectures (9), 1804 ko, 78 ms | 19 lectures, 400 ko, 29 ms
+A | lieux | Genève | 50 km | entiere | ok 400 fiches, 4 fichiers, 77 ko, 3.7 ms | 10252 fiches, 26 appels | 235 lectures (15), 7317 ko, 300 ms | 31 lectures, 863 ko, 82 ms
+A | lieux | Bâle | 1 km | entiere | ok 400 fiches, 2 fichiers, 83 ko, 11.9 ms | 629 fiches, 2 appels | 4 lectures (2), 166 ko, 7 ms | 2 lectures, 83 ko, 4 ms
+A | lieux | Bâle | 5 km | partielle | ok 400 fiches, 2 fichiers, 83 ko, 6.8 ms | 1736 fiches, 5 appels | 18 lectures (5), 503 ko, 23 ms | 5 lectures, 119 ko, 11 ms
+A | lieux | Bâle | 10 km | partielle | ok 400 fiches, 2 fichiers, 83 ko, 3.7 ms | 2340 fiches, 6 appels | 29 lectures (9), 769 ko, 39 ms | 9 lectures, 203 ko, 12 ms
+A | lieux | Bâle | 25 km | partielle | ok 400 fiches, 2 fichiers, 83 ko, 3.7 ms | 3617 fiches, 10 appels | 57 lectures (9), 1460 ko, 68 ms | 13 lectures, 301 ko, 27 ms
+A | lieux | Bâle | 50 km | partielle | ok 400 fiches, 2 fichiers, 83 ko, 3.7 ms | 9208 fiches, 24 appels | 243 lectures (17), 7022 ko, 320 ms | 28 lectures, 840 ko, 77 ms
+A | lieux | Zermatt | 1 km | entiere | ok 126 fiches, 1 fichiers, 48 ko, 2.1 ms | 126 fiches, 1 appels | 1 lectures (1), 48 ko, 2 ms | 1 lectures, 48 ko, 2 ms
+A | lieux | Zermatt | 5 km | entiere | ok 175 fiches, 2 fichiers, 50 ko, 2.1 ms | 175 fiches, 1 appels | 2 lectures (2), 50 ko, 2 ms | 2 lectures, 50 ko, 2 ms
+A | lieux | Zermatt | 10 km | partielle | ok 202 fiches, 2 fichiers, 50 ko, 2.2 ms | 202 fiches, 1 appels | 2 lectures (2), 50 ko, 2 ms | 2 lectures, 50 ko, 5 ms
+A | lieux | Zermatt | 25 km | partielle | ok 400 fiches, 5 fichiers, 91 ko, 4.6 ms | 449 fiches, 2 appels | 10 lectures (5), 183 ko, 7 ms | 5 lectures, 91 ko, 4 ms
+A | lieux | Zermatt | 50 km | partielle | ok 400 fiches, 5 fichiers, 91 ko, 4.0 ms | 2290 fiches, 6 appels | 39 lectures (8), 731 ko, 32 ms | 8 lectures, 150 ko, 13 ms
+A | lieux | Zurich | 1 km | entiere | ok 400 fiches, 2 fichiers, 86 ko, 12.5 ms | 998 fiches, 3 appels | 10 lectures (4), 385 ko, 21 ms | 4 lectures, 150 ko, 10 ms
+A | lieux | Zurich | 5 km | entiere | ok 400 fiches, 2 fichiers, 86 ko, 3.9 ms | 3459 fiches, 9 appels | 58 lectures (12), 1583 ko, 75 ms | 12 lectures, 263 ko, 19 ms
+A | lieux | Zurich | 10 km | entiere | ok 400 fiches, 2 fichiers, 86 ko, 3.9 ms | 4794 fiches, 12 appels | 93 lectures (13), 2127 ko, 95 ms | 18 lectures, 353 ko, 28 ms
+A | lieux | Zurich | 25 km | partielle | ok 400 fiches, 2 fichiers, 86 ko, 3.8 ms | 9495 fiches, 24 appels | 226 lectures (14), 6305 ko, 279 ms | 29 lectures, 768 ko, 79 ms
+A | lieux | Zurich | 50 km | partielle | ok 400 fiches, 2 fichiers, 86 ko, 4.0 ms | 18362 fiches, 46 appels | 511 lectures (18), 17397 ko, 708 ms | 41 lectures, 1150 ko, 176 ms
+
+B | jeu | lieu | rayon | fiches | appels | par mémoire : lectures (dont relectures), Mo compressés lus, pic de mémoire en Mo (fichiers bruts), ms
+B | heb | Saint-Valery-sur-Somme | 10 km | 89 fiches | 1 appels | 16 cases : 2 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | 32 cases : 2 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | 64 cases : 2 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | 128 cases : 2 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | 64 cases, plafond 8 Mo : 2 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | sans plafond : 2 (0), 0.0 Mo, pic 0.1 Mo, 1 ms
+B | heb | Saint-Valery-sur-Somme | 50 km | 487 fiches | 2 appels | 16 cases : 9 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | 32 cases : 9 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | 64 cases : 9 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | 128 cases : 9 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | 64 cases, plafond 8 Mo : 9 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | sans plafond : 9 (0), 0.1 Mo, pic 0.2 Mo, 2 ms
+B | heb | Saint-Valery-sur-Somme | 100 km | 1389 fiches | 4 appels | 16 cases : 21 (0), 0.1 Mo, pic 0.4 Mo, 11 ms | 32 cases : 21 (0), 0.1 Mo, pic 0.4 Mo, 5 ms | 64 cases : 21 (0), 0.1 Mo, pic 0.4 Mo, 9 ms | 128 cases : 21 (0), 0.1 Mo, pic 0.4 Mo, 5 ms | 64 cases, plafond 8 Mo : 21 (0), 0.1 Mo, pic 0.4 Mo, 5 ms | sans plafond : 21 (0), 0.1 Mo, pic 0.4 Mo, 8 ms
+B | heb | Saint-Valery-sur-Somme | 150 km | 3447 fiches | 9 appels | 16 cases : 76 (39), 0.7 Mo, pic 0.7 Mo, 31 ms | 32 cases : 37 (0), 0.3 Mo, pic 1.1 Mo, 18 ms | 64 cases : 37 (0), 0.3 Mo, pic 1.2 Mo, 19 ms | 128 cases : 37 (0), 0.3 Mo, pic 1.2 Mo, 19 ms | 64 cases, plafond 8 Mo : 37 (0), 0.3 Mo, pic 1.2 Mo, 19 ms | sans plafond : 37 (0), 0.3 Mo, pic 1.2 Mo, 19 ms
+B | heb | Paris (Châtelet) | 10 km | 2284 fiches | 6 appels | 16 cases : 5 (0), 0.1 Mo, pic 0.5 Mo, 15 ms | 32 cases : 5 (0), 0.1 Mo, pic 0.5 Mo, 14 ms | 64 cases : 5 (0), 0.1 Mo, pic 0.5 Mo, 8 ms | 128 cases : 5 (0), 0.1 Mo, pic 0.5 Mo, 8 ms | 64 cases, plafond 8 Mo : 5 (0), 0.1 Mo, pic 0.5 Mo, 11 ms | sans plafond : 5 (0), 0.1 Mo, pic 0.5 Mo, 8 ms
+B | heb | Paris (Châtelet) | 50 km | 3936 fiches | 10 appels | 16 cases : 17 (0), 0.2 Mo, pic 0.8 Mo, 18 ms | 32 cases : 17 (0), 0.2 Mo, pic 0.8 Mo, 18 ms | 64 cases : 17 (0), 0.2 Mo, pic 0.8 Mo, 17 ms | 128 cases : 17 (0), 0.2 Mo, pic 0.8 Mo, 17 ms | 64 cases, plafond 8 Mo : 17 (0), 0.2 Mo, pic 0.8 Mo, 17 ms | sans plafond : 17 (0), 0.2 Mo, pic 0.8 Mo, 14 ms
+B | heb | Paris (Châtelet) | 100 km | 4687 fiches | 13 appels | 16 cases : 53 (19), 0.4 Mo, pic 0.8 Mo, 28 ms | 32 cases : 34 (0), 0.3 Mo, pic 1.0 Mo, 20 ms | 64 cases : 34 (0), 0.3 Mo, pic 1.0 Mo, 20 ms | 128 cases : 34 (0), 0.3 Mo, pic 1.0 Mo, 21 ms | 64 cases, plafond 8 Mo : 34 (0), 0.3 Mo, pic 1.0 Mo, 21 ms | sans plafond : 34 (0), 0.3 Mo, pic 1.0 Mo, 21 ms
+B | heb | Paris (Châtelet) | 150 km | 6184 fiches | 16 appels | 16 cases : 146 (93), 0.8 Mo, pic 0.8 Mo, 41 ms | 32 cases : 53 (0), 0.4 Mo, pic 1.0 Mo, 25 ms | 64 cases : 53 (0), 0.4 Mo, pic 1.4 Mo, 28 ms | 128 cases : 53 (0), 0.4 Mo, pic 1.4 Mo, 26 ms | 64 cases, plafond 8 Mo : 53 (0), 0.4 Mo, pic 1.4 Mo, 29 ms | sans plafond : 53 (0), 0.4 Mo, pic 1.4 Mo, 26 ms
+B | heb | Lyon | 10 km | 260 fiches | 1 appels | 16 cases : 1 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | 32 cases : 1 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | 64 cases : 1 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | 128 cases : 1 (0), 0.0 Mo, pic 0.1 Mo, 4 ms | 64 cases, plafond 8 Mo : 1 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | sans plafond : 1 (0), 0.0 Mo, pic 0.1 Mo, 1 ms
+B | heb | Lyon | 50 km | 771 fiches | 2 appels | 16 cases : 9 (0), 0.1 Mo, pic 0.3 Mo, 3 ms | 32 cases : 9 (0), 0.1 Mo, pic 0.3 Mo, 3 ms | 64 cases : 9 (0), 0.1 Mo, pic 0.3 Mo, 3 ms | 128 cases : 9 (0), 0.1 Mo, pic 0.3 Mo, 3 ms | 64 cases, plafond 8 Mo : 9 (0), 0.1 Mo, pic 0.3 Mo, 3 ms | sans plafond : 9 (0), 0.1 Mo, pic 0.3 Mo, 7 ms
+B | heb | Lyon | 100 km | 3233 fiches | 9 appels | 16 cases : 80 (54), 1.0 Mo, pic 0.9 Mo, 52 ms | 32 cases : 26 (0), 0.3 Mo, pic 1.2 Mo, 20 ms | 64 cases : 26 (0), 0.3 Mo, pic 1.2 Mo, 21 ms | 128 cases : 26 (0), 0.3 Mo, pic 1.2 Mo, 20 ms | 64 cases, plafond 8 Mo : 26 (0), 0.3 Mo, pic 1.2 Mo, 21 ms | sans plafond : 26 (0), 0.3 Mo, pic 1.2 Mo, 21 ms
+B | heb | Lyon | 150 km | 8596 fiches | 22 appels | 16 cases : 404 (355), 5.4 Mo, pic 1.1 Mo, 253 ms | 32 cases : 49 (0), 0.6 Mo, pic 1.7 Mo, 65 ms | 64 cases : 49 (0), 0.6 Mo, pic 2.3 Mo, 61 ms | 128 cases : 49 (0), 0.6 Mo, pic 2.3 Mo, 58 ms | 64 cases, plafond 8 Mo : 49 (0), 0.6 Mo, pic 2.3 Mo, 60 ms | sans plafond : 49 (0), 0.6 Mo, pic 2.3 Mo, 67 ms
+B | heb | Guéret (Creuse) | 10 km | 12 fiches | 1 appels | 16 cases : 2 (0), 0.0 Mo, pic 0.0 Mo, 0 ms | 32 cases : 2 (0), 0.0 Mo, pic 0.0 Mo, 0 ms | 64 cases : 2 (0), 0.0 Mo, pic 0.0 Mo, 0 ms | 128 cases : 2 (0), 0.0 Mo, pic 0.0 Mo, 0 ms | 64 cases, plafond 8 Mo : 2 (0), 0.0 Mo, pic 0.0 Mo, 0 ms | sans plafond : 2 (0), 0.0 Mo, pic 0.0 Mo, 0 ms
+B | heb | Guéret (Creuse) | 50 km | 378 fiches | 2 appels | 16 cases : 10 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | 32 cases : 10 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | 64 cases : 10 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | 128 cases : 10 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | 64 cases, plafond 8 Mo : 10 (0), 0.1 Mo, pic 0.2 Mo, 5 ms | sans plafond : 10 (0), 0.1 Mo, pic 0.2 Mo, 2 ms
+B | heb | Guéret (Creuse) | 100 km | 1549 fiches | 5 appels | 16 cases : 44 (18), 0.3 Mo, pic 0.4 Mo, 15 ms | 32 cases : 26 (0), 0.2 Mo, pic 0.6 Mo, 10 ms | 64 cases : 26 (0), 0.2 Mo, pic 0.6 Mo, 7 ms | 128 cases : 26 (0), 0.2 Mo, pic 0.6 Mo, 10 ms | 64 cases, plafond 8 Mo : 26 (0), 0.2 Mo, pic 0.6 Mo, 7 ms | sans plafond : 26 (0), 0.2 Mo, pic 0.6 Mo, 10 ms
+B | heb | Guéret (Creuse) | 150 km | 3805 fiches | 10 appels | 16 cases : 181 (131), 1.2 Mo, pic 0.5 Mo, 53 ms | 32 cases : 50 (0), 0.3 Mo, pic 0.8 Mo, 19 ms | 64 cases : 50 (0), 0.3 Mo, pic 1.2 Mo, 20 ms | 128 cases : 50 (0), 0.3 Mo, pic 1.2 Mo, 20 ms | 64 cases, plafond 8 Mo : 50 (0), 0.3 Mo, pic 1.2 Mo, 22 ms | sans plafond : 50 (0), 0.3 Mo, pic 1.2 Mo, 20 ms
+B | heb | Bruxelles | 10 km | 338 fiches | 1 appels | 16 cases : 1 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | 32 cases : 1 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | 64 cases : 1 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | 128 cases : 1 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | 64 cases, plafond 8 Mo : 1 (0), 0.0 Mo, pic 0.1 Mo, 1 ms | sans plafond : 1 (0), 0.0 Mo, pic 0.1 Mo, 1 ms
+B | heb | Bruxelles | 50 km | 1286 fiches | 4 appels | 16 cases : 11 (0), 0.1 Mo, pic 0.4 Mo, 6 ms | 32 cases : 11 (0), 0.1 Mo, pic 0.4 Mo, 9 ms | 64 cases : 11 (0), 0.1 Mo, pic 0.4 Mo, 6 ms | 128 cases : 11 (0), 0.1 Mo, pic 0.4 Mo, 6 ms | 64 cases, plafond 8 Mo : 11 (0), 0.1 Mo, pic 0.4 Mo, 9 ms | sans plafond : 11 (0), 0.1 Mo, pic 0.4 Mo, 6 ms
+B | heb | Bruxelles | 100 km | 3800 fiches | 10 appels | 16 cases : 24 (0), 0.3 Mo, pic 0.7 Mo, 22 ms | 32 cases : 24 (0), 0.3 Mo, pic 0.9 Mo, 19 ms | 64 cases : 24 (0), 0.3 Mo, pic 0.9 Mo, 18 ms | 128 cases : 24 (0), 0.3 Mo, pic 0.9 Mo, 19 ms | 64 cases, plafond 8 Mo : 24 (0), 0.3 Mo, pic 0.9 Mo, 18 ms | sans plafond : 24 (0), 0.3 Mo, pic 0.9 Mo, 18 ms
+B | heb | Bruxelles | 150 km | 6174 fiches | 16 appels | 16 cases : 73 (36), 0.7 Mo, pic 0.7 Mo, 38 ms | 32 cases : 37 (0), 0.3 Mo, pic 1.1 Mo, 28 ms | 64 cases : 37 (0), 0.3 Mo, pic 1.1 Mo, 27 ms | 128 cases : 37 (0), 0.3 Mo, pic 1.1 Mo, 29 ms | 64 cases, plafond 8 Mo : 37 (0), 0.3 Mo, pic 1.1 Mo, 27 ms | sans plafond : 37 (0), 0.3 Mo, pic 1.1 Mo, 29 ms
+B | heb | Zurich | 10 km | 259 fiches | 1 appels | 16 cases : 2 (0), 0.0 Mo, pic 0.2 Mo, 2 ms | 32 cases : 2 (0), 0.0 Mo, pic 0.2 Mo, 2 ms | 64 cases : 2 (0), 0.0 Mo, pic 0.2 Mo, 2 ms | 128 cases : 2 (0), 0.0 Mo, pic 0.2 Mo, 2 ms | 64 cases, plafond 8 Mo : 2 (0), 0.0 Mo, pic 0.2 Mo, 2 ms | sans plafond : 2 (0), 0.0 Mo, pic 0.2 Mo, 2 ms
+B | heb | Zurich | 50 km | 1386 fiches | 4 appels | 16 cases : 10 (0), 0.2 Mo, pic 0.5 Mo, 11 ms | 32 cases : 10 (0), 0.2 Mo, pic 0.5 Mo, 12 ms | 64 cases : 10 (0), 0.2 Mo, pic 0.5 Mo, 7 ms | 128 cases : 10 (0), 0.2 Mo, pic 0.5 Mo, 18 ms | 64 cases, plafond 8 Mo : 10 (0), 0.2 Mo, pic 0.5 Mo, 7 ms | sans plafond : 10 (0), 0.2 Mo, pic 0.5 Mo, 7 ms
+B | heb | Zurich | 100 km | 3700 fiches | 10 appels | 16 cases : 20 (0), 0.3 Mo, pic 0.9 Mo, 31 ms | 32 cases : 20 (0), 0.3 Mo, pic 1.0 Mo, 21 ms | 64 cases : 20 (0), 0.3 Mo, pic 1.0 Mo, 20 ms | 128 cases : 20 (0), 0.3 Mo, pic 1.0 Mo, 21 ms | 64 cases, plafond 8 Mo : 20 (0), 0.3 Mo, pic 1.0 Mo, 21 ms | sans plafond : 20 (0), 0.3 Mo, pic 1.0 Mo, 21 ms
+B | heb | Zurich | 150 km | 8061 fiches | 21 appels | 16 cases : 138 (104), 2.2 Mo, pic 1.0 Mo, 109 ms | 32 cases : 34 (0), 0.5 Mo, pic 1.8 Mo, 48 ms | 64 cases : 34 (0), 0.5 Mo, pic 1.8 Mo, 49 ms | 128 cases : 34 (0), 0.5 Mo, pic 1.8 Mo, 48 ms | 64 cases, plafond 8 Mo : 34 (0), 0.5 Mo, pic 1.8 Mo, 46 ms | sans plafond : 34 (0), 0.5 Mo, pic 1.8 Mo, 48 ms
+B | lieux | Saint-Valery-sur-Somme | 10 km | 236 fiches | 1 appels | 16 cases : 2 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | 32 cases : 2 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | 64 cases : 2 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | 128 cases : 2 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | 64 cases, plafond 8 Mo : 2 (0), 0.1 Mo, pic 0.2 Mo, 2 ms | sans plafond : 2 (0), 0.1 Mo, pic 0.2 Mo, 2 ms
+B | lieux | Saint-Valery-sur-Somme | 50 km | 2239 fiches | 6 appels | 16 cases : 10 (0), 0.3 Mo, pic 1.2 Mo, 20 ms | 32 cases : 10 (0), 0.3 Mo, pic 1.2 Mo, 21 ms | 64 cases : 10 (0), 0.3 Mo, pic 1.2 Mo, 20 ms | 128 cases : 10 (0), 0.3 Mo, pic 1.2 Mo, 17 ms | 64 cases, plafond 8 Mo : 10 (0), 0.3 Mo, pic 1.2 Mo, 21 ms | sans plafond : 10 (0), 0.3 Mo, pic 1.2 Mo, 21 ms
+B | lieux | Saint-Valery-sur-Somme | 100 km | 12698 fiches | 32 appels | 16 cases : 331 (295), 9.0 Mo, pic 2.2 Mo, 494 ms | 32 cases : 36 (0), 1.0 Mo, pic 3.5 Mo, 132 ms | 64 cases : 36 (0), 1.0 Mo, pic 3.8 Mo, 127 ms | 128 cases : 36 (0), 1.0 Mo, pic 3.8 Mo, 130 ms | 64 cases, plafond 8 Mo : 36 (0), 1.0 Mo, pic 3.8 Mo, 128 ms | sans plafond : 36 (0), 1.0 Mo, pic 3.8 Mo, 129 ms
+B | lieux | Saint-Valery-sur-Somme | 150 km | 43755 fiches | 110 appels | 16 cases : 2462 (2368), 77.3 Mo, pic 2.8 Mo, 3942 ms | 32 cases : 563 (469), 16.4 Mo, pic 4.5 Mo, 1360 ms | 64 cases : 94 (0), 2.5 Mo, pic 7.6 Mo, 795 ms | 128 cases : 94 (0), 2.5 Mo, pic 10.0 Mo, 759 ms | 64 cases, plafond 8 Mo : 94 (0), 2.5 Mo, pic 7.6 Mo, 786 ms | sans plafond : 94 (0), 2.5 Mo, pic 10.0 Mo, 801 ms
+B | lieux | Paris (Châtelet) | 10 km | 36810 fiches | 93 appels | 16 cases : 951 (888), 26.2 Mo, pic 2.8 Mo, 1496 ms | 32 cases : 63 (0), 1.8 Mo, pic 4.6 Mo, 485 ms | 64 cases : 63 (0), 1.8 Mo, pic 7.4 Mo, 475 ms | 128 cases : 63 (0), 1.8 Mo, pic 7.4 Mo, 483 ms | 64 cases, plafond 8 Mo : 63 (0), 1.8 Mo, pic 7.4 Mo, 481 ms | sans plafond : 63 (0), 1.8 Mo, pic 7.4 Mo, 475 ms
+B | lieux | Paris (Châtelet) | 50 km | 57459 fiches | 144 appels | 16 cases : 1194 (1096), 33.6 Mo, pic 2.8 Mo, 2091 ms | 32 cases : 98 (0), 2.9 Mo, pic 4.6 Mo, 737 ms | 64 cases : 98 (0), 2.9 Mo, pic 7.7 Mo, 762 ms | 128 cases : 98 (0), 2.9 Mo, pic 11.5 Mo, 782 ms | 64 cases, plafond 8 Mo : 98 (0), 2.9 Mo, pic 7.7 Mo, 759 ms | sans plafond : 98 (0), 2.9 Mo, pic 11.5 Mo, 751 ms
+B | lieux | Paris (Châtelet) | 100 km | 65527 fiches | 164 appels | 16 cases : 1316 (1196), 36.6 Mo, pic 2.8 Mo, 2320 ms | 32 cases : 120 (0), 3.4 Mo, pic 4.6 Mo, 836 ms | 64 cases : 120 (0), 3.4 Mo, pic 7.7 Mo, 850 ms | 128 cases : 120 (0), 3.4 Mo, pic 13.5 Mo, 890 ms | 64 cases, plafond 8 Mo : 120 (0), 3.4 Mo, pic 7.7 Mo, 863 ms | sans plafond : 120 (0), 3.4 Mo, pic 13.5 Mo, 889 ms
+B | lieux | Paris (Châtelet) | 150 km | 80724 fiches | 202 appels | 16 cases : 2347 (2198), 61.3 Mo, pic 2.8 Mo, 3639 ms | 32 cases : 149 (0), 4.0 Mo, pic 4.6 Mo, 1096 ms | 64 cases : 149 (0), 4.0 Mo, pic 7.7 Mo, 1082 ms | 128 cases : 149 (0), 4.0 Mo, pic 14.3 Mo, 1110 ms | 64 cases, plafond 8 Mo : 149 (0), 4.0 Mo, pic 7.7 Mo, 1095 ms | sans plafond : 149 (0), 4.0 Mo, pic 15.9 Mo, 1119 ms
+B | lieux | Lyon | 10 km | 7171 fiches | 18 appels | 16 cases : 15 (0), 0.4 Mo, pic 1.7 Mo, 45 ms | 32 cases : 15 (0), 0.4 Mo, pic 1.7 Mo, 45 ms | 64 cases : 15 (0), 0.4 Mo, pic 1.7 Mo, 46 ms | 128 cases : 15 (0), 0.4 Mo, pic 1.7 Mo, 46 ms | 64 cases, plafond 8 Mo : 15 (0), 0.4 Mo, pic 1.7 Mo, 47 ms | sans plafond : 15 (0), 0.4 Mo, pic 1.7 Mo, 46 ms
+B | lieux | Lyon | 50 km | 13661 fiches | 35 appels | 16 cases : 30 (0), 0.9 Mo, pic 2.1 Mo, 99 ms | 32 cases : 30 (0), 0.9 Mo, pic 3.5 Mo, 113 ms | 64 cases : 30 (0), 0.9 Mo, pic 3.5 Mo, 98 ms | 128 cases : 30 (0), 0.9 Mo, pic 3.5 Mo, 108 ms | 64 cases, plafond 8 Mo : 30 (0), 0.9 Mo, pic 3.5 Mo, 98 ms | sans plafond : 30 (0), 0.9 Mo, pic 3.5 Mo, 103 ms
+B | lieux | Lyon | 100 km | 29646 fiches | 75 appels | 16 cases : 715 (650), 20.8 Mo, pic 2.4 Mo, 1096 ms | 32 cases : 65 (0), 1.8 Mo, pic 3.8 Mo, 331 ms | 64 cases : 65 (0), 1.8 Mo, pic 7.0 Mo, 327 ms | 128 cases : 65 (0), 1.8 Mo, pic 7.0 Mo, 335 ms | 64 cases, plafond 8 Mo : 65 (0), 1.8 Mo, pic 7.0 Mo, 325 ms | sans plafond : 65 (0), 1.8 Mo, pic 7.0 Mo, 338 ms
+B | lieux | Lyon | 150 km | 52562 fiches | 132 appels | 16 cases : 2447 (2331), 68.1 Mo, pic 2.4 Mo, 3630 ms | 32 cases : 531 (415), 13.6 Mo, pic 3.8 Mo, 1315 ms | 64 cases : 116 (0), 2.9 Mo, pic 7.0 Mo, 873 ms | 128 cases : 116 (0), 2.9 Mo, pic 11.3 Mo, 856 ms | 64 cases, plafond 8 Mo : 116 (0), 2.9 Mo, pic 7.0 Mo, 823 ms | sans plafond : 116 (0), 2.9 Mo, pic 11.3 Mo, 853 ms
+B | lieux | Guéret (Creuse) | 10 km | 135 fiches | 1 appels | 16 cases : 2 (0), 0.0 Mo, pic 0.1 Mo, 2 ms | 32 cases : 2 (0), 0.0 Mo, pic 0.1 Mo, 2 ms | 64 cases : 2 (0), 0.0 Mo, pic 0.1 Mo, 2 ms | 128 cases : 2 (0), 0.0 Mo, pic 0.1 Mo, 2 ms | 64 cases, plafond 8 Mo : 2 (0), 0.0 Mo, pic 0.1 Mo, 2 ms | sans plafond : 2 (0), 0.0 Mo, pic 0.1 Mo, 2 ms
+B | lieux | Guéret (Creuse) | 50 km | 1769 fiches | 5 appels | 16 cases : 10 (0), 0.2 Mo, pic 1.0 Mo, 14 ms | 32 cases : 10 (0), 0.2 Mo, pic 1.0 Mo, 18 ms | 64 cases : 10 (0), 0.2 Mo, pic 1.0 Mo, 18 ms | 128 cases : 10 (0), 0.2 Mo, pic 1.0 Mo, 13 ms | 64 cases, plafond 8 Mo : 10 (0), 0.2 Mo, pic 1.0 Mo, 17 ms | sans plafond : 10 (0), 0.2 Mo, pic 1.0 Mo, 13 ms
+B | lieux | Guéret (Creuse) | 100 km | 7623 fiches | 20 appels | 16 cases : 90 (61), 2.4 Mo, pic 2.1 Mo, 166 ms | 32 cases : 29 (0), 0.7 Mo, pic 2.9 Mo, 73 ms | 64 cases : 29 (0), 0.7 Mo, pic 2.9 Mo, 78 ms | 128 cases : 29 (0), 0.7 Mo, pic 2.9 Mo, 76 ms | 64 cases, plafond 8 Mo : 29 (0), 0.7 Mo, pic 2.9 Mo, 77 ms | sans plafond : 29 (0), 0.7 Mo, pic 2.9 Mo, 74 ms
+B | lieux | Guéret (Creuse) | 150 km | 21846 fiches | 55 appels | 16 cases : 979 (919), 24.1 Mo, pic 2.1 Mo, 1209 ms | 32 cases : 71 (11), 1.7 Mo, pic 3.3 Mo, 317 ms | 64 cases : 60 (0), 1.4 Mo, pic 5.6 Mo, 311 ms | 128 cases : 60 (0), 1.4 Mo, pic 5.6 Mo, 322 ms | 64 cases, plafond 8 Mo : 60 (0), 1.4 Mo, pic 5.6 Mo, 324 ms | sans plafond : 60 (0), 1.4 Mo, pic 5.6 Mo, 311 ms
+B | lieux | Bruxelles | 10 km | 8308 fiches | 21 appels | 16 cases : 17 (0), 0.4 Mo, pic 1.7 Mo, 59 ms | 32 cases : 17 (0), 0.4 Mo, pic 1.7 Mo, 53 ms | 64 cases : 17 (0), 0.4 Mo, pic 1.7 Mo, 55 ms | 128 cases : 17 (0), 0.4 Mo, pic 1.7 Mo, 53 ms | 64 cases, plafond 8 Mo : 17 (0), 0.4 Mo, pic 1.7 Mo, 54 ms | sans plafond : 17 (0), 0.4 Mo, pic 1.7 Mo, 55 ms
+B | lieux | Bruxelles | 50 km | 29747 fiches | 75 appels | 16 cases : 581 (520), 18.9 Mo, pic 2.5 Mo, 982 ms | 32 cases : 61 (0), 1.7 Mo, pic 4.1 Mo, 353 ms | 64 cases : 61 (0), 1.7 Mo, pic 6.6 Mo, 338 ms | 128 cases : 61 (0), 1.7 Mo, pic 6.6 Mo, 336 ms | 64 cases, plafond 8 Mo : 61 (0), 1.7 Mo, pic 6.6 Mo, 353 ms | sans plafond : 61 (0), 1.7 Mo, pic 6.6 Mo, 334 ms
+B | lieux | Bruxelles | 100 km | 61485 fiches | 154 appels | 16 cases : 2751 (2637), 75.8 Mo, pic 2.5 Mo, 4058 ms | 32 cases : 117 (3), 3.2 Mo, pic 4.1 Mo, 844 ms | 64 cases : 114 (0), 3.1 Mo, pic 7.1 Mo, 844 ms | 128 cases : 114 (0), 3.1 Mo, pic 11.9 Mo, 841 ms | 64 cases, plafond 8 Mo : 114 (0), 3.1 Mo, pic 7.1 Mo, 885 ms | sans plafond : 114 (0), 3.1 Mo, pic 11.9 Mo, 853 ms
+B | lieux | Bruxelles | 150 km | 76118 fiches | 191 appels | 16 cases : 3503 (3370), 97.1 Mo, pic 2.5 Mo, 5169 ms | 32 cases : 136 (3), 3.7 Mo, pic 4.1 Mo, 1161 ms | 64 cases : 133 (0), 3.6 Mo, pic 7.3 Mo, 1163 ms | 128 cases : 133 (0), 3.6 Mo, pic 13.6 Mo, 1157 ms | 64 cases, plafond 8 Mo : 133 (0), 3.6 Mo, pic 7.3 Mo, 1169 ms | sans plafond : 133 (0), 3.6 Mo, pic 13.9 Mo, 1210 ms
+B | lieux | Zurich | 10 km | 4794 fiches | 12 appels | 16 cases : 18 (0), 0.3 Mo, pic 1.3 Mo, 31 ms | 32 cases : 18 (0), 0.3 Mo, pic 1.4 Mo, 29 ms | 64 cases : 18 (0), 0.3 Mo, pic 1.4 Mo, 29 ms | 128 cases : 18 (0), 0.3 Mo, pic 1.4 Mo, 29 ms | 64 cases, plafond 8 Mo : 18 (0), 0.3 Mo, pic 1.4 Mo, 32 ms | sans plafond : 18 (0), 0.3 Mo, pic 1.4 Mo, 29 ms
+B | lieux | Zurich | 50 km | 18362 fiches | 46 appels | 16 cases : 60 (19), 1.8 Mo, pic 2.6 Mo, 202 ms | 32 cases : 41 (0), 1.1 Mo, pic 3.7 Mo, 175 ms | 64 cases : 41 (0), 1.1 Mo, pic 4.4 Mo, 171 ms | 128 cases : 41 (0), 1.1 Mo, pic 4.4 Mo, 171 ms | 64 cases, plafond 8 Mo : 41 (0), 1.1 Mo, pic 4.4 Mo, 170 ms | sans plafond : 41 (0), 1.1 Mo, pic 4.4 Mo, 169 ms
+B | lieux | Zurich | 100 km | 33947 fiches | 85 appels | 16 cases : 548 (472), 15.2 Mo, pic 2.6 Mo, 868 ms | 32 cases : 76 (0), 2.0 Mo, pic 4.4 Mo, 352 ms | 64 cases : 76 (0), 2.0 Mo, pic 6.9 Mo, 363 ms | 128 cases : 76 (0), 2.0 Mo, pic 7.6 Mo, 346 ms | 64 cases, plafond 8 Mo : 76 (0), 2.0 Mo, pic 6.9 Mo, 365 ms | sans plafond : 76 (0), 2.0 Mo, pic 7.6 Mo, 351 ms
+B | lieux | Zurich | 150 km | 50938 fiches | 128 appels | 16 cases : 1557 (1451), 43.9 Mo, pic 2.6 Mo, 2349 ms | 32 cases : 106 (0), 2.8 Mo, pic 4.4 Mo, 639 ms | 64 cases : 106 (0), 2.8 Mo, pic 7.3 Mo, 605 ms | 128 cases : 106 (0), 2.8 Mo, pic 10.7 Mo, 609 ms | 64 cases, plafond 8 Mo : 106 (0), 2.8 Mo, pic 7.3 Mo, 634 ms | sans plafond : 106 (0), 2.8 Mo, pic 10.7 Mo, 606 ms
+
+C | catégorie | lieu | rayon | JUSQU'À 400 FICHES : fiches, appels | Worker sans mémoire : lectures (pire appel), ko compressés | téléphone 32 cases : lectures (relectures), ko compressés, pic Mo, ms | LISTE COMPLÈTE, téléphone sans plafond : fiches, appels, lectures, ko compressés
+C | restaurant (courant) | Saint-Valery-sur-Somme | 10 km | 75 fiches, 1 appels | 2 lectures (2), 52 ko | 2 (0), 52 ko, pic 0.2 Mo, 3 ms | 75 fiches, 1 appels, 2, 52 ko
+C | restaurant (courant) | Saint-Valery-sur-Somme | 50 km | 492 fiches, 2 appels | 18 lectures (10), 544 ko | 10 (0), 311 ko, pic 1.2 Mo, 14 ms | 492 fiches, 2 appels, 10, 311 ko
+C | restaurant (courant) | Saint-Valery-sur-Somme | 100 km | 791 fiches, 2 appels | 18 lectures (10), 544 ko | 10 (0), 311 ko, pic 1.2 Mo, 13 ms | 2478 fiches, 7 appels, 36, 978 ko
+C | restaurant (courant) | Saint-Valery-sur-Somme | 150 km | 791 fiches, 2 appels | 18 lectures (10), 544 ko | 10 (0), 311 ko, pic 1.2 Mo, 13 ms | 9125 fiches, 23 appels, 94, 2584 ko
+C | restaurant (courant) | Paris (Châtelet) | 10 km | 400 fiches, 1 appels | 5 lectures (5), 251 ko | 5 (0), 251 ko, pic 1.0 Mo, 15 ms | 12139 fiches, 31 appels, 63, 1871 ko
+C | restaurant (courant) | Paris (Châtelet) | 50 km | 400 fiches, 1 appels | 5 lectures (5), 251 ko | 5 (0), 251 ko, pic 1.0 Mo, 10 ms | 17133 fiches, 43 appels, 98, 2921 ko
+C | restaurant (courant) | Paris (Châtelet) | 100 km | 400 fiches, 1 appels | 5 lectures (5), 251 ko | 5 (0), 251 ko, pic 1.0 Mo, 10 ms | 18507 fiches, 47 appels, 120, 3446 ko
+C | restaurant (courant) | Paris (Châtelet) | 150 km | 400 fiches, 1 appels | 5 lectures (5), 251 ko | 5 (0), 251 ko, pic 1.0 Mo, 10 ms | 21377 fiches, 54 appels, 149, 4071 ko
+C | restaurant (courant) | Lyon | 10 km | 400 fiches, 1 appels | 5 lectures (5), 186 ko | 5 (0), 186 ko, pic 0.7 Mo, 7 ms | 2146 fiches, 6 appels, 15, 440 ko
+C | restaurant (courant) | Lyon | 50 km | 400 fiches, 1 appels | 5 lectures (5), 186 ko | 5 (0), 186 ko, pic 0.7 Mo, 7 ms | 3560 fiches, 9 appels, 30, 931 ko
+C | restaurant (courant) | Lyon | 100 km | 400 fiches, 1 appels | 5 lectures (5), 186 ko | 5 (0), 186 ko, pic 0.7 Mo, 7 ms | 7091 fiches, 18 appels, 65, 1847 ko
+C | restaurant (courant) | Lyon | 150 km | 400 fiches, 1 appels | 5 lectures (5), 186 ko | 5 (0), 186 ko, pic 0.7 Mo, 7 ms | 13405 fiches, 34 appels, 116, 3007 ko
+C | restaurant (courant) | Guéret (Creuse) | 10 km | 41 fiches, 1 appels | 2 lectures (2), 35 ko | 2 (0), 35 ko, pic 0.1 Mo, 2 ms | 41 fiches, 1 appels, 2, 35 ko
+C | restaurant (courant) | Guéret (Creuse) | 50 km | 284 fiches, 2 appels | 18 lectures (10), 469 ko | 10 (0), 254 ko, pic 1.0 Mo, 11 ms | 284 fiches, 2 appels, 10, 254 ko
+C | restaurant (courant) | Guéret (Creuse) | 100 km | 624 fiches, 2 appels | 20 lectures (12), 509 ko | 12 (0), 294 ko, pic 1.1 Mo, 13 ms | 1334 fiches, 5 appels, 29, 741 ko
+C | restaurant (courant) | Guéret (Creuse) | 150 km | 624 fiches, 2 appels | 20 lectures (12), 509 ko | 12 (0), 294 ko, pic 1.1 Mo, 13 ms | 4255 fiches, 12 appels, 60, 1452 ko
+C | restaurant (courant) | Bruxelles | 10 km | 400 fiches, 1 appels | 5 lectures (5), 177 ko | 5 (0), 177 ko, pic 0.7 Mo, 11 ms | 2132 fiches, 6 appels, 17, 445 ko
+C | restaurant (courant) | Bruxelles | 50 km | 400 fiches, 1 appels | 5 lectures (5), 177 ko | 5 (0), 177 ko, pic 0.7 Mo, 7 ms | 6704 fiches, 18 appels, 61, 1747 ko
+C | restaurant (courant) | Bruxelles | 100 km | 400 fiches, 1 appels | 5 lectures (5), 177 ko | 5 (0), 177 ko, pic 0.7 Mo, 8 ms | 13231 fiches, 34 appels, 114, 3160 ko
+C | restaurant (courant) | Bruxelles | 150 km | 400 fiches, 1 appels | 5 lectures (5), 177 ko | 5 (0), 177 ko, pic 0.7 Mo, 7 ms | 16143 fiches, 41 appels, 133, 3673 ko
+C | restaurant (courant) | Zurich | 10 km | 400 fiches, 1 appels | 4 lectures (4), 150 ko | 4 (0), 150 ko, pic 0.6 Mo, 6 ms | 1563 fiches, 4 appels, 18, 353 ko
+C | restaurant (courant) | Zurich | 50 km | 400 fiches, 1 appels | 4 lectures (4), 150 ko | 4 (0), 150 ko, pic 0.6 Mo, 6 ms | 5981 fiches, 15 appels, 41, 1150 ko
+C | restaurant (courant) | Zurich | 100 km | 400 fiches, 1 appels | 4 lectures (4), 150 ko | 4 (0), 150 ko, pic 0.6 Mo, 9 ms | 11114 fiches, 28 appels, 76, 2014 ko
+C | restaurant (courant) | Zurich | 150 km | 400 fiches, 1 appels | 4 lectures (4), 150 ko | 4 (0), 150 ko, pic 0.6 Mo, 6 ms | 16508 fiches, 42 appels, 106, 2835 ko
+C | musée | Saint-Valery-sur-Somme | 10 km | 3 fiches, 1 appels | 2 lectures (2), 52 ko | 2 (0), 52 ko, pic 0.2 Mo, 2 ms | 3 fiches, 1 appels, 2, 52 ko
+C | musée | Saint-Valery-sur-Somme | 50 km | 37 fiches, 2 appels | 18 lectures (10), 544 ko | 10 (0), 311 ko, pic 1.2 Mo, 15 ms | 37 fiches, 2 appels, 10, 311 ko
+C | musée | Saint-Valery-sur-Somme | 100 km | 186 fiches, 5 appels | 100 lectures (29), 2745 ko | 36 (0), 978 ko, pic 3.5 Mo, 53 ms | 186 fiches, 5 appels, 36, 978 ko
+C | musée | Saint-Valery-sur-Somme | 150 km | 442 fiches, 7 appels | 174 lectures (34), 5244 ko | 62 (0), 1887 ko, pic 4.4 Mo, 112 ms | 582 fiches, 11 appels, 94, 2584 ko
+C | musée | Paris (Châtelet) | 10 km | 184 fiches, 8 appels | 173 lectures (31), 5388 ko | 63 (0), 1871 ko, pic 4.6 Mo, 95 ms | 184 fiches, 8 appels, 63, 1871 ko
+C | musée | Paris (Châtelet) | 50 km | 367 fiches, 11 appels | 251 lectures (31), 7999 ko | 98 (0), 2921 ko, pic 4.6 Mo, 150 ms | 367 fiches, 11 appels, 98, 2921 ko
+C | musée | Paris (Châtelet) | 100 km | 464 fiches, 12 appels | 272 lectures (31), 8546 ko | 107 (0), 3140 ko, pic 4.6 Mo, 171 ms | 496 fiches, 14 appels, 120, 3446 ko
+C | musée | Paris (Châtelet) | 150 km | 464 fiches, 12 appels | 272 lectures (31), 8546 ko | 107 (0), 3140 ko, pic 4.6 Mo, 159 ms | 715 fiches, 17 appels, 149, 4071 ko
+C | musée | Lyon | 10 km | 50 fiches, 2 appels | 22 lectures (14), 676 ko | 15 (0), 440 ko, pic 1.7 Mo, 19 ms | 50 fiches, 2 appels, 15, 440 ko
+C | musée | Lyon | 50 km | 136 fiches, 4 appels | 56 lectures (18), 1757 ko | 30 (0), 931 ko, pic 3.5 Mo, 37 ms | 136 fiches, 4 appels, 30, 931 ko
+C | musée | Lyon | 100 km | 383 fiches, 8 appels | 171 lectures (33), 5151 ko | 66 (1), 1886 ko, pic 3.8 Mo, 90 ms | 383 fiches, 8 appels, 65, 1847 ko
+C | musée | Lyon | 150 km | 438 fiches, 8 appels | 177 lectures (36), 5264 ko | 72 (1), 2000 ko, pic 3.8 Mo, 95 ms | 790 fiches, 13 appels, 116, 3007 ko
+C | musée | Guéret (Creuse) | 10 km | 3 fiches, 1 appels | 2 lectures (2), 35 ko | 2 (0), 35 ko, pic 0.1 Mo, 2 ms | 3 fiches, 1 appels, 2, 35 ko
+C | musée | Guéret (Creuse) | 50 km | 49 fiches, 2 appels | 18 lectures (10), 469 ko | 10 (0), 254 ko, pic 1.0 Mo, 13 ms | 49 fiches, 2 appels, 10, 254 ko
+C | musée | Guéret (Creuse) | 100 km | 205 fiches, 4 appels | 70 lectures (23), 1846 ko | 29 (0), 741 ko, pic 2.9 Mo, 33 ms | 205 fiches, 4 appels, 29, 741 ko
+C | musée | Guéret (Creuse) | 150 km | 447 fiches, 6 appels | 143 lectures (36), 3670 ko | 53 (0), 1314 ko, pic 3.3 Mo, 62 ms | 462 fiches, 7 appels, 60, 1452 ko
+C | musée | Bruxelles | 10 km | 118 fiches, 2 appels | 23 lectures (15), 640 ko | 17 (0), 445 ko, pic 1.7 Mo, 21 ms | 118 fiches, 2 appels, 17, 445 ko
+C | musée | Bruxelles | 50 km | 366 fiches, 7 appels | 138 lectures (27), 4269 ko | 61 (0), 1747 ko, pic 4.0 Mo, 87 ms | 366 fiches, 7 appels, 61, 1747 ko
+C | musée | Bruxelles | 100 km | 404 fiches, 7 appels | 139 lectures (28), 4270 ko | 62 (0), 1748 ko, pic 4.0 Mo, 90 ms | 855 fiches, 13 appels, 114, 3160 ko
+C | musée | Bruxelles | 150 km | 404 fiches, 7 appels | 139 lectures (28), 4270 ko | 62 (0), 1748 ko, pic 4.0 Mo, 85 ms | 1105 fiches, 15 appels, 133, 3673 ko
+C | musée | Zurich | 10 km | 76 fiches, 3 appels | 38 lectures (17), 759 ko | 18 (0), 353 ko, pic 1.4 Mo, 18 ms | 76 fiches, 3 appels, 18, 353 ko
+C | musée | Zurich | 50 km | 423 fiches, 5 appels | 83 lectures (21), 2392 ko | 41 (0), 1150 ko, pic 3.6 Mo, 54 ms | 423 fiches, 5 appels, 41, 1150 ko
+C | musée | Zurich | 100 km | 470 fiches, 5 appels | 86 lectures (21), 2513 ko | 44 (0), 1271 ko, pic 3.8 Mo, 57 ms | 833 fiches, 9 appels, 76, 2014 ko
+C | musée | Zurich | 150 km | 470 fiches, 5 appels | 86 lectures (21), 2513 ko | 44 (0), 1271 ko, pic 3.8 Mo, 58 ms | 1206 fiches, 12 appels, 106, 2835 ko
+C | cinéma | Saint-Valery-sur-Somme | 10 km | 0 fiches, 1 appels | 2 lectures (2), 52 ko | 2 (0), 52 ko, pic 0.2 Mo, 2 ms | 0 fiches, 1 appels, 2, 52 ko
+C | cinéma | Saint-Valery-sur-Somme | 50 km | 0 fiches, 2 appels | 18 lectures (10), 544 ko | 10 (0), 311 ko, pic 1.2 Mo, 17 ms | 0 fiches, 2 appels, 10, 311 ko
+C | cinéma | Saint-Valery-sur-Somme | 100 km | 0 fiches, 5 appels | 100 lectures (29), 2745 ko | 36 (0), 978 ko, pic 3.5 Mo, 49 ms | 0 fiches, 5 appels, 36, 978 ko
+C | cinéma | Saint-Valery-sur-Somme | 150 km | 0 fiches, 11 appels | 330 lectures (42), 9969 ko | 171 (77), 4976 ko, pic 4.4 Mo, 236 ms | 0 fiches, 11 appels, 94, 2584 ko
+C | cinéma | Paris (Châtelet) | 10 km | 0 fiches, 8 appels | 173 lectures (31), 5388 ko | 63 (0), 1871 ko, pic 4.6 Mo, 100 ms | 0 fiches, 8 appels, 63, 1871 ko
+C | cinéma | Paris (Châtelet) | 50 km | 0 fiches, 11 appels | 251 lectures (31), 7999 ko | 98 (0), 2921 ko, pic 4.6 Mo, 148 ms | 0 fiches, 11 appels, 98, 2921 ko
+C | cinéma | Paris (Châtelet) | 100 km | 0 fiches, 14 appels | 322 lectures (31), 9817 ko | 120 (0), 3446 ko, pic 4.6 Mo, 195 ms | 0 fiches, 14 appels, 120, 3446 ko
+C | cinéma | Paris (Châtelet) | 150 km | 0 fiches, 17 appels | 429 lectures (35), 12335 ko | 149 (0), 4071 ko, pic 4.6 Mo, 213 ms | 0 fiches, 17 appels, 149, 4071 ko
+C | cinéma | Lyon | 10 km | 0 fiches, 2 appels | 22 lectures (14), 676 ko | 15 (0), 440 ko, pic 1.7 Mo, 19 ms | 0 fiches, 2 appels, 15, 440 ko
+C | cinéma | Lyon | 50 km | 0 fiches, 4 appels | 56 lectures (18), 1757 ko | 30 (0), 931 ko, pic 3.5 Mo, 40 ms | 0 fiches, 4 appels, 30, 931 ko
+C | cinéma | Lyon | 100 km | 0 fiches, 8 appels | 171 lectures (33), 5151 ko | 66 (1), 1886 ko, pic 3.8 Mo, 92 ms | 0 fiches, 8 appels, 65, 1847 ko
+C | cinéma | Lyon | 150 km | 0 fiches, 13 appels | 370 lectures (42), 10501 ko | 198 (82), 5381 ko, pic 3.8 Mo, 243 ms | 0 fiches, 13 appels, 116, 3007 ko
+C | cinéma | Guéret (Creuse) | 10 km | 0 fiches, 1 appels | 2 lectures (2), 35 ko | 2 (0), 35 ko, pic 0.1 Mo, 2 ms | 0 fiches, 1 appels, 2, 35 ko
+C | cinéma | Guéret (Creuse) | 50 km | 0 fiches, 2 appels | 18 lectures (10), 469 ko | 10 (0), 254 ko, pic 1.0 Mo, 14 ms | 0 fiches, 2 appels, 10, 254 ko
+C | cinéma | Guéret (Creuse) | 100 km | 0 fiches, 4 appels | 70 lectures (23), 1846 ko | 29 (0), 741 ko, pic 2.9 Mo, 35 ms | 0 fiches, 4 appels, 29, 741 ko
+C | cinéma | Guéret (Creuse) | 150 km | 0 fiches, 7 appels | 179 lectures (36), 4563 ko | 60 (0), 1452 ko, pic 3.3 Mo, 94 ms | 0 fiches, 7 appels, 60, 1452 ko
+C | cinéma | Bruxelles | 10 km | 1 fiches, 2 appels | 23 lectures (15), 640 ko | 17 (0), 445 ko, pic 1.7 Mo, 16 ms | 1 fiches, 2 appels, 17, 445 ko
+C | cinéma | Bruxelles | 50 km | 1 fiches, 7 appels | 138 lectures (27), 4269 ko | 61 (0), 1747 ko, pic 4.0 Mo, 83 ms | 1 fiches, 7 appels, 61, 1747 ko
+C | cinéma | Bruxelles | 100 km | 1 fiches, 13 appels | 347 lectures (37), 9983 ko | 127 (13), 3375 ko, pic 4.0 Mo, 185 ms | 1 fiches, 13 appels, 114, 3160 ko
+C | cinéma | Bruxelles | 150 km | 1 fiches, 15 appels | 407 lectures (39), 11679 ko | 147 (14), 3935 ko, pic 4.0 Mo, 219 ms | 1 fiches, 15 appels, 133, 3673 ko
+C | cinéma | Zurich | 10 km | 0 fiches, 3 appels | 38 lectures (17), 759 ko | 18 (0), 353 ko, pic 1.4 Mo, 14 ms | 0 fiches, 3 appels, 18, 353 ko
+C | cinéma | Zurich | 50 km | 0 fiches, 5 appels | 83 lectures (21), 2392 ko | 41 (0), 1150 ko, pic 3.6 Mo, 53 ms | 0 fiches, 5 appels, 41, 1150 ko
+C | cinéma | Zurich | 100 km | 1 fiches, 9 appels | 188 lectures (27), 5337 ko | 76 (0), 2014 ko, pic 4.4 Mo, 100 ms | 1 fiches, 9 appels, 76, 2014 ko
+C | cinéma | Zurich | 150 km | 1 fiches, 12 appels | 284 lectures (33), 8039 ko | 106 (0), 2835 ko, pic 4.4 Mo, 158 ms | 1 fiches, 12 appels, 106, 2835 ko
+C | point de vue | Saint-Valery-sur-Somme | 10 km | 2 fiches, 1 appels | 2 lectures (2), 52 ko | 2 (0), 52 ko, pic 0.2 Mo, 2 ms | 2 fiches, 1 appels, 2, 52 ko
+C | point de vue | Saint-Valery-sur-Somme | 50 km | 15 fiches, 2 appels | 18 lectures (10), 544 ko | 10 (0), 311 ko, pic 1.2 Mo, 17 ms | 15 fiches, 2 appels, 10, 311 ko
+C | point de vue | Saint-Valery-sur-Somme | 100 km | 80 fiches, 5 appels | 100 lectures (29), 2745 ko | 36 (0), 978 ko, pic 3.5 Mo, 50 ms | 80 fiches, 5 appels, 36, 978 ko
+C | point de vue | Saint-Valery-sur-Somme | 150 km | 169 fiches, 11 appels | 330 lectures (42), 9969 ko | 171 (77), 4976 ko, pic 4.4 Mo, 246 ms | 169 fiches, 11 appels, 94, 2584 ko
+C | point de vue | Paris (Châtelet) | 10 km | 34 fiches, 8 appels | 173 lectures (31), 5388 ko | 63 (0), 1871 ko, pic 4.6 Mo, 100 ms | 34 fiches, 8 appels, 63, 1871 ko
+C | point de vue | Paris (Châtelet) | 50 km | 87 fiches, 11 appels | 251 lectures (31), 7999 ko | 98 (0), 2921 ko, pic 4.6 Mo, 148 ms | 87 fiches, 11 appels, 98, 2921 ko
+C | point de vue | Paris (Châtelet) | 100 km | 128 fiches, 14 appels | 322 lectures (31), 9817 ko | 120 (0), 3446 ko, pic 4.6 Mo, 179 ms | 128 fiches, 14 appels, 120, 3446 ko
+C | point de vue | Paris (Châtelet) | 150 km | 196 fiches, 17 appels | 429 lectures (35), 12335 ko | 149 (0), 4071 ko, pic 4.6 Mo, 212 ms | 196 fiches, 17 appels, 149, 4071 ko
+C | point de vue | Lyon | 10 km | 15 fiches, 2 appels | 22 lectures (14), 676 ko | 15 (0), 440 ko, pic 1.7 Mo, 16 ms | 15 fiches, 2 appels, 15, 440 ko
+C | point de vue | Lyon | 50 km | 79 fiches, 4 appels | 56 lectures (18), 1757 ko | 30 (0), 931 ko, pic 3.5 Mo, 39 ms | 79 fiches, 4 appels, 30, 931 ko
+C | point de vue | Lyon | 100 km | 436 fiches, 7 appels | 141 lectures (33), 4249 ko | 62 (0), 1731 ko, pic 3.8 Mo, 94 ms | 470 fiches, 8 appels, 65, 1847 ko
+C | point de vue | Lyon | 150 km | 436 fiches, 7 appels | 141 lectures (33), 4249 ko | 62 (0), 1731 ko, pic 3.8 Mo, 82 ms | 1012 fiches, 13 appels, 116, 3007 ko
+C | point de vue | Guéret (Creuse) | 10 km | 2 fiches, 1 appels | 2 lectures (2), 35 ko | 2 (0), 35 ko, pic 0.1 Mo, 6 ms | 2 fiches, 1 appels, 2, 35 ko
+C | point de vue | Guéret (Creuse) | 50 km | 46 fiches, 2 appels | 18 lectures (10), 469 ko | 10 (0), 254 ko, pic 1.0 Mo, 14 ms | 46 fiches, 2 appels, 10, 254 ko
+C | point de vue | Guéret (Creuse) | 100 km | 117 fiches, 4 appels | 70 lectures (23), 1846 ko | 29 (0), 741 ko, pic 2.9 Mo, 33 ms | 117 fiches, 4 appels, 29, 741 ko
+C | point de vue | Guéret (Creuse) | 150 km | 277 fiches, 7 appels | 179 lectures (36), 4563 ko | 60 (0), 1452 ko, pic 3.3 Mo, 74 ms | 277 fiches, 7 appels, 60, 1452 ko
+C | point de vue | Bruxelles | 10 km | 2 fiches, 2 appels | 23 lectures (15), 640 ko | 17 (0), 445 ko, pic 1.7 Mo, 20 ms | 2 fiches, 2 appels, 17, 445 ko
+C | point de vue | Bruxelles | 50 km | 145 fiches, 7 appels | 138 lectures (27), 4269 ko | 61 (0), 1747 ko, pic 4.0 Mo, 85 ms | 145 fiches, 7 appels, 61, 1747 ko
+C | point de vue | Bruxelles | 100 km | 320 fiches, 13 appels | 347 lectures (37), 9983 ko | 127 (13), 3375 ko, pic 4.0 Mo, 173 ms | 320 fiches, 13 appels, 114, 3160 ko
+C | point de vue | Bruxelles | 150 km | 471 fiches, 14 appels | 381 lectures (39), 10946 ko | 139 (14), 3734 ko, pic 4.0 Mo, 206 ms | 542 fiches, 15 appels, 133, 3673 ko
+C | point de vue | Zurich | 10 km | 32 fiches, 3 appels | 38 lectures (17), 759 ko | 18 (0), 353 ko, pic 1.4 Mo, 14 ms | 32 fiches, 3 appels, 18, 353 ko
+C | point de vue | Zurich | 50 km | 407 fiches, 5 appels | 83 lectures (21), 2392 ko | 41 (0), 1150 ko, pic 3.6 Mo, 52 ms | 407 fiches, 5 appels, 41, 1150 ko
+C | point de vue | Zurich | 100 km | 460 fiches, 5 appels | 86 lectures (21), 2513 ko | 44 (0), 1271 ko, pic 3.8 Mo, 58 ms | 770 fiches, 9 appels, 76, 2014 ko
+C | point de vue | Zurich | 150 km | 460 fiches, 5 appels | 86 lectures (21), 2513 ko | 44 (0), 1271 ko, pic 3.8 Mo, 56 ms | 1246 fiches, 12 appels, 106, 2835 ko
+C | zoo (rare) | Saint-Valery-sur-Somme | 10 km | 0 fiches, 1 appels | 2 lectures (2), 52 ko | 2 (0), 52 ko, pic 0.2 Mo, 2 ms | 0 fiches, 1 appels, 2, 52 ko
+C | zoo (rare) | Saint-Valery-sur-Somme | 50 km | 0 fiches, 2 appels | 18 lectures (10), 544 ko | 10 (0), 311 ko, pic 1.2 Mo, 12 ms | 0 fiches, 2 appels, 10, 311 ko
+C | zoo (rare) | Saint-Valery-sur-Somme | 100 km | 2 fiches, 5 appels | 100 lectures (29), 2745 ko | 36 (0), 978 ko, pic 3.5 Mo, 46 ms | 2 fiches, 5 appels, 36, 978 ko
+C | zoo (rare) | Saint-Valery-sur-Somme | 150 km | 4 fiches, 11 appels | 330 lectures (42), 9969 ko | 171 (77), 4976 ko, pic 4.4 Mo, 226 ms | 4 fiches, 11 appels, 94, 2584 ko
+C | zoo (rare) | Paris (Châtelet) | 10 km | 0 fiches, 8 appels | 173 lectures (31), 5388 ko | 63 (0), 1871 ko, pic 4.6 Mo, 97 ms | 0 fiches, 8 appels, 63, 1871 ko
+C | zoo (rare) | Paris (Châtelet) | 50 km | 0 fiches, 11 appels | 251 lectures (31), 7999 ko | 98 (0), 2921 ko, pic 4.6 Mo, 147 ms | 0 fiches, 11 appels, 98, 2921 ko
+C | zoo (rare) | Paris (Châtelet) | 100 km | 0 fiches, 14 appels | 322 lectures (31), 9817 ko | 120 (0), 3446 ko, pic 4.6 Mo, 175 ms | 0 fiches, 14 appels, 120, 3446 ko
+C | zoo (rare) | Paris (Châtelet) | 150 km | 4 fiches, 17 appels | 429 lectures (35), 12335 ko | 149 (0), 4071 ko, pic 4.6 Mo, 213 ms | 4 fiches, 17 appels, 149, 4071 ko
+C | zoo (rare) | Lyon | 10 km | 0 fiches, 2 appels | 22 lectures (14), 676 ko | 15 (0), 440 ko, pic 1.7 Mo, 16 ms | 0 fiches, 2 appels, 15, 440 ko
+C | zoo (rare) | Lyon | 50 km | 0 fiches, 4 appels | 56 lectures (18), 1757 ko | 30 (0), 931 ko, pic 3.5 Mo, 39 ms | 0 fiches, 4 appels, 30, 931 ko
+C | zoo (rare) | Lyon | 100 km | 0 fiches, 8 appels | 171 lectures (33), 5151 ko | 66 (1), 1886 ko, pic 3.8 Mo, 90 ms | 0 fiches, 8 appels, 65, 1847 ko
+C | zoo (rare) | Lyon | 150 km | 1 fiches, 13 appels | 370 lectures (42), 10501 ko | 198 (82), 5381 ko, pic 3.8 Mo, 248 ms | 1 fiches, 13 appels, 116, 3007 ko
+C | zoo (rare) | Guéret (Creuse) | 10 km | 0 fiches, 1 appels | 2 lectures (2), 35 ko | 2 (0), 35 ko, pic 0.1 Mo, 2 ms | 0 fiches, 1 appels, 2, 35 ko
+C | zoo (rare) | Guéret (Creuse) | 50 km | 0 fiches, 2 appels | 18 lectures (10), 469 ko | 10 (0), 254 ko, pic 1.0 Mo, 10 ms | 0 fiches, 2 appels, 10, 254 ko
+C | zoo (rare) | Guéret (Creuse) | 100 km | 1 fiches, 4 appels | 70 lectures (23), 1846 ko | 29 (0), 741 ko, pic 2.9 Mo, 35 ms | 1 fiches, 4 appels, 29, 741 ko
+C | zoo (rare) | Guéret (Creuse) | 150 km | 1 fiches, 7 appels | 179 lectures (36), 4563 ko | 60 (0), 1452 ko, pic 3.3 Mo, 75 ms | 1 fiches, 7 appels, 60, 1452 ko
+C | zoo (rare) | Bruxelles | 10 km | 0 fiches, 2 appels | 23 lectures (15), 640 ko | 17 (0), 445 ko, pic 1.7 Mo, 20 ms | 0 fiches, 2 appels, 17, 445 ko
+C | zoo (rare) | Bruxelles | 50 km | 0 fiches, 7 appels | 138 lectures (27), 4269 ko | 61 (0), 1747 ko, pic 4.0 Mo, 84 ms | 0 fiches, 7 appels, 61, 1747 ko
+C | zoo (rare) | Bruxelles | 100 km | 2 fiches, 13 appels | 347 lectures (37), 9983 ko | 127 (13), 3375 ko, pic 4.0 Mo, 172 ms | 2 fiches, 13 appels, 114, 3160 ko
+C | zoo (rare) | Bruxelles | 150 km | 4 fiches, 15 appels | 407 lectures (39), 11679 ko | 147 (14), 3935 ko, pic 4.0 Mo, 198 ms | 4 fiches, 15 appels, 133, 3673 ko
+C | zoo (rare) | Zurich | 10 km | 0 fiches, 3 appels | 38 lectures (17), 759 ko | 18 (0), 353 ko, pic 1.4 Mo, 14 ms | 0 fiches, 3 appels, 18, 353 ko
+C | zoo (rare) | Zurich | 50 km | 0 fiches, 5 appels | 83 lectures (21), 2392 ko | 41 (0), 1150 ko, pic 3.6 Mo, 52 ms | 0 fiches, 5 appels, 41, 1150 ko
+C | zoo (rare) | Zurich | 100 km | 3 fiches, 9 appels | 188 lectures (27), 5337 ko | 76 (0), 2014 ko, pic 4.4 Mo, 93 ms | 3 fiches, 9 appels, 76, 2014 ko
+C | zoo (rare) | Zurich | 150 km | 5 fiches, 12 appels | 284 lectures (33), 8039 ko | 106 (0), 2835 ko, pic 4.4 Mo, 140 ms | 5 fiches, 12 appels, 106, 2835 ko
+C | théâtre | Saint-Valery-sur-Somme | 10 km | 0 fiches, 1 appels | 2 lectures (2), 52 ko | 2 (0), 52 ko, pic 0.2 Mo, 2 ms | 0 fiches, 1 appels, 2, 52 ko
+C | théâtre | Saint-Valery-sur-Somme | 50 km | 9 fiches, 2 appels | 18 lectures (10), 544 ko | 10 (0), 311 ko, pic 1.2 Mo, 16 ms | 9 fiches, 2 appels, 10, 311 ko
+C | théâtre | Saint-Valery-sur-Somme | 100 km | 77 fiches, 5 appels | 100 lectures (29), 2745 ko | 36 (0), 978 ko, pic 3.5 Mo, 48 ms | 77 fiches, 5 appels, 36, 978 ko
+C | théâtre | Saint-Valery-sur-Somme | 150 km | 315 fiches, 11 appels | 330 lectures (42), 9969 ko | 171 (77), 4976 ko, pic 4.4 Mo, 235 ms | 315 fiches, 11 appels, 94, 2584 ko
+C | théâtre | Paris (Châtelet) | 10 km | 383 fiches, 8 appels | 173 lectures (31), 5388 ko | 63 (0), 1871 ko, pic 4.6 Mo, 99 ms | 383 fiches, 8 appels, 63, 1871 ko
+C | théâtre | Paris (Châtelet) | 50 km | 423 fiches, 8 appels | 181 lectures (31), 5643 ko | 71 (0), 2125 ko, pic 4.6 Mo, 107 ms | 632 fiches, 11 appels, 98, 2921 ko
+C | théâtre | Paris (Châtelet) | 100 km | 423 fiches, 8 appels | 181 lectures (31), 5643 ko | 71 (0), 2125 ko, pic 4.6 Mo, 107 ms | 689 fiches, 14 appels, 120, 3446 ko
+C | théâtre | Paris (Châtelet) | 150 km | 423 fiches, 8 appels | 181 lectures (31), 5643 ko | 71 (0), 2125 ko, pic 4.6 Mo, 109 ms | 811 fiches, 17 appels, 149, 4071 ko
+C | théâtre | Lyon | 10 km | 84 fiches, 2 appels | 22 lectures (14), 676 ko | 15 (0), 440 ko, pic 1.7 Mo, 16 ms | 84 fiches, 2 appels, 15, 440 ko
+C | théâtre | Lyon | 50 km | 146 fiches, 4 appels | 56 lectures (18), 1757 ko | 30 (0), 931 ko, pic 3.5 Mo, 39 ms | 146 fiches, 4 appels, 30, 931 ko
+C | théâtre | Lyon | 100 km | 294 fiches, 8 appels | 171 lectures (33), 5151 ko | 66 (1), 1886 ko, pic 3.8 Mo, 109 ms | 294 fiches, 8 appels, 65, 1847 ko
+C | théâtre | Lyon | 150 km | 420 fiches, 11 appels | 291 lectures (42), 8216 ko | 154 (56), 4094 ko, pic 3.8 Mo, 184 ms | 465 fiches, 13 appels, 116, 3007 ko
+C | théâtre | Guéret (Creuse) | 10 km | 2 fiches, 1 appels | 2 lectures (2), 35 ko | 2 (0), 35 ko, pic 0.1 Mo, 2 ms | 2 fiches, 1 appels, 2, 35 ko
+C | théâtre | Guéret (Creuse) | 50 km | 11 fiches, 2 appels | 18 lectures (10), 469 ko | 10 (0), 254 ko, pic 1.0 Mo, 10 ms | 11 fiches, 2 appels, 10, 254 ko
+C | théâtre | Guéret (Creuse) | 100 km | 41 fiches, 4 appels | 70 lectures (23), 1846 ko | 29 (0), 741 ko, pic 2.9 Mo, 35 ms | 41 fiches, 4 appels, 29, 741 ko
+C | théâtre | Guéret (Creuse) | 150 km | 152 fiches, 7 appels | 179 lectures (36), 4563 ko | 60 (0), 1452 ko, pic 3.3 Mo, 74 ms | 152 fiches, 7 appels, 60, 1452 ko
+C | théâtre | Bruxelles | 10 km | 78 fiches, 2 appels | 23 lectures (15), 640 ko | 17 (0), 445 ko, pic 1.7 Mo, 16 ms | 78 fiches, 2 appels, 17, 445 ko
+C | théâtre | Bruxelles | 50 km | 237 fiches, 7 appels | 138 lectures (27), 4269 ko | 61 (0), 1747 ko, pic 4.0 Mo, 85 ms | 237 fiches, 7 appels, 61, 1747 ko
+C | théâtre | Bruxelles | 100 km | 414 fiches, 12 appels | 310 lectures (37), 9015 ko | 107 (0), 2923 ko, pic 4.0 Mo, 149 ms | 436 fiches, 13 appels, 114, 3160 ko
+C | théâtre | Bruxelles | 150 km | 414 fiches, 12 appels | 310 lectures (37), 9015 ko | 107 (0), 2923 ko, pic 4.0 Mo, 153 ms | 499 fiches, 15 appels, 133, 3673 ko
+C | théâtre | Zurich | 10 km | 44 fiches, 3 appels | 38 lectures (17), 759 ko | 18 (0), 353 ko, pic 1.4 Mo, 14 ms | 44 fiches, 3 appels, 18, 353 ko
+C | théâtre | Zurich | 50 km | 146 fiches, 5 appels | 83 lectures (21), 2392 ko | 41 (0), 1150 ko, pic 3.6 Mo, 52 ms | 146 fiches, 5 appels, 41, 1150 ko
+C | théâtre | Zurich | 100 km | 268 fiches, 9 appels | 188 lectures (27), 5337 ko | 76 (0), 2014 ko, pic 4.4 Mo, 98 ms | 268 fiches, 9 appels, 76, 2014 ko
+C | théâtre | Zurich | 150 km | 404 fiches, 12 appels | 284 lectures (33), 8039 ko | 106 (0), 2835 ko, pic 4.4 Mo, 139 ms | 404 fiches, 12 appels, 106, 2835 ko
