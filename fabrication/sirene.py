@@ -55,8 +55,10 @@ def main(etab, ul, out, deps=""):
     for row in rows:
         d = dict(zip(names, row)); dep = dep_de(d.get("codeCommuneEtablissement"))
         if not dep or (voulus and dep not in voulus): ecart += (0 if voulus else 1); continue
+        # r2 (audit GPT) : dates réelles de traitement, établissement et unité légale (mêmes champs que l'API) : l'app garde la fiche la plus récente
         rec = {"siret": v(d["siret"]), "statutDiffusionEtablissement": v(d["statutDiffusionEtablissement"]), "dateCreationEtablissement": v(d["dateCreationEtablissement"]),
-               "uniteLegale": {k: v(d.get(k)) for k in UL_CH}, "adresseEtablissement": {k: v(d.get(k)) for k in AD_CH},
+               "dateDernierTraitementEtablissement": v(d.get("dateDernierTraitementEtablissement")),
+               "uniteLegale": {k: v(d.get(k)) for k in UL_CH + ["dateDernierTraitementUniteLegale"]}, "adresseEtablissement": {k: v(d.get(k)) for k in AD_CH},
                "periodesEtablissement": [dict({k: v(d.get(k)) for k in PE_CH}, dateFin=None)]}
         for blk in ("uniteLegale", "adresseEtablissement"): rec[blk] = {k: x for k, x in rec[blk].items() if x is not None}
         rec["periodesEtablissement"][0] = {k: x for k, x in rec["periodesEtablissement"][0].items() if x is not None or k == "dateFin"}
