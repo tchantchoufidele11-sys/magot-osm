@@ -1,0 +1,16 @@
+# PERF-ARCHI-1 lot A — vérification de la base SIRENE publiée (lecture seule) : version, un département, CORS, compression, temps ; et la base Overture intacte.
+name: Vérifier la base SIRENE publiée
+on:
+  workflow_dispatch:
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U=https://magot-sirene.pages.dev/sirene
+          curl -sf "$U/en-service.json" | tee /tmp/s.json; echo
+          V=$(python3 -c "import json;print(json.load(open('/tmp/s.json'))['version'])")
+          for d in 75 80 2A 974; do curl -s -o /tmp/d.json -D /tmp/h.txt -H "Origin: https://magot-test.fidelevictoire01.workers.dev" -H "Accept-Encoding: br, gzip" -w "$d : HTTP %{http_code} | %{size_download} octets transférés | %{time_total} s\n" "$U/$V/heb/heb-$d.json"; done
+          grep -iE "^(access-control-allow-origin|content-encoding|cache-control|content-type)" /tmp/h.txt
+          curl -s --compressed "$U/$V/heb/heb-75.json" | python3 -c "import json,sys;o=json.load(sys.stdin);print(o['header'], len(o['etablissements']))"
+          echo "Overture (magot-base) intacte :"; curl -sf https://magot-base.pages.dev/ov/en-service.json; echo
