@@ -1,0 +1,24 @@
+heb saint-valery c1_280_363 niveau 1 274 fiches, 54 ko
+heb abbeville c1_280_363 niveau 1 274 fiches, 54 ko
+heb paris c3_1110_1458 niveau 3 1316 fiches, 245 ko
+heb lille c1_281_366 niveau 1 317 fiches, 60 ko
+heb bruges c1_282_366 niveau 1 447 fiches, 76 ko
+heb bruxelles c1_281_368 niveau 1 482 fiches, 90 ko
+heb geneve c1_272_372 niveau 1 439 fiches, 92 ko
+heb annemasse c1_272_372 niveau 1 439 fiches, 92 ko
+heb bale c1_275_375 niveau 1 199 fiches, 38 ko
+heb saint-louis c1_275_375 niveau 1 199 fiches, 38 ko
+heb zermatt c1_272_375 niveau 1 809 fiches, 138 ko
+heb gueret (rural) c1_272_363 niveau 1 104 fiches, 21 ko
+lieux saint-valery c1_280_363 niveau 1 1016 fiches, 174 ko
+lieux abbeville c1_280_363 niveau 1 1016 fiches, 174 ko
+lieux paris c6_8886_11670 niveau 6 1418 fiches, 265 ko
+lieux lille c4_2250_2929 niveau 4 1257 fiches, 244 ko
+lieux bruges c2_564_732 niveau 2 1564 fiches, 289 ko
+lieux bruxelles c6_9014_11798 niveau 6 1219 fiches, 217 ko
+lieux geneve c6_8717_11913 niveau 6 594 fiches, 110 ko
+lieux annemasse c4_2179_2979 niveau 4 374 fiches, 78 ko
+lieux bale c4_2200_3001 niveau 4 999 fiches, 218 ko
+lieux saint-louis c4_2201_3000 niveau 4 109 fiches, 21 ko
+lieux zermatt c1_272_375 niveau 1 1110 fiches, 190 ko
+lieux gueret (rural) c1_272_363 niveau 1 480 fiches, 84 ko

@@ -1,0 +1,24 @@
+colonnes : ['id', 'geometry', 'country', 'sources', 'subtype', 'admin_level', 'class', 'names', 'is_land', 'is_territorial', 'region', 'division_id', 'version', 'bbox']
+contours de pays : {'AD land': 1, 'AT land': 1, 'BE land': 1, 'BE maritime': 1, 'CH land': 1, 'DE land': 1, 'DE maritime': 1, 'ES land': 1, 'ES maritime': 1, 'FR land': 1, 'FR maritime': 1, 'GB land': 1, 'GB maritime': 1, 'IE land': 1, 'IE maritime': 1, 'IT land': 1, 'IT maritime': 1, 'LI land': 1, 'LU land': 1, 'MC land': 1, 'MC maritime': 1, 'NL land': 1, 'NL maritime': 1, 'RU land': 1, 'RU maritime': 1, 'US land': 1, 'US maritime': 1}
+OK    Ferney-Voltaire, Hôtel de France : pays calculé FR, pays possibles CH,FR
+OK    Ferney-Voltaire, Appart'City : pays calculé FR, pays possibles CH,FR
+OK    Genève, centre : pays calculé CH
+OK    Annemasse, centre : pays calculé FR
+OK    Saint-Genis-Pouilly, ibis : pays calculé FR, pays possibles CH,FR
+OK    Nyon : pays calculé CH
+OK    Bâle, centre : pays calculé CH
+OK    Saint-Louis (Haut-Rhin) : pays calculé FR
+OK    Weil am Rhein : pays calculé DE
+OK    Lille, centre : pays calculé FR
+OK    Mouscron : pays calculé BE
+OK    Bruges : pays calculé BE
+OK    Le Crotoy, port : pays calculé FR
+OK    Saint-Valery-sur-Somme, Le 1066 : pays calculé FR
+OK    Menton : pays calculé FR
+OK    Vintimille : pays calculé IT
+OK    Monaco : pays calculé MC, pays possibles FR,MC
+OK    Hendaye : pays calculé FR, pays possibles ES,FR
+OK    Irun : pays calculé ES
+OK    Luxembourg-ville : pays calculé LU
+OK    Vaduz : pays calculé LI
+21/21

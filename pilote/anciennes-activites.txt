@@ -1,0 +1,132 @@
+jeu | id | nom (ancien nom OpenStreetMap) | occupant actuel | état
+heb | n11250724297 | Hôtel Olivarius | office=coworking | ferme:disused
+heb | n3698636469 | Auberge du Ninian | amenity=restaurant | ferme:disused
+heb | w134877023 | Hôtel Beau-Séjour | amenity=hospital;healthcare=hospital | ferme:disused
+heb | w230444779 | Hotel Mercure | amenity=social_facility | ferme:was
+heb | w237909909 | L'Abbaye | amenity=clinic;healthcare=clinic | ferme:was
+heb | w27752314 | Hôtel Carlton | office=ngo | ferme:disused
+heb | w679054522 | Les Fétoules | shop=canoe_hire;leisure=pitch | ferme:abandoned
+heb | w67992846 | Le Neptune | shop=bakery | ferme:was
+heb | w82683748 | Hotel Lido | office=association | ferme:disused
+lieux | n1020185579 | La cristaline | shop=tattoo | ferme:was
+lieux | n1020522148 | Le Panier de Flo | shop=bicycle | ferme:was
+lieux | n1120431500 | Camaïeu;Bazar du Manga | shop=pet | ferme:was
+lieux | n11523636050 | Deliciosa | shop=hairdresser | ferme:was
+lieux | n1215873033 | Yser pas cher | shop=bicycle | ferme:was
+lieux | n12239768755 | Le Brocéliande | shop=tattoo | ferme:was
+lieux | n12267480902 | Cyclops comics | healthcare=psychotherapist | ferme:was
+lieux | n12569736095 | Champ libre | craft=upholsterer | ferme:was
+lieux | n12715960380 | Le Balto | shop=bicycle | ferme:disused
+lieux | n1272082227 | La Pontissalienne | amenity=social_facility | ferme:disused
+lieux | n1291645089 | Bar'Jo | shop=tattoo | ferme:was
+lieux | n13012416704 | Ker Buzhug | shop=forklift | ferme:was
+lieux | n13235329461 | Le Pétrin du Canigou | shop=beauty | ferme:was
+lieux | n13481403201 | Marguerite & Cow | shop=hairdresser | ferme:was
+lieux | n1359337367 | La Casaque | healthcare=physiotherapist | ferme:was
+lieux | n13753109774 | Okayama | amenity=bank | ferme:was
+lieux | n14017151101 | Q de Bouteilles | shop=clothes | ferme:was
+lieux | n1686043381 | La maison de Muriel | shop=clothes | ferme:was
+lieux | n1723386544 | Le Pin-Up | healthcare=physiotherapist | ferme:was
+lieux | n1752267746 | Herrero S. | shop=hairdresser | ferme:was
+lieux | n1800676781 | La Courthezonnaise | amenity=driving_school | ferme:disused
+lieux | n1845825331 | Saint-Maur nature | shop=pet | ferme:disused
+lieux | n1904461938 | L'Étable de Saint-Germain | shop=beauty | ferme:was
+lieux | n1905376568 | Ingrid B. Antiquités Brocante | craft=upholsterer | ferme:was
+lieux | n1906937820 | Le Princess' Café | shop=hairdresser | ferme:was
+lieux | n1917666305 | La Ronde des Pains | shop=butcher | ferme:was
+lieux | n2001201531 | Kawawateï | shop=cosmetics | ferme:was
+lieux | n2027881864 | Brasserie Oud Gemeentehuis; Monumento; Il Palazzo | amenity=events_venue | ferme:disused
+lieux | n2046615857 | Marché Bio E. Leclerc | shop=outpost | ferme:disused
+lieux | n2100387785 | Festival des Pains | craft=caterer | ferme:was
+lieux | n2110582689 | Boulangerie Sarret | shop=butcher | ferme:disused
+lieux | n2348410049 | Rebels | shop=hairdresser | ferme:was
+lieux | n2372287769 | Lerebourg | shop=cannabis | ferme:was
+lieux | n2398292879 | Crèperie du Château | shop=alcohol | ferme:was
+lieux | n2485488394 | Le Boudoir | office=association | ferme:was
+lieux | n2497306405 | La Cabosse Gourmande | shop=clothes | ferme:was
+lieux | n2544908841 | Artisans Bordelais | shop=window_blind | ferme:was
+lieux | n2760218728 | Saïgon | amenity=social_facility | ferme:was
+lieux | n2826698062 | L'Audience | amenity=11:11 | ferme:was
+lieux | n301194570 | Desperado | amenity=events_venue | ferme:disused
+lieux | n3027211859 | Proxi | office=estate_agent | ferme:was
+lieux | n3073360696 | Pizzeria Saint-Nicolas | shop=hairdresser | ferme:was
+lieux | n3367667284 | Le Point Relais des Consos | craft=electronics_repair | ferme:was
+lieux | n3769032879 | La boutik'art | shop=clothes | ferme:was
+lieux | n3889126806 | Banoo | amenity=vending_machine | ferme:disused
+lieux | n3902558378 | Sanabos | amenity=dentist;healthcare=dentist | ferme:razed
+lieux | n3902864258 | Bim Pizza | shop=beauty | ferme:disused
+lieux | n4280011361 | Autumn Café - Salon de Thé | craft=hvac | ferme:was
+lieux | n4389761168 | Nabuchodonosor | shop=alcohol | ferme:disused
+lieux | n4396793704 | La Poesie du Pain | shop=butcher | ferme:was
+lieux | n4641773010 | Casino | shop=clothes | ferme:was
+lieux | n4718687789 | Galerie Donn'art | shop=clothes | ferme:was
+lieux | n4718687889 | Mé-Mo-a Créateurs | shop=clothes | ferme:was
+lieux | n4786830143 | Proxi | shop=second_hand | ferme:was
+lieux | n4971214766 | Le Bistrot de Pauline | craft=caterer | ferme:was
+lieux | n5042830889 | Seth Centre du Verseau | shop=fashion_accessories | ferme:was
+lieux | n5236431946 | Babelyne | office=politician | ferme:was
+lieux | n5254061094 | La Papaye | craft=caterer | ferme:was
+lieux | n5486059422 | Les Enfants Terribles | shop=cosmetics | ferme:was
+lieux | n5651914424 | La Maison des Toqués | shop=alcohol | ferme:was
+lieux | n587027893 | Fournil de Presles;La Malle aux Couleurs | craft=yes | ferme:disused
+lieux | n6472268504 | Le Coq bressan | shop=hearing_aids | ferme:was
+lieux | n6487677023 | Khamis | shop=beauty | ferme:was
+lieux | n6608956895 | Le Panier Gourmet | shop=optician | ferme:was
+lieux | n6904731676 | Papy pho | craft=caterer | ferme:disused
+lieux | n7073164176 | Gift | shop=interior_decoration | ferme:was
+lieux | n7073238502 | Oscar Homemade Food | shop=clothes | ferme:was
+lieux | n7237353103 | Joseph & Beer | amenity=pharmacy;healthcare=pharmacy | ferme:disused
+lieux | n7635570645 | Musée des Forges | amenity=arts_centre | ferme:disused
+lieux | n7795015776 | Original'U.S | shop=florist | ferme:was
+lieux | n8112980365 | Class'croute | office=insurance | ferme:was
+lieux | n8305641462 | White Horse | tourism=apartment | ferme:was
+lieux | n8393637710 | Ô petits pochons | shop=sports | ferme:was
+lieux | n8411300609 | Air-Loc | amenity=car_rental | ferme:disused
+lieux | n8448689129 | Le comptoir à fromages | office=estate_agent | ferme:was
+lieux | n8640125653 | Épicerie italienne Da Mamma Lina | shop=optician | ferme:was
+lieux | n8850080808 | Articles de Paris | shop=mobile_phone_accessories | ferme:was
+lieux | n8917010776 | Antiquités Porro | craft=jeweller | ferme:was
+lieux | n8973717415 | Eau Vive Albertville | shop=fabric | ferme:was
+lieux | n8998204339 | Il était une fois | office=estate_agent | ferme:was
+lieux | n9024436299 | O Comme 3 Pommes | shop=beauty | ferme:disused
+lieux | n9027243739 | La Moulerie de la Rade | office=estate_agent | ferme:was
+lieux | n9105623182 | De Zandwich Bar | amenity=vending_machine;shop=laundry | ferme:disused
+lieux | n9221687987 | Forn Loperc'hed | craft=roofer | ferme:disused
+lieux | n9269973319 | Glazeon | shop=clothes | ferme:disused
+lieux | n9392149792 | Cocolulu | shop=beauty | ferme:was
+lieux | n9731954879 | La mi do ré | office=yes | ferme:disused
+lieux | n9848756244 | Camille épicerie | amenity=community_centre | ferme:was
+lieux | n9867897217 | Mademoiselle Hel | shop=second_hand | ferme:disused
+lieux | r20405642 | Abbaye Notre-Dame du Val | tourism=attraction;historic=monastery | ferme:abandoned
+lieux | r3815666 | Château d'Henriette de Lorraine | amenity=townhall | ferme:was
+lieux | w1022877109 | Altenakapel | historic=chapel | ferme:disused
+lieux | w1230889582 | Muséum d'Histoire Naturelle | historic=monastery | ferme:was
+lieux | w130268942 | Dia | shop=motorcycle | ferme:was
+lieux | w132456704 | Église Saint-Laurent | amenity=arts_centre | ferme:disused
+lieux | w1353238577 | Leader Price | shop=furniture | ferme:disused
+lieux | w140394709 | Herberg Jonas | historic=building | ferme:disused
+lieux | w1539746563 | Le Black Pearl | leisure=amusement_arcade | ferme:was
+lieux | w161250712 | Abbaye Notre-Dame du Val | tourism=attraction;historic=building | ferme:abandoned
+lieux | w175415616 | Franprix | shop=doityourself | ferme:was
+lieux | w191104346 | Kristus Koningkerk | amenity=community_centre;historic=yes | ferme:disused
+lieux | w200360791 | Provencia;DIA | shop=variety_store | ferme:closed
+lieux | w218418629 | Sint-Rumolduskapel | amenity=community_centre;historic=yes | ferme:disused
+lieux | w238745670 | Intermarché | shop=electronics | ferme:was
+lieux | w254747619 | Église Notre-Dame de Quilly | amenity=community_centre | ferme:disused
+lieux | w282565198 | Église Saint-Barthélémy | amenity=community_centre | ferme:disused
+lieux | w303167621 | Frituur der Pley | historic=yes | ferme:abandoned
+lieux | w352034979 | De Witte Lelie | historic=house | ferme:disused
+lieux | w436157905 | Le Huche à Pain | shop=hairdresser | ferme:was
+lieux | w531080565 | In den Groene Boomgaard | historic=yes | ferme:disused
+lieux | w53744949 | Du côté de La Madeleine | shop=optician | ferme:was
+lieux | w62501493 | Aldi | shop=variety_store | ferme:was
+lieux | w64171247 | Bouche à Oreilles | shop=frozen_food | ferme:was
+lieux | w75678730 | Netto | shop=frozen_food | ferme:was
+lieux | w79759123 | Église Saint-Rémi | amenity=arts_centre | ferme:disused
+lieux | w83059228 | Les 2 Étangs – Le Tir Aux Pigeons | amenity=events_venue | ferme:was
+lieux | w849444887 | O'Select | shop=variety_store | ferme:disused
+lieux | w856787090 | Armand Preud'homme-museum | shop=tool_hire | ferme:disused
+lieux | w92058703 | Notre-Dame de Lamourguier | historic=building | ferme:disused
+lieux | w97323673 | Moustache et les Filles | amenity=reception_desk;tourism=hotel | ferme:was
+lieux | w98289955 | Freieck | amenity=social_facility | ferme:disused
+lieux | w99670319 | Chapelle Notre-Dame-des-Flots | historic=wayside_shrine | ferme:was

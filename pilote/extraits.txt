@@ -1,0 +1,20 @@
+filtre du premier tri : --filtre
+source : https://download.openstreetmap.fr/extracts/europe/belgium-latest.osm.pbf
+10dc40c776ebe6c7782f3e87e581852c  pbf/belgium.osm.pbf
+2026-12-07T02:35:17Z
+BE : 137943 objets extraits, 4 sans position (pbf/tri.osm.pbf)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.09
+	Maximum resident set size (kbytes): 2280496
+source : https://download.openstreetmap.fr/extracts/europe/switzerland-latest.osm.pbf
+81f9e23c16938d5a791749650b728b95  pbf/switzerland.osm.pbf
+2026-12-13T02:55:52Z
+CH : 117247 objets extraits, 8 sans position (pbf/tri.osm.pbf)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.08
+	Maximum resident set size (kbytes): 2125680
+source : https://download.openstreetmap.fr/extracts/europe/france-latest.osm.pbf
+040a010b3fb4c14c8685f5b4db887813  pbf/france.osm.pbf
+2026-12-13T02:36:40Z
+FR : 823754 objets extraits, 25 sans position (pbf/tri.osm.pbf)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:14.93
+	Maximum resident set size (kbytes): 4616016
+extraits repris de la fabrication 49538314049 (aucun nouveau téléchargement)
