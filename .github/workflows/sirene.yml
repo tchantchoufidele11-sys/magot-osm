@@ -46,7 +46,7 @@ jobs:
       - name: Pilote (branche pilote-sirene)
         run: |
           mkdir -p /tmp/p/sirene && cp /tmp/base/heb/manifeste.json /tmp/p/sirene/
-          for d in 75 80; do [ -f /tmp/base/heb/heb-$d.json ] && gzip -9c /tmp/base/heb/heb-$d.json > /tmp/p/sirene/heb-$d.json.gz; done
+          for f in /tmp/base/heb/heb-*.json; do [ "$PUBLIER" = "oui" ] && case "$f" in */heb-75.json|*/heb-80.json) ;; *) continue;; esac; gzip -9c "$f" > /tmp/p/sirene/$(basename "$f").gz; done
           git config user.name magot-osm; git config user.email magot-osm@users.noreply.github.com
           export GIT_INDEX_FILE=/tmp/ix; rm -f $GIT_INDEX_FILE; git --work-tree=/tmp/p add -A; A=$(git write-tree); unset GIT_INDEX_FILE
           C=$(git commit-tree $A -m "pilote sirene $V"); git push -qf origin "$C:refs/heads/pilote-sirene"
