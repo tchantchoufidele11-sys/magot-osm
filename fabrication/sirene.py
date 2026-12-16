@@ -2,16 +2,16 @@
 # PERF-ARCHI-1, lot A — base SIRENE « hébergement » préparée à l'avance, un fichier par département (GO de Loïc et de GPT, 16 déc. 2026).
 # Source : fichiers stock officiels de l'INSEE (data.gouv.fr, licence ouverte Etalab 2.0) : StockEtablissement, StockEtablissementHistorique,
 # StockUniteLegale (format Parquet). Aucune clé, aucun appel à l'API.
-# Même ensemble que la route /sirene/dep du Worker de TEST (variante B) : établissements du département (code commune) ayant eu, à UNE période
-# quelconque, une activité d'hébergement (NAF rév. 2 55.10Z/55.20Z/55.30Z/55.90Z, rév. 1 55.1A…55.2F, NAF 2025 55.x0Y), avec leurs valeurs
+# Même ensemble que la route /sirene/dep du Worker de TEST (variante B, date du jour) : établissements du département (code commune) dont l'activité
+# ACTUELLE est l'hébergement (NAF rév. 2 55.10Z/55.20Z/55.30Z/55.90Z, rév. 1 55.1A…55.2F, NAF 2025 55.x0Y), avec leurs valeurs
 # ACTUELLES (actifs et fermés : une fermeture est une preuve). Chaque enregistrement a la forme d'un établissement de l'API Sirene 3.11
 # (siret, uniteLegale, adresseEtablissement, periodesEtablissement[période en cours]) : l'app le lit avec fs2DepRec, inchangée.
 # Fraîcheur : « arrete » = plus grande date de dernier traitement présente dans le stock. L'app demande ensuite au Worker les seuls établissements
 # traités depuis cette date (créations, modifications, fermetures, changements d'activité, unité légale modifiée).
-# Usage : python3 sirene.py ETAB.parquet HISTO.parquet UL.parquet SORTIE_DIR [deps séparés par des virgules ; vide = tous]
+# Usage : python3 sirene.py ETAB.parquet UL.parquet SORTIE_DIR [deps séparés par des virgules ; vide = tous]
 import duckdb, json, os, sys, gzip, time, collections
 
-NAF = ["55.10Z", "55.20Z", "55.30Z", "55.90Z", "55.1A", "55.1C", "55.1D", "55.1E", "55.2A", "55.2C", "55.2E", "55.2F", "55.10Y", "55.20Y", "55.30Y", "55.90Y"]
+PREFIXES = ["55.10", "55.20", "55.30", "55.90"]; REV1 = ["55.1A", "55.1C", "55.1D", "55.1E", "55.2A", "55.2C", "55.2E", "55.2F"]; NAF = [x + "*" for x in PREFIXES] + REV1
 UL_CH = ["denominationUniteLegale", "denominationUsuelle1UniteLegale", "sigleUniteLegale", "nomUniteLegale", "nomUsageUniteLegale", "prenomUsuelUniteLegale",
          "etatAdministratifUniteLegale", "statutDiffusionUniteLegale", "activitePrincipaleUniteLegale"]
 AD_CH = ["numeroVoieEtablissement", "indiceRepetitionEtablissement", "typeVoieEtablissement", "libelleVoieEtablissement", "complementAdresseEtablissement",
@@ -23,17 +23,17 @@ def dep_de(code_commune):
     c = str(code_commune or "")
     return c[:3] if c.startswith("97") else c[:2]
 
-def main(etab, histo, ul, out, deps=""):
+def main(etab, ul, out, deps=""):
     t0 = time.time(); os.makedirs(out, exist_ok=True)
     con = duckdb.connect(); con.execute("PRAGMA threads=4"); con.execute("SET memory_limit='5GB'")
-    naf = ",".join("'" + x + "'" for x in NAF)
     cols = con.execute(f"DESCRIBE SELECT * FROM read_parquet('{etab}')").fetchall(); noms = {c[0] for c in cols}
     manque = [c for c in ["siret", "siren", "statutDiffusionEtablissement", "dateCreationEtablissement", "dateDernierTraitementEtablissement"] + AD_CH + PE_CH if c not in noms]
     if manque: raise SystemExit("colonnes absentes du stock établissements : " + ", ".join(manque))
     # 1. SIRET ayant eu une activité d'hébergement à une période quelconque (historique) ou aujourd'hui (stock)
-    con.execute(f"""CREATE TABLE cible AS
-        SELECT DISTINCT siret FROM read_parquet('{histo}') WHERE activitePrincipaleEtablissement IN ({naf})
-        UNION SELECT siret FROM read_parquet('{etab}') WHERE activitePrincipaleEtablissement IN ({naf})""")
+    # r1 (comparaison avec la route /sirene/dep, Somme) : l'API, avec « date = aujourd'hui », ne rend que l'activité ACTUELLE ; ses codes « 55.10* »
+    # attrapent aussi les codes sans lettre (« 55.10 », anciens établissements fermés). Même ensemble ici : activité actuelle, mêmes préfixes.
+    cond = " OR ".join(["activitePrincipaleEtablissement LIKE '" + x + "%'" for x in PREFIXES] + ["activitePrincipaleEtablissement IN (" + ",".join("'" + x + "'" for x in REV1) + ")"])
+    con.execute(f"CREATE TABLE cible AS SELECT DISTINCT siret FROM read_parquet('{etab}') WHERE {cond}")
     n_cible = con.execute("SELECT count(*) FROM cible").fetchone()[0]
     sel_e = ", ".join("e." + c for c in ["siret", "siren", "statutDiffusionEtablissement", "dateCreationEtablissement", "dateDernierTraitementEtablissement"] + AD_CH + PE_CH)
     sel_u = ", ".join("u." + c for c in UL_CH + ["dateDernierTraitementUniteLegale"] if True)
@@ -73,4 +73,4 @@ def main(etab, histo, ul, out, deps=""):
     return man
 
 if __name__ == "__main__":
-    main(*sys.argv[1:6])
+    main(*sys.argv[1:5])

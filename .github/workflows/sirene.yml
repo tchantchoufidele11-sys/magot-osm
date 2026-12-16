@@ -35,13 +35,12 @@ jobs:
         run: |
           mkdir -p /tmp/s && cd /tmp/s
           curl -fsSL --retry 3 -o etab.parquet  https://www.data.gouv.fr/api/1/datasets/r/a29c1297-1f92-4e2a-8f6b-8c902ce96c5f
-          curl -fsSL --retry 3 -o histo.parquet https://www.data.gouv.fr/api/1/datasets/r/2b3a0c79-f97b-46b8-ac02-8be6c1f01a8c
           curl -fsSL --retry 3 -o ul.parquet    https://www.data.gouv.fr/api/1/datasets/r/350182c9-148a-46e0-8389-76c2ec1374a3
           ls -la; df -h /tmp | tail -1
       - name: Fabrication
         run: |
           D="$DEPS"; [ "$PUBLIER" = "oui" ] && D=""
-          python3 fabrication/sirene.py /tmp/s/etab.parquet /tmp/s/histo.parquet /tmp/s/ul.parquet /tmp/base/heb "$D"
+          python3 fabrication/sirene.py /tmp/s/etab.parquet /tmp/s/ul.parquet /tmp/base/heb "$D"
           V=$(python3 -c "import json;print(json.load(open('/tmp/base/heb/manifeste.json'))['arrete'])"); echo "V=$V" >> $GITHUB_ENV
           du -sh /tmp/base; python3 -c "import json;m=json.load(open('/tmp/base/heb/manifeste.json'));print({k:v['n'] for k,v in list(m['deps'].items())[:20]})"
       - name: Pilote (branche pilote-sirene)
