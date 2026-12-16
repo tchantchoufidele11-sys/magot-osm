@@ -58,9 +58,14 @@ jobs:
         run: |
           [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "secrets Cloudflare absents : rien n'est publié"; exit 0; }
           N=$(python3 -c "import json;print(len(json.load(open('/tmp/base/heb/manifeste.json'))['deps']))"); [ "$N" -ge 95 ] || { echo "moins de 95 départements ($N) : publication refusée"; exit 1; }
-          # r2 (audit GPT) : contrôle des pertes par département face à la version en service (plus de 10 % et plus de 20 établissements perdus = refus)
-          A=$(curl -sf https://$PROJET.pages.dev/sirene/en-service.json | python3 -c "import json,sys;print(json.load(sys.stdin)['version'])" || true)
-          if [ -n "$A" ] && [ "$A" != "$V" ]; then curl -sf "https://$PROJET.pages.dev/sirene/$A/heb/manifeste.json" -o /tmp/ancien.json && python3 - <<'PY'
+          # r2/r3 (audits GPT) : contrôle des pertes par département face à la version en service (plus de 10 % et plus de 20 établissements perdus = refus).
+          # Jamais contourné : si une version est en service mais que son manifeste est illisible, ou si le site répond autre chose que « absent » (404,
+          # toute 1re publication), la publication est refusée.
+          C=$(curl -s -o /tmp/svc.json -w "%{http_code}" https://$PROJET.pages.dev/sirene/en-service.json || echo 000)
+          if [ "$C" = "200" ]; then
+            A=$(python3 -c "import json;print(json.load(open('/tmp/svc.json'))['version'])") || { echo "version en service illisible : publication refusée"; exit 1; }
+            curl -sf "https://$PROJET.pages.dev/sirene/$A/heb/manifeste.json" -o /tmp/ancien.json || { echo "manifeste de la version en service ($A) inaccessible : publication refusée"; exit 1; }
+            python3 - <<'PY'
           import json, sys
           a = json.load(open('/tmp/ancien.json'))['deps']; n = json.load(open('/tmp/base/heb/manifeste.json'))['deps']; ko = []
           for d, x in a.items():
@@ -69,8 +74,9 @@ jobs:
           print("contrôle des pertes :", "aucune perte anormale" if not ko else ko)
           sys.exit(1 if ko else 0)
           PY
-          fi
-          # la publication est un instantané complet : seule la version nouvelle est en ligne (anciennes versions nettoyées d'office)
+          elif [ "$C" = "404" ]; then echo "aucune version en service (1re publication) : pas de comparaison"
+          else echo "site injoignable (HTTP $C) : publication refusée"; exit 1; fi
+          # la publication est un instantané complet : seule la version nouvelle est servie ; les anciens déploiements sont supprimés après coup (étape suivante)
           mkdir -p /tmp/site/sirene/$V && mv /tmp/base/heb /tmp/site/sirene/$V/heb
           printf '{"format":"magot-service/1","base":"sirene","version":"%s"}' "$V" > /tmp/site/sirene/en-service.json
           printf '/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n' > /tmp/site/_headers
@@ -82,3 +88,20 @@ jobs:
             echo "création du projet $PROJET refusée : branche « sirene » de magot-base"
             npx --yes wrangler@3.114.0 pages deploy /tmp/site --project-name magot-base --branch sirene --commit-dirty=true; echo "ADRESSE=https://sirene.magot-base.pages.dev"
           fi
+      - name: Nettoyage des anciens déploiements (projet magot-sirene seulement)
+        if: ${{ env.PUBLIER == 'oui' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || exit 0
+          # r3 (audit GPT) : suppression réelle des anciens déploiements ; le déploiement de production en service est gardé (jamais touché)
+          API=https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJET
+          curl -sf -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API" -o /tmp/proj.json
+          CUR=$(python3 -c "import json;print(json.load(open('/tmp/proj.json'))['result']['canonical_deployment']['id'])")
+          curl -sf -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API/deployments?per_page=25" -o /tmp/dep.json
+          for D in $(python3 -c "import json;print(' '.join(d['id'] for d in json.load(open('/tmp/dep.json'))['result']))"); do
+            [ "$D" = "$CUR" ] && continue
+            curl -s -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API/deployments/$D?force=true" | python3 -c "import json,sys;r=json.load(sys.stdin);print('$D', 'supprimé' if r.get('success') else r.get('errors'))"
+          done
+          echo "déploiement en service gardé : $CUR"
