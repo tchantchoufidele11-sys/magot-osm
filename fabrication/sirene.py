@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # PERF-ARCHI-1, lot A — base SIRENE « hébergement » préparée à l'avance, un fichier par département (GO de Loïc et de GPT, 16 déc. 2026).
-# Source : fichiers stock officiels de l'INSEE (data.gouv.fr, licence ouverte Etalab 2.0) : StockEtablissement, StockEtablissementHistorique,
+# Source : fichiers stock officiels de l'INSEE (data.gouv.fr, licence ouverte Etalab 2.0) : StockEtablissement,
 # StockUniteLegale (format Parquet). Aucune clé, aucun appel à l'API.
 # Même ensemble que la route /sirene/dep du Worker de TEST (variante B, date du jour) : établissements du département (code commune) dont l'activité
 # ACTUELLE est l'hébergement (NAF rév. 2 55.10Z/55.20Z/55.30Z/55.90Z, rév. 1 55.1A…55.2F, NAF 2025 55.x0Y), avec leurs valeurs
@@ -29,7 +29,7 @@ def main(etab, ul, out, deps=""):
     cols = con.execute(f"DESCRIBE SELECT * FROM read_parquet('{etab}')").fetchall(); noms = {c[0] for c in cols}
     manque = [c for c in ["siret", "siren", "statutDiffusionEtablissement", "dateCreationEtablissement", "dateDernierTraitementEtablissement"] + AD_CH + PE_CH if c not in noms]
     if manque: raise SystemExit("colonnes absentes du stock établissements : " + ", ".join(manque))
-    # 1. SIRET ayant eu une activité d'hébergement à une période quelconque (historique) ou aujourd'hui (stock)
+    # 1. SIRET dont l'activité actuelle est l'hébergement (stock)
     # r1 (comparaison avec la route /sirene/dep, Somme) : l'API, avec « date = aujourd'hui », ne rend que l'activité ACTUELLE ; ses codes « 55.10* »
     # attrapent aussi les codes sans lettre (« 55.10 », anciens établissements fermés). Même ensemble ici : activité actuelle, mêmes préfixes.
     cond = " OR ".join(["activitePrincipaleEtablissement LIKE '" + x + "%'" for x in PREFIXES] + ["activitePrincipaleEtablissement IN (" + ",".join("'" + x + "'" for x in REV1) + ")"])
