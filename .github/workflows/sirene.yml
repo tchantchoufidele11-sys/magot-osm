@@ -61,5 +61,11 @@ jobs:
           mkdir -p /tmp/site/sirene/$V && mv /tmp/base/heb /tmp/site/sirene/$V/heb
           printf '{"format":"magot-service/1","base":"sirene","version":"%s"}' "$V" > /tmp/site/sirene/en-service.json
           printf '/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n' > /tmp/site/_headers
-          npx --yes wrangler@3.114.0 pages project list 2>/dev/null | grep -qw "$PROJET" || npx --yes wrangler@3.114.0 pages project create "$PROJET" --production-branch main
-          npx --yes wrangler@3.114.0 pages deploy /tmp/site --project-name "$PROJET" --branch main --commit-dirty=true
+          # projet séparé si le jeton permet de le créer ; sinon, déploiement de BRANCHE « sirene » du projet magot-base : une branche n'écrase jamais
+          # la production (Overture, branche main) ; adresse https://sirene.magot-base.pages.dev
+          if npx --yes wrangler@3.114.0 pages project list 2>/dev/null | grep -qw "$PROJET" || npx --yes wrangler@3.114.0 pages project create "$PROJET" --production-branch main; then
+            npx --yes wrangler@3.114.0 pages deploy /tmp/site --project-name "$PROJET" --branch main --commit-dirty=true; echo "ADRESSE=https://$PROJET.pages.dev"
+          else
+            echo "création du projet $PROJET refusée : branche « sirene » de magot-base"
+            npx --yes wrangler@3.114.0 pages deploy /tmp/site --project-name magot-base --branch sirene --commit-dirty=true; echo "ADRESSE=https://sirene.magot-base.pages.dev"
+          fi
