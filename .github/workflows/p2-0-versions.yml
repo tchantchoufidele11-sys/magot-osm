@@ -24,7 +24,7 @@ jobs:
           r=sorted(x.path.split('/')[-1] for x in fs.get_file_info(f.FileSelector('overturemaps-us-west-2/release/')) if x.type==f.FileType.Directory)
           print(r); open('/tmp/v.txt','w').write(' '.join(r[-2:]))"
           cat /tmp/v.txt
-      - name: Contours (dernière version, réutilisés pour les deux : seule l'identité des lieux est mesurée)
+      - name: "Contours (dernière version, réutilisés pour les deux ; seule l’identité des lieux est mesurée)"
         timeout-minutes: 60
         run: python3 fabrication/overture.py base $(cut -d' ' -f2 /tmp/v.txt) --contours /tmp/contours.json --seulement contours
       - name: Fabrication des deux versions sur les 4 zones
