@@ -1,0 +1,42 @@
+# P2-0 (A5, accord de Loïc du 17 déc. : branche à part) — mesure seulement : base « lieux » fabriquée par le MÊME script (fabrication/overture.py)
+# pour les deux dernières versions d'Overture, sur 4 petites zones (Bruxelles, Paris, Saint-Valery, Genève). Résultat poussé dans la branche
+# « p2-0-donnees ». Aucune publication, aucun secret, aucune écriture sur main ni sur magot-data.
+name: P2-0 versions Overture
+on:
+  push:
+    branches: [p2-0-mesure]
+    paths: [".github/workflows/p2-0-versions.yml"]
+permissions:
+  contents: write
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pyarrow shapely numpy
+      - name: Versions disponibles
+        run: |
+          python3 -c "
+          import pyarrow.fs as f; fs=f.S3FileSystem(anonymous=True, region='us-west-2')
+          r=sorted(x.path.split('/')[-1] for x in fs.get_file_info(f.FileSelector('overturemaps-us-west-2/release/')) if x.type==f.FileType.Directory)
+          print(r); open('/tmp/v.txt','w').write(' '.join(r[-2:]))"
+          cat /tmp/v.txt
+      - name: Contours (dernière version, réutilisés pour les deux : seule l'identité des lieux est mesurée)
+        timeout-minutes: 60
+        run: python3 fabrication/overture.py base $(cut -d' ' -f2 /tmp/v.txt) --contours /tmp/contours.json --seulement contours
+      - name: Fabrication des deux versions sur les 4 zones
+        run: |
+          set -o pipefail; mkdir -p /tmp/p
+          for V in $(cat /tmp/v.txt); do
+            for Z in "bxl 4.05,50.65,4.65,51.05" "paris 2.05,48.65,2.65,49.05" "stvalery 1.35,49.98,1.95,50.38" "geneve 5.85,46.0,6.45,46.4"; do set -- $Z
+              rm -rf base; /usr/bin/time -f "%e s %M ko" python3 fabrication/overture.py base "$V" --bbox "$2" --seuil 2000000 --pas 4 --contours /tmp/contours.json --accepter 2>&1 | tail -4
+              mkdir -p /tmp/p/$V/$1; cp -r base/ov/$V/lieux /tmp/p/$V/$1/; cp base/ov/$V/manifeste.json /tmp/p/$V/$1/ 2>/dev/null || true; done; done
+          du -sh /tmp/p; find /tmp/p -type f | wc -l
+      - name: Résultat dans la branche p2-0-donnees
+        run: |
+          git config user.name magot-osm; git config user.email magot-osm@users.noreply.github.com
+          export GIT_INDEX_FILE=/tmp/ix; rm -f $GIT_INDEX_FILE; git --work-tree=/tmp/p add -A; A=$(git write-tree); unset GIT_INDEX_FILE
+          C=$(git commit-tree $A -m "P2-0 : deux versions d'Overture, 4 zones"); git push -qf origin "$C:refs/heads/p2-0-donnees"
