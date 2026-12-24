@@ -6,6 +6,8 @@ on:
       suffixe: { description: 'Suffixe de version (essai de deux générations sur le même export)', default: '' }
       exporter: { description: 'Écrire les zones témoins dans le journal : oui / non', default: 'non' }
 permissions: { contents: read }
+# DT-36 : une seule fabrication ou publication à la fois ; la suivante attend et repart de l'état laissé par la précédente
+concurrency: { group: dt-base, cancel-in-progress: false }
 jobs:
   fabrication:
     runs-on: ubuntu-latest
@@ -14,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node datatourisme/essai/essais.mjs
+      - run: node datatourisme/essai/essais.mjs && node datatourisme/essai/essais-en-ligne.mjs
       - uses: actions/cache/restore@v4
         with: { path: "ancien\nprecedent", key: dt-paire-neant, restore-keys: dt-paire- }
       - run: |
@@ -23,7 +25,7 @@ jobs:
           curl -sfL --retry 3 -o /tmp/dt.zip "$U"; echo "$U"; ls -l /tmp/dt.zip; free -g | head -2
           ls -l ancien 2>/dev/null || true
           # la base de départ est EXACTEMENT ce que l'exécution d'avant avait préparé à déployer (génération courante et la sienne d'avant)
-          if [ -d precedent ]; then mv precedent base; cat base/courante.json; echo; fi
+          if [ -d precedent ]; then mv precedent base; cat base/courante.json; echo; mkdir -p verif; node datatourisme/precedente.mjs base ancien verif; fi
           V=$(sha256sum /tmp/dt.zip | cut -c1-8); [ -n "$SUFFIXE" ] && export VERSION="$(date -u +%F)-$V-r4$SUFFIXE"
           ANCIEN=$([ -d ancien ] && echo ancien) node --max-old-space-size=13800 datatourisme/fabriquer.mjs /tmp/dt.zip base temoins-frais
           node datatourisme/rapport.mjs base temoins-frais ancien nouveau $([ "$EXPORTER" = oui ] && echo zones)

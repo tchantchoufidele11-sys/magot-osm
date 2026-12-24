@@ -1,0 +1,41 @@
+# Étape 2b — met en ligne la base DATAtourisme SEULE sur un site Pages d'essai, séparé. Lancement à la main uniquement ; aucune actualisation automatique ; l'app n'est pas raccordée.
+name: dt-2b-publication (site d'essai, à la main)
+on:
+  workflow_dispatch:
+    inputs:
+      confirmer: { description: "Écrire « publier » après l'accord de Loïc", default: '' }
+permissions: { contents: read }
+concurrency: { group: dt-base, cancel-in-progress: false }
+env: { PROJET: magot-dt-test }
+jobs:
+  publication:
+    if: inputs.confirmer == 'publier'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node datatourisme/essai/essais.mjs && node datatourisme/essai/essais-en-ligne.mjs
+      - uses: actions/cache/restore@v4
+        with: { path: "ancien\nprecedent", key: dt-paire-neant, restore-keys: dt-paire-, fail-on-cache-miss: true }
+      - name: Contrôle avant envoi
+        run: |
+          mkdir -p nouveau; node datatourisme/precedente.mjs precedent ancien nouveau || { echo "base préparée non conforme : rien n'est publié"; exit 1; }
+          N=$(find precedent -type f | wc -l); echo "fichiers $N"; [ "$N" -lt 19500 ]; [ "$(find precedent -type f -size +24M | wc -l)" = 0 ]
+          node datatourisme/en-ligne.mjs inventaire precedent inventaire.json
+      - name: Envoi
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
+        run: |
+          npx --yes wrangler@3.114.0 pages project list 2>/dev/null | grep -qw "$PROJET" || npx --yes wrangler@3.114.0 pages project create "$PROJET" --production-branch main
+          npx --yes wrangler@3.114.0 pages deploy precedent --project-name "$PROJET" --branch main --commit-dirty=true
+      - name: Contrôle en ligne (tous les fichiers, contre l'inventaire établi avant l'envoi)
+        run: |
+          sleep 45; node datatourisme/temoins-frais.mjs temoins-frais; node datatourisme/en-ligne.mjs controler https://$PROJET.pages.dev/ inventaire.json temoins-frais
+      - name: Lecture depuis un vrai navigateur, autre origine
+        if: always()
+        run: |
+          cd datatourisme && npm i --no-save --no-audit --no-fund playwright@1.63.0 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1; node navigateur.mjs https://$PROJET.pages.dev/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: dt-2b-inventaire, path: inventaire.json }
