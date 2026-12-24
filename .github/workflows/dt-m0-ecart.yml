@@ -1,0 +1,12 @@
+name: dt-m0-ecart (mesure DATAtourisme, rien n'est publié)
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --max-old-space-size=12000 datatourisme/ecart.mjs
