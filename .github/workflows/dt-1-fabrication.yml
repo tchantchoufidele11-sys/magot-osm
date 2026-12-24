@@ -1,0 +1,27 @@
+name: dt-1-fabrication (base DATAtourisme à l'essai, rien n'est publié)
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  fabrication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node datatourisme/essai/essais.mjs
+      - uses: actions/cache/restore@v4
+        with: { path: ancien, key: dt-inventaire-neant, restore-keys: dt-inventaire- }
+      - run: |
+          node datatourisme/temoins-frais.mjs temoins-frais
+          U=$(curl -sf https://www.data.gouv.fr/api/1/datasets/5b598be088ee387c0c353714/ | node -e "let t='';process.stdin.on('data',b=>t+=b).on('end',()=>console.log(JSON.parse(t).resources.find(r=>r.title==='datatourisme.nt.zip').latest))")
+          curl -sfL --retry 3 -o /tmp/dt.zip "$U"; ls -l /tmp/dt.zip; free -g | head -2
+          cp datatourisme/temoins/*.json /tmp/ 2>/dev/null; mkdir -p tous; for f in datatourisme/temoins/*.json; do cp $f tous/matin-$(basename $f); done; for f in temoins-frais/*.json; do cp $f tous/jour-$(basename $f); done
+          sed -i -E 's/^\{"nom": ?"([^"]+)"/{"nom":"matin \1"/' tous/matin-*.json; sed -i -E 's/^\{"nom": ?"([^"]+)"/{"nom":"jour \1"/' tous/jour-*.json
+          ANCIEN=ancien/inventaire.tsv.gz node --max-old-space-size=13500 datatourisme/fabriquer.mjs /tmp/dt.zip base tous
+          node datatourisme/rapport.mjs base tous; du -sh base; mkdir -p ancien; cp base/generations/*/technique/inventaire.tsv.gz ancien/
+      - uses: actions/cache/save@v4
+        with: { path: ancien, key: "dt-inventaire-${{ github.run_id }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: dt-base-essai, path: "base\ndt-bilan.json", retention-days: 14 }
