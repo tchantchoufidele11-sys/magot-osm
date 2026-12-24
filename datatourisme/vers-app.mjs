@@ -1,0 +1,4 @@
+// Fiche de la base -> objet « lieu » du Worker (/datatourisme/places), tel que exDeDT le reçoit aujourd'hui. Mêmes champs, mêmes coupes (300, 120, 20).
+// Quand la source donne plusieurs valeurs, elle n'a pas d'ordre : l'API en prend une ; ici, choix stable (premier contact ayant un téléphone, sinon le premier).
+export function versWorker(f, dico) { const k = f.k || [], c = k.find(x => x.t) || k[0] || {}, a = (f.a || [])[0] || { r: [] };
+  return { nom: f.n, description: f.d || '', ville: a.v || '', adresse: [(a.r || [])[0], a.c, a.v].filter(Boolean).join(', '), lat: f.la ?? null, lng: f.lo ?? null, tel: (c.t || [])[0] || '', web: (c.w || [])[0] || '', image: f.i || '', types: f.t, uuid: f.u, source: 'datatourisme', producteur: (f.p || '').replace(/\s+/g, ' ').slice(0, 120), maj: f.m || '', revues: (f.r || []).slice(0, 20).map(q => ({ cle: q.slice(0, 80), libelle: ((dico[q] || [''])[0] || '').slice(0, 120), types: ((dico[q] || [])[1] || []).slice(0, 20) })) }; }

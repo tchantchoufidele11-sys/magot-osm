@@ -1,5 +1,9 @@
 name: dt-1-fabrication (base DATAtourisme à l'essai, rien n'est publié)
-on: { workflow_dispatch: {} }
+on:
+  workflow_dispatch:
+    inputs:
+      premiere: { description: 'Première fabrication (aucune mesure précédente) : oui / non', default: 'non' }
+      exporter: { description: 'Écrire les zones témoins dans le journal : oui / non', default: 'non' }
 permissions: { contents: read }
 jobs:
   fabrication:
@@ -17,10 +21,12 @@ jobs:
           U=$(curl -sf https://www.data.gouv.fr/api/1/datasets/5b598be088ee387c0c353714/ | node -e "let t='';process.stdin.on('data',b=>t+=b).on('end',()=>console.log(JSON.parse(t).resources.find(r=>r.title==='datatourisme.nt.zip').latest))")
           curl -sfL --retry 3 -o /tmp/dt.zip "$U"; echo "$U"; ls -l /tmp/dt.zip; free -g | head -2
           ls -l ancien 2>/dev/null || true
-          ANCIEN=ancien node --max-old-space-size=13500 datatourisme/fabriquer.mjs /tmp/dt.zip base temoins-frais
-          node datatourisme/rapport.mjs base temoins-frais ancien nouveau; du -sh base; rm -rf ancien; mv nouveau ancien
+          ANCIEN=ancien node --max-old-space-size=13800 datatourisme/fabriquer.mjs /tmp/dt.zip base temoins-frais
+          node datatourisme/rapport.mjs base temoins-frais ancien nouveau $([ "$EXPORTER" = oui ] && echo zones)
+          node datatourisme/deployer.mjs base deploiement; find deploiement -type f | wc -l; du -sh base deploiement; rm -rf ancien; mv nouveau ancien
+        env: { PREMIERE: "${{ inputs.premiere }}", EXPORTER: "${{ inputs.exporter }}" }
       - uses: actions/cache/save@v4
         with: { path: ancien, key: "dt-inventaire-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: dt-base-essai, path: "base\ndt-bilan.json", retention-days: 14 }
+        with: { name: dt-base-essai, path: "base\ndeploiement\ntemoins-frais\ndt-bilan.json", retention-days: 14 }
