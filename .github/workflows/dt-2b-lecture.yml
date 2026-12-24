@@ -1,0 +1,19 @@
+# Lecture seule du site d'essai : cache du navigateur, et inventaire du dernier envoi écrit dans le journal. Ne publie rien, n'utilise aucun secret.
+name: dt-2b-lecture (contrôle du site d'essai, rien n'est publié)
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  lecture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache/restore@v4
+        with: { path: "ancien\nprecedent", key: dt-paire-51626667965, fail-on-cache-miss: true }
+      - run: |
+          node datatourisme/en-ligne.mjs inventaire precedent inventaire.json; node datatourisme/temoins-frais.mjs temoins-frais; node datatourisme/en-ligne.mjs controler https://magot-dt-test.pages.dev/ inventaire.json temoins-frais
+          node -e "const z=require('zlib').brotliCompressSync(require('fs').readFileSync('inventaire.json')).toString('base64');for(let i=0;i<z.length;i+=8000)console.log('B64 '+z.slice(i,i+8000))"
+      - if: always()
+        run: cd datatourisme && npm i --no-save --no-audit --no-fund playwright@1.63.0 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1; node navigateur.mjs https://magot-dt-test.pages.dev/
