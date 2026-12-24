@@ -1,0 +1,16 @@
+name: dt-m0-complet (mesure DATAtourisme, rien n'est publié)
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          set -o pipefail
+          U=$(curl -sf https://www.data.gouv.fr/api/1/datasets/5b598be088ee387c0c353714/ | node -e "let t='';process.stdin.on('data',b=>t+=b).on('end',()=>console.log(JSON.parse(t).resources.find(r=>r.title==='datatourisme.nt.zip').latest))")
+          curl -sfL --retry 3 -o /tmp/dt.zip "$U"; ls -l /tmp/dt.zip; unzip -l /tmp/dt.zip; date
+          time unzip -p /tmp/dt.zip | LC_ALL=C grep -aE '^[^ ]+ <[^>]*(telephone|hasContact|hasMainRepresentation|hasAnnotation|isCoveredBy|credits|locator|hasRelatedResource)> ' | node --max-old-space-size=13000 datatourisme/complet.mjs
