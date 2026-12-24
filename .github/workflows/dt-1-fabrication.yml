@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       premiere: { description: 'Première fabrication (aucune mesure précédente) : oui / non', default: 'non' }
+      suffixe: { description: 'Suffixe de version (essai de deux générations sur le même export)', default: '' }
       exporter: { description: 'Écrire les zones témoins dans le journal : oui / non', default: 'non' }
 permissions: { contents: read }
 jobs:
@@ -15,18 +16,21 @@ jobs:
         with: { node-version: 22 }
       - run: node datatourisme/essai/essais.mjs
       - uses: actions/cache/restore@v4
-        with: { path: ancien, key: dt-inventaire-neant, restore-keys: dt-inventaire- }
+        with: { path: "ancien\nprecedent", key: dt-paire-neant, restore-keys: dt-paire- }
       - run: |
           node datatourisme/temoins-frais.mjs temoins-frais
           U=$(curl -sf https://www.data.gouv.fr/api/1/datasets/5b598be088ee387c0c353714/ | node -e "let t='';process.stdin.on('data',b=>t+=b).on('end',()=>console.log(JSON.parse(t).resources.find(r=>r.title==='datatourisme.nt.zip').latest))")
           curl -sfL --retry 3 -o /tmp/dt.zip "$U"; echo "$U"; ls -l /tmp/dt.zip; free -g | head -2
           ls -l ancien 2>/dev/null || true
-          ANCIEN=ancien node --max-old-space-size=13800 datatourisme/fabriquer.mjs /tmp/dt.zip base temoins-frais
+          # la base de départ est EXACTEMENT ce que l'exécution d'avant avait préparé à déployer (génération courante et la sienne d'avant)
+          if [ -d precedent ]; then mv precedent base; cat base/courante.json; echo; fi
+          V=$(sha256sum /tmp/dt.zip | cut -c1-8); [ -n "$SUFFIXE" ] && export VERSION="$(date -u +%F)-$V-r4$SUFFIXE"
+          ANCIEN=$([ -d ancien ] && echo ancien) node --max-old-space-size=13800 datatourisme/fabriquer.mjs /tmp/dt.zip base temoins-frais
           node datatourisme/rapport.mjs base temoins-frais ancien nouveau $([ "$EXPORTER" = oui ] && echo zones)
-          node datatourisme/deployer.mjs base deploiement; find deploiement -type f | wc -l; du -sh base deploiement; rm -rf ancien; mv nouveau ancien
-        env: { PREMIERE: "${{ inputs.premiere }}", EXPORTER: "${{ inputs.exporter }}" }
+          node datatourisme/deployer.mjs base deploiement; node datatourisme/precedente.mjs deploiement ancien nouveau; find deploiement -type f | wc -l; du -sh base deploiement; rm -rf ancien; mv nouveau ancien; cp -r deploiement precedent
+        env: { PREMIERE: "${{ inputs.premiere }}", EXPORTER: "${{ inputs.exporter }}", SUFFIXE: "${{ inputs.suffixe }}" }
       - uses: actions/cache/save@v4
-        with: { path: ancien, key: "dt-inventaire-${{ github.run_id }}" }
+        with: { path: "ancien\nprecedent", key: "dt-paire-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: dt-base-essai, path: "base\ndeploiement\ntemoins-frais\ndt-bilan.json", retention-days: 14 }
+        with: { name: dt-base-essai, path: "deploiement\ntemoins-frais\ndt-bilan.json", retention-days: 14 }
