@@ -15,11 +15,10 @@ jobs:
       - run: |
           node datatourisme/temoins-frais.mjs temoins-frais
           U=$(curl -sf https://www.data.gouv.fr/api/1/datasets/5b598be088ee387c0c353714/ | node -e "let t='';process.stdin.on('data',b=>t+=b).on('end',()=>console.log(JSON.parse(t).resources.find(r=>r.title==='datatourisme.nt.zip').latest))")
-          curl -sfL --retry 3 -o /tmp/dt.zip "$U"; ls -l /tmp/dt.zip; free -g | head -2
-          cp datatourisme/temoins/*.json /tmp/ 2>/dev/null; mkdir -p tous; for f in datatourisme/temoins/*.json; do cp $f tous/matin-$(basename $f); done; for f in temoins-frais/*.json; do cp $f tous/jour-$(basename $f); done
-          sed -i -E 's/^\{"nom": ?"([^"]+)"/{"nom":"matin \1"/' tous/matin-*.json; sed -i -E 's/^\{"nom": ?"([^"]+)"/{"nom":"jour \1"/' tous/jour-*.json
-          ANCIEN=ancien/inventaire.tsv.gz node --max-old-space-size=13500 datatourisme/fabriquer.mjs /tmp/dt.zip base tous
-          node datatourisme/rapport.mjs base tous; du -sh base; mkdir -p ancien; cp base/generations/*/technique/inventaire.tsv.gz ancien/
+          curl -sfL --retry 3 -o /tmp/dt.zip "$U"; echo "$U"; ls -l /tmp/dt.zip; free -g | head -2
+          ls -l ancien 2>/dev/null || true
+          ANCIEN=ancien node --max-old-space-size=13500 datatourisme/fabriquer.mjs /tmp/dt.zip base temoins-frais
+          node datatourisme/rapport.mjs base temoins-frais ancien nouveau; du -sh base; rm -rf ancien; mv nouveau ancien
       - uses: actions/cache/save@v4
         with: { path: ancien, key: "dt-inventaire-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v4
