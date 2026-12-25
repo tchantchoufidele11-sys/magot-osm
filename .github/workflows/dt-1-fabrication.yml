@@ -16,9 +16,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node datatourisme/essai/essais.mjs && node datatourisme/essai/essais-en-ligne.mjs
+      - run: node datatourisme/essai/essais.mjs && node datatourisme/essai/essais-en-ligne.mjs && node datatourisme/essai/essais-ecarts.mjs
       - uses: actions/cache/restore@v4
         with: { path: "ancien\nprecedent", key: dt-paire-neant, restore-keys: dt-paire- }
+      # DT-38 : registre des écarts, gardé d'un passage à l'autre, y compris après un refus
+      - uses: actions/cache/restore@v4
+        with: { path: ecarts-suivi, key: dt-ecarts-neant, restore-keys: dt-ecarts- }
       - run: |
           node datatourisme/temoins-frais.mjs temoins-frais
           U=$(curl -sf https://www.data.gouv.fr/api/1/datasets/5b598be088ee387c0c353714/ | node -e "let t='';process.stdin.on('data',b=>t+=b).on('end',()=>console.log(JSON.parse(t).resources.find(r=>r.title==='datatourisme.nt.zip').latest))")
@@ -27,12 +30,18 @@ jobs:
           # la base de départ est EXACTEMENT ce que l'exécution d'avant avait préparé à déployer (génération courante et la sienne d'avant)
           if [ -d precedent ]; then mv precedent base; cat base/courante.json; echo; mkdir -p verif; node datatourisme/precedente.mjs base ancien verif; fi
           V=$(sha256sum /tmp/dt.zip | cut -c1-8); [ -n "$SUFFIXE" ] && export VERSION="$(date -u +%F)-$V-r4$SUFFIXE"
-          ANCIEN=$([ -d ancien ] && echo ancien) node --max-old-space-size=13800 datatourisme/fabriquer.mjs /tmp/dt.zip base temoins-frais
+          CODE=0; ANCIEN=$([ -d ancien ] && echo ancien) GARDER=oui node --max-old-space-size=13800 datatourisme/fabriquer.mjs /tmp/dt.zip base temoins-frais || CODE=$?
+          # comptés et suivis AUSSI en cas de refus ; ces deux outils observent, le refus reste un refus
+          if [ -f dt-bilan.json ]; then node --max-old-space-size=6000 datatourisme/comparer.mjs base dt-bilan.json dt-comparaison.json || true; node datatourisme/suivi.mjs ecarts-suivi/registre.json dt-bilan.json || true; fi
+          rm -rf base/encours-*; [ $CODE = 0 ] || exit $CODE
           node datatourisme/rapport.mjs base temoins-frais ancien nouveau $([ "$EXPORTER" = oui ] && echo zones)
           node datatourisme/deployer.mjs base deploiement; node datatourisme/precedente.mjs deploiement ancien nouveau; find deploiement -type f | wc -l; du -sh base deploiement; rm -rf ancien; mv nouveau ancien; cp -r deploiement precedent
         env: { PREMIERE: "${{ inputs.premiere }}", EXPORTER: "${{ inputs.exporter }}", SUFFIXE: "${{ inputs.suffixe }}" }
       - uses: actions/cache/save@v4
         with: { path: "ancien\nprecedent", key: "dt-paire-${{ github.run_id }}" }
+      - uses: actions/cache/save@v4
+        if: always()
+        with: { path: ecarts-suivi, key: "dt-ecarts-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: dt-base-essai, path: "deploiement\ntemoins-frais\ndt-bilan.json", retention-days: 14 }
+        with: { name: dt-base-essai, path: "deploiement\ntemoins-frais\ndt-bilan.json\ndt-comparaison.json\necarts-suivi", retention-days: 14 }
