@@ -32,10 +32,11 @@ jobs:
           V=$(sha256sum /tmp/dt.zip | cut -c1-8); [ -n "$SUFFIXE" ] && export VERSION="$(date -u +%F)-$V-r4$SUFFIXE"
           CODE=0; ANCIEN=$([ -d ancien ] && echo ancien) GARDER=oui node --max-old-space-size=13800 datatourisme/fabriquer.mjs /tmp/dt.zip base temoins-frais || CODE=$?
           # comptés et suivis AUSSI en cas de refus ; ces deux outils observent, le refus reste un refus
-          if [ -f dt-bilan.json ]; then DATES=oui node --max-old-space-size=9000 datatourisme/comparer.mjs base dt-bilan.json dt-comparaison.json ancien || true
+          if [ -f dt-bilan.json ]; then DATES=oui node --max-old-space-size=9000 datatourisme/comparer.mjs base dt-bilan.json dt-comparaison.json ancien || { echo "comparaison (code $?)" >> observation-ko.txt; echo "::error title=Comparaison des generations::echec, voir le journal"; }
             # DT-41 : ce que le site d'essai rend réellement en ce moment (lecture seule) ; DT-39 : copie durable du registre dans le dépôt
             curl -sf --max-time 30 -o servie.json https://magot-dt-test.pages.dev/courante.json || rm -f servie.json
-            node datatourisme/suivi.mjs ecarts-suivi/registre.json dt-bilan.json - servie.json datatourisme/suivi/registre.json || true; fi
+            node datatourisme/suivi.mjs ecarts-suivi/registre.json dt-bilan.json - servie.json datatourisme/suivi/registre.json || { echo "registre des ecarts (code $?)" >> observation-ko.txt; echo "::error title=Registre des ecarts::echec, voir le journal"; }
+          else echo "bilan absent : ni comparaison ni registre" >> observation-ko.txt; fi
           rm -rf base/encours-*; [ $CODE = 0 ] || exit $CODE
           node datatourisme/rapport.mjs base temoins-frais ancien nouveau $([ "$EXPORTER" = oui ] && echo zones)
           node datatourisme/deployer.mjs base deploiement; node datatourisme/precedente.mjs deploiement ancien nouveau; find deploiement -type f | wc -l; du -sh base deploiement; rm -rf ancien; mv nouveau ancien; cp -r deploiement precedent
@@ -47,4 +48,11 @@ jobs:
         with: { path: ecarts-suivi, key: "dt-ecarts-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: dt-base-essai, path: "deploiement\ntemoins-frais\ndt-bilan.json\ndt-comparaison.json\necarts-suivi", retention-days: 14 }
+        with: { name: dt-base-essai, path: "deploiement\ntemoins-frais\ndt-bilan.json\ndt-comparaison.json\necarts-suivi\nobservation-ko.txt", retention-days: 14 }
+      # DT-45 : un échec des outils d'observation ne change pas le verdict de la base, mais il rend l'exécution rouge et il est écrit en clair
+      - name: Observation (comparaison et registre)
+        if: always()
+        run: |
+          if [ -s observation-ko.txt ]; then { echo "### Observation en échec"; cat observation-ko.txt; } | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          if [ ! -s ecarts-suivi/registre.json ]; then echo "### Registre des écarts absent" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          echo "Comparaison et registre : faits" | tee -a "$GITHUB_STEP_SUMMARY"
