@@ -32,7 +32,10 @@ jobs:
           V=$(sha256sum /tmp/dt.zip | cut -c1-8); [ -n "$SUFFIXE" ] && export VERSION="$(date -u +%F)-$V-r4$SUFFIXE"
           CODE=0; ANCIEN=$([ -d ancien ] && echo ancien) GARDER=oui node --max-old-space-size=13800 datatourisme/fabriquer.mjs /tmp/dt.zip base temoins-frais || CODE=$?
           # comptés et suivis AUSSI en cas de refus ; ces deux outils observent, le refus reste un refus
-          if [ -f dt-bilan.json ]; then node --max-old-space-size=6000 datatourisme/comparer.mjs base dt-bilan.json dt-comparaison.json ancien || true; node datatourisme/suivi.mjs ecarts-suivi/registre.json dt-bilan.json || true; fi
+          if [ -f dt-bilan.json ]; then DATES=oui node --max-old-space-size=9000 datatourisme/comparer.mjs base dt-bilan.json dt-comparaison.json ancien || true
+            # DT-41 : ce que le site d'essai rend réellement en ce moment (lecture seule) ; DT-39 : copie durable du registre dans le dépôt
+            curl -sf --max-time 30 -o servie.json https://magot-dt-test.pages.dev/courante.json || rm -f servie.json
+            node datatourisme/suivi.mjs ecarts-suivi/registre.json dt-bilan.json - servie.json datatourisme/suivi/registre.json || true; fi
           rm -rf base/encours-*; [ $CODE = 0 ] || exit $CODE
           node datatourisme/rapport.mjs base temoins-frais ancien nouveau $([ "$EXPORTER" = oui ] && echo zones)
           node datatourisme/deployer.mjs base deploiement; node datatourisme/precedente.mjs deploiement ancien nouveau; find deploiement -type f | wc -l; du -sh base deploiement; rm -rf ancien; mv nouveau ancien; cp -r deploiement precedent

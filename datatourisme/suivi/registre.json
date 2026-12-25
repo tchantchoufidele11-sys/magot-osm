@@ -1,0 +1,138 @@
+{
+ "ecarts": {
+  "treport|0a5270d9-f0ca-30f1-94c3-b761eb6f3533|mise à jour": {
+   "zone": "treport",
+   "uuid": "0a5270d9-f0ca-30f1-94c3-b761eb6f3533",
+   "champ": "mise à jour",
+   "premier": "2026-12-25",
+   "dernier": "2026-12-25",
+   "jours": [
+    "2026-12-25"
+   ],
+   "detail": [
+    "2026-12-21",
+    "2026-12-23"
+   ],
+   "dateSeule": true,
+   "resolu": null,
+   "episodes": []
+  },
+  "treport|4710ef57-d8a5-3cae-8e47-1c7f57b7afb1|absente": {
+   "zone": "treport",
+   "uuid": "4710ef57-d8a5-3cae-8e47-1c7f57b7afb1",
+   "champ": "absente",
+   "premier": "2026-12-25",
+   "dernier": "2026-12-25",
+   "jours": [
+    "2026-12-25"
+   ],
+   "detail": "Visite : Port Center",
+   "dateSeule": false,
+   "resolu": null,
+   "episodes": []
+  },
+  "treport|6a343e02-145a-3c18-8b08-c57066386959|absente": {
+   "zone": "treport",
+   "uuid": "6a343e02-145a-3c18-8b08-c57066386959",
+   "champ": "absente",
+   "premier": "2026-12-25",
+   "dernier": "2026-12-25",
+   "jours": [
+    "2026-12-25"
+   ],
+   "detail": "Réveillon de Noël",
+   "dateSeule": false,
+   "resolu": null,
+   "episodes": []
+  },
+  "treport|b95812e8-44d4-36c4-b7c0-bb9e6c880d12|absente": {
+   "zone": "treport",
+   "uuid": "b95812e8-44d4-36c4-b7c0-bb9e6c880d12",
+   "champ": "absente",
+   "premier": "2026-12-25",
+   "dernier": "2026-12-25",
+   "jours": [
+    "2026-12-25"
+   ],
+   "detail": "Visite de la Mémothèque de Criel-sur-Mer",
+   "dateSeule": false,
+   "resolu": null,
+   "episodes": []
+  },
+  "treport|b9adfb28-cced-3e52-803e-ce6ae267eee7|mise à jour": {
+   "zone": "treport",
+   "uuid": "b9adfb28-cced-3e52-803e-ce6ae267eee7",
+   "champ": "mise à jour",
+   "premier": "2026-12-25",
+   "dernier": "2026-12-25",
+   "jours": [
+    "2026-12-25"
+   ],
+   "detail": [
+    "2026-12-21",
+    "2026-12-23"
+   ],
+   "dateSeule": true,
+   "resolu": null,
+   "episodes": []
+  },
+  "treport|c1b603ab-1489-389a-9939-78fc9200576a|absente": {
+   "zone": "treport",
+   "uuid": "c1b603ab-1489-389a-9939-78fc9200576a",
+   "champ": "absente",
+   "premier": "2026-12-25",
+   "dernier": "2026-12-25",
+   "jours": [
+    "2026-12-25"
+   ],
+   "detail": "Visite : Port Center",
+   "dateSeule": false,
+   "resolu": null,
+   "episodes": []
+  },
+  "treport|d08086f2-64b2-350e-845e-05d1676ae314|mise à jour": {
+   "zone": "treport",
+   "uuid": "d08086f2-64b2-350e-845e-05d1676ae314",
+   "champ": "mise à jour",
+   "premier": "2026-12-25",
+   "dernier": "2026-12-25",
+   "jours": [
+    "2026-12-25"
+   ],
+   "detail": [
+    "2026-12-15",
+    "2026-12-23"
+   ],
+   "dateSeule": true,
+   "resolu": null,
+   "episodes": []
+  },
+  "treport|fc08154a-f14f-3f96-a75c-da51f14bb6b4|absente": {
+   "zone": "treport",
+   "uuid": "fc08154a-f14f-3f96-a75c-da51f14bb6b4",
+   "champ": "absente",
+   "premier": "2026-12-25",
+   "dernier": "2026-12-25",
+   "jours": [
+    "2026-12-25"
+   ],
+   "detail": "Visite guidée du Kahl-Burg",
+   "dateSeule": false,
+   "resolu": null,
+   "episodes": []
+  }
+ },
+ "passages": [
+  {
+   "jour": "2026-12-25",
+   "version": "2026-12-25-2b926086-r4",
+   "valide": false,
+   "servie": "2026-12-24-5513acc4-r4-essai2",
+   "ecarts": 8
+  }
+ ],
+ "derniereValide": {
+  "version": "2026-12-24-5513acc4-r4-essai2",
+  "jour": "2026-12-24"
+ }
+}
