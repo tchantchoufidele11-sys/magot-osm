@@ -77,8 +77,8 @@ jobs:
       - run: node wikidata-base/redirections.mjs t prep prep/redirections.json
       - run: mkdir base; seq 0 31 | xargs -P 2 -I{} node --max-old-space-size=7000 wikidata-base/assembler.mjs seau {} t prep base
       - run: node --max-old-space-size=12000 wikidata-base/assembler.mjs fin t prep base prep/source.json
-      - run: node --max-old-space-size=8000 wikidata-base/comparer.mjs base comparaison.json
       - uses: actions/upload-artifact@v4
         with: { name: base-wikidata, path: base, retention-days: 30 }
+      - run: node --max-old-space-size=8000 wikidata-base/comparer.mjs base comparaison.json
       - uses: actions/upload-artifact@v4
         with: { name: rapport, path: "base/rapport.json\ncomparaison.json", retention-days: 90 }
