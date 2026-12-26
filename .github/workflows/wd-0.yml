@@ -1,0 +1,17 @@
+name: wd-0 (mesure Wikidata, rien n'est publié)
+# Lecture seule : aucun secret, aucun cache, aucune écriture dans le dépôt. Lancement à la main uniquement.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: wd-0, cancel-in-progress: false }
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get install -y -q lbzip2 bzip2 | tail -1; node wikidata/essai.mjs
+      - run: bash wikidata/mesurer.sh wd0-sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: wd-0, path: wd0-sortie, retention-days: 14 }
