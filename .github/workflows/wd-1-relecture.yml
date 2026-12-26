@@ -2,7 +2,7 @@ name: wd-1-relecture (explique les écarts, rien n'est publié)
 # Lecture seule : relit la base gardée par une exécution de wd-1. Aucun secret, aucune écriture.
 on:
   workflow_dispatch:
-    inputs: { execution: { type: string, required: true } }
+    inputs: { execution: { type: string, required: true }, script: { type: choice, options: [diagnostic, extrait], default: diagnostic }, garder: { type: boolean, default: false, description: garder la génération 90 jours de plus } }
 permissions: { contents: read, actions: read }
 jobs:
   relecture:
@@ -14,4 +14,9 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/download-artifact@v4
         with: { name: base-wikidata, path: base, run-id: "${{ inputs.execution }}", github-token: "${{ github.token }}" }
-      - run: node --max-old-space-size=8000 wikidata-base/diagnostic.mjs base
+      - env: { SCRIPT: "${{ inputs.script }}" }
+        run: node --max-old-space-size=8000 "wikidata-base/$SCRIPT.mjs" base
+      # la même génération, relue et conforme, gardée plus longtemps (stockage gratuit du dépôt public)
+      - if: ${{ inputs.garder }}
+        uses: actions/upload-artifact@v4
+        with: { name: base-wikidata, path: base, retention-days: 90 }
