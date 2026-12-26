@@ -1,0 +1,7 @@
+/* WD-1 : partie des tuiles utile à la lecture, sans aucun module de Node (Worker, téléphone). */
+export const COTE = 8, ZMAX = 8, SEAUX = 32, BI = Math.ceil(180 / COTE), BO = 360 / COTE; export const cote = z => COTE / 2 ** z;
+const borne = (x, n) => Math.max(0, Math.min(n - 1, x)); export const cleTuile = (z, lat, lng) => { const c = cote(z), k = 2 ** z; return z + '_' + borne(Math.floor((lat + 90) / c), BI * k) + '_' + borne(Math.floor((lng + 180) / c), BO * k); };
+export const boite = cle => { const [z, i, j] = cle.split('_').map(Number), c = cote(z); return [i * c - 90, j * c - 180, (i + 1) * c - 90, (j + 1) * c - 180]; };
+/* distance (m) d'un point à une tuile, jamais surestimée */
+const R = 6371000, km = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.min(1, Math.sqrt(x))); };
+export function distTuile(lat, lng, cle) { const [a0, o0, a1, o1] = boite(cle); let m = Infinity; for (const L of [lng, lng - 360, lng + 360]) { if (L >= o0 && L <= o1) { m = Math.min(m, lat < a0 ? (a0 - lat) * Math.PI / 180 * R : lat > a1 ? (lat - a1) * Math.PI / 180 * R : 0); continue; } for (const b of [o0, o1]) { const dl = Math.abs(b - L) * Math.PI / 180, p = Math.atan2(Math.tan(lat * Math.PI / 180), Math.cos(Math.min(dl, Math.PI))) * 180 / Math.PI; for (const la of [a0, a1, Math.min(a1, Math.max(a0, lat)), Math.min(a1, Math.max(a0, p))]) m = Math.min(m, km(lat, L, la, b)); } } return Math.max(0, m * 0.995 - 20); }

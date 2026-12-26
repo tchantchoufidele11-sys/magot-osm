@@ -1,0 +1,17 @@
+/* WD-1 : LA règle d'identité (route /lieu/qid du Worker), à UN SEUL endroit. Servie à la fabrication (nos bases) et par le serveur (fournisseurs en direct) : mêmes réponses, aucun fournisseur privilégié.
+   1. l'élément Wikidata qui déclare l'identifiant du fournisseur, s'il est seul au monde à le déclarer et à 1 km au plus ;
+   2. sinon, le seul élément à 250 m au plus dont un nom ou un alias, dans n'importe quelle langue, est identique au nom du lieu.
+   Quatre réponses, jamais confondues : trouvé ; ambigu (« plusieurs candidats ») ; absence confirmée (« aucun element », tout a été lu) ; « nom trop court ». Une panne n'est PAS une réponse : c'est l'appelant qui la dit (« wikidata_indisponible »). */
+import { LQ_RAYON_M, LQ_P1968_M, _lqVariantes, _lqDist } from './regles.mjs';
+/* voisins(lat, lng, m) -> éléments { q, lat, lng, noms } à m mètres au plus (ou un peu plus) ; declare(propriété, valeur) -> TOUS les éléments du monde { q, lat, lng } qui la déclarent, lat = null si l'élément n'a pas de position */
+export function identifier(x, voisins, declare) { const ids = x.ids || {}, V0 = String(x.n || '').slice(0, 150);
+  for (const P of Object.keys(ids)) { if (!ids[P]) continue; const L = declare(P, String(ids[P])); if (L.length === 1 && L[0].lat !== null) { const d = _lqDist(x.a, x.o, L[0].lat, L[0].lng); if (d <= LQ_P1968_M) return { qid: L[0].q, preuve: P.toLowerCase(), dist_m: Math.round(d) }; } }
+  const V = _lqVariantes(V0); if (!V.length) return { qid: null, raison: 'nom trop court' }; const bons = []; for (const e of voisins(x.a, x.o, LQ_RAYON_M)) { if (_lqDist(x.a, x.o, e.lat, e.lng) <= LQ_RAYON_M && V.some(v => e.noms.includes(v))) bons.push(e); }
+  if (bons.length === 1) { const e = bons[0]; return { qid: e.q, preuve: 'libelle', libelle: V.find(v => e.noms.includes(v)), dist_m: Math.round(_lqDist(x.a, x.o, e.lat, e.lng)) }; } return { qid: null, raison: bons.length ? 'plusieurs candidats' : 'aucun element' }; }
+/* WD-03 — les données EXACTES dont dépend une preuve : identifiant (avec sa base), nom et position, écrits d'une seule façon. Leur empreinte est gardée avec la preuve ; une seule lettre ou un seul mètre de différence, et la preuve ne vaut plus rien. */
+export function donnees(i, n, a, o) { n = String(n || '').trim().slice(0, 150); if (!i || !n || a == null || o == null || !isFinite(a) || !isFinite(o)) return null; return JSON.stringify([String(i), n, +(+a).toFixed(6), +(+o).toFixed(6)]); }
+export const TAILLE = 8;   /* octets gardés de l'empreinte SHA-256 */
+/* grille : tous les éléments d'un rayon, sans jamais en oublier un */
+const PAS = 0.02, R = 6371000;
+export function grille(E) { const G = new Map(), cle = (a, o) => a * 100000 + o, no = Math.round(360 / PAS), oi = o => ((Math.floor(o / PAS) % no) + no) % no; for (const e of E) { const k = cle(Math.floor(e.lat / PAS), oi(e.lng)), L = G.get(k); if (L) L.push(e); else G.set(k, [e]); }
+  return (lat, lng, m) => { const out = [], dA = m * 1.01 / R * 180 / Math.PI, a0 = Math.floor((lat - dA) / PAS), a1 = Math.floor((lat + dA) / PAS), cos = Math.cos(Math.min(90, Math.abs(lat) + dA) * Math.PI / 180), dO = cos < 1e-6 ? 180 : Math.min(180, dA / cos), n = Math.min(no, Math.floor((lng + dO) / PAS) - Math.floor((lng - dO) / PAS) + 1), o0 = Math.floor((lng - dO) / PAS); for (let a = a0; a <= a1; a++) for (let i = 0; i < n; i++) { const L = G.get(cle(a, (((o0 + i) % no) + no) % no)); if (L) for (const e of L) out.push(e); } return out; }; }

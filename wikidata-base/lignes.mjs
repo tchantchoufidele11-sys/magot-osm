@@ -1,0 +1,2 @@
+/* WD-1 : lignes d'un flux, coupées au seul retour à la ligne (la lecture par lignes de Node coupe aussi aux séparateurs U+2028 et U+2029, qui peuvent être dans un texte) */
+export async function* lignes(flux, brut) { const T = b => brut ? b : b.toString('utf8'); let R = []; for await (const b of flux) { let d = 0, i; while ((i = b.indexOf(10, d)) >= 0) { if (R.length) { R.push(b.subarray(d, i)); yield T(Buffer.concat(R)); R = []; } else yield T(b.subarray(d, i)); d = i + 1; } if (d < b.length) R.push(b.subarray(d)); } if (R.length) yield T(Buffer.concat(R)); }
