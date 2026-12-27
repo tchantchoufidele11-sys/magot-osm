@@ -2,7 +2,7 @@ name: wd-1-relecture (explique les écarts, rien n'est publié)
 # Lecture seule : relit la base gardée par une exécution de wd-1. Aucun secret, aucune écriture.
 on:
   workflow_dispatch:
-    inputs: { execution: { type: string, required: true }, script: { type: choice, options: [diagnostic, extrait], default: diagnostic }, garder: { type: boolean, default: false, description: garder la génération 90 jours de plus } }
+    inputs: { execution: { type: string, required: true }, script: { type: choice, options: [diagnostic, extrait, rejouer], default: diagnostic }, garder: { type: boolean, default: false, description: garder la génération 90 jours de plus } }
 permissions: { contents: read, actions: read }
 jobs:
   relecture:
