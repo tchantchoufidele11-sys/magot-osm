@@ -230,5 +230,5 @@ function base(charger, opt = {}) { const memos = { petits: new Map(), identite: 
 
 return { base };
 })();
-return { base, variantes: _lqVariantes };
+return { base, variantes: _lqVariantes, dist: _wdDist, passe: _u1bPasse };
 })();
