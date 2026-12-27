@@ -1,0 +1,15 @@
+name: dt-2-relecture (relit la base DATAtourisme acceptée, rien n'est publié)
+# Lecture seule : aucun secret, aucune écriture.
+on: { workflow_dispatch: { inputs: { execution: { type: string, required: true } } } }
+permissions: { contents: read, actions: read }
+jobs:
+  relecture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: dt-base-essai, path: recu, run-id: "${{ inputs.execution }}", github-token: "${{ github.token }}" }
+      - run: ls recu recu/deploiement | head -30; node datatourisme/extrait-zones.mjs recu/deploiement
