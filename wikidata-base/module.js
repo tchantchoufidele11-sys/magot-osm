@@ -184,7 +184,7 @@ function grille(E) { const G = new Map(), cle = (a, o) => a * 100000 + o, no = M
 
 return { identifier, grille, donnees, TAILLE };
 })();
-/* tuiles-lecture.mjs, 8ff1351b8d41bbb2 */
+/* tuiles-lecture.mjs, 26ad7695166b8dc7 */
 const { distTuile, cleTuile, sureLoin, boite } = (() => {
 /* WD-1 : partie des tuiles utile à la lecture, sans aucun module de Node (Worker, téléphone). */
 const COTE = 8, ZMAX = 8, SEAUX = 32, BI = Math.ceil(180 / COTE), BO = 360 / COTE; const cote = z => COTE / 2 ** z;
@@ -193,7 +193,7 @@ const boite = cle => { const [z, i, j] = cle.split('_').map(Number), c = cote(z)
 /* distance (m) d'un point à une tuile, jamais surestimée */
 const R = 6371000, km = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.min(1, Math.sqrt(x))); };
 /* tri rapide avant le calcul exact : vrai seulement si la tuile est SÛREMENT à plus de m mètres. Écart de latitude, puis borne basse de la distance pour l'écart de longitude (formule de haversine, latitude la plus haute des deux). b = boite(clé) */
-function sureLoin(lat, lng, b, m) { const r = Math.PI / 180, dA = lat < b[0] ? b[0] - lat : lat > b[2] ? lat - b[2] : 0; if (dA * r * R > m + 50) return true; const l = ((lng - b[1]) % 360 + 360) % 360, w = b[3] - b[1]; if (l <= w) return false; const dl = Math.min(l - w, 360 - l), c = Math.cos(Math.min(90, Math.max(Math.abs(lat), Math.abs(b[0]), Math.abs(b[2]))) * r); return 2 * R * Math.asin(Math.min(1, c * Math.sin(dl * r / 2))) > m + 50; }
+function sureLoin(lat, lng, b, m) { const r = Math.PI / 180, S = (m + 20) / 0.995 + 1 /* même marge que distTuile */, dA = lat < b[0] ? b[0] - lat : lat > b[2] ? lat - b[2] : 0; if (dA * r * R > S) return true; const l = ((lng - b[1]) % 360 + 360) % 360, w = b[3] - b[1]; if (l <= w) return false; const dl = Math.min(l - w, 360 - l), c = Math.cos(Math.min(90, Math.max(Math.abs(lat), Math.abs(b[0]), Math.abs(b[2]))) * r); return 2 * R * Math.asin(Math.min(1, c * Math.sin(dl * r / 2))) > S; }
 function distTuile(lat, lng, cle) { const [a0, o0, a1, o1] = boite(cle); let m = Infinity; for (const L of [lng, lng - 360, lng + 360]) { if (L >= o0 && L <= o1) { m = Math.min(m, lat < a0 ? (a0 - lat) * Math.PI / 180 * R : lat > a1 ? (lat - a1) * Math.PI / 180 * R : 0); continue; } for (const b of [o0, o1]) { const dl = Math.abs(b - L) * Math.PI / 180, p = Math.atan2(Math.tan(lat * Math.PI / 180), Math.cos(Math.min(dl, Math.PI))) * 180 / Math.PI; for (const la of [a0, a1, Math.min(a1, Math.max(a0, lat)), Math.min(a1, Math.max(a0, p))]) m = Math.min(m, km(lat, L, la, b)); } } return Math.max(0, m * 0.995 - 20); }
 
 return { distTuile, cleTuile, sureLoin, boite };
